@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FirstFail · Test planner</title>
+<style>
+:root{--ink:#102b39;--sub:#455f70;--line:#d9e4e8;--teal:#006b59;--blue:#3557aa;--soft:#eef4ff}
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:var(--ink);font:15px/1.54 system-ui,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:#fff}header>div,main,footer{max-width:1030px;margin:auto;padding:0 22px}
+header>div,.row,.logo,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div,.row{justify-content:space-between}header>div{min-height:62px;padding-block:11px}.logo{font-size:21px;font-weight:bold;letter-spacing:-.6px}header small{color:#bcd8dc}
+main{padding-top:27px}.eyebrow{font:700 11.5px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.3vw,36px);line-height:1.18;letter-spacing:-1.3px;margin:8px 0 10px}h2{font-size:20px;line-height:1.3;letter-spacing:-.5px}h3{font-size:15px}
+p,footer{color:var(--sub)}p{margin-top:6px}section{padding:24px 26px;margin:20px 0;background:white;border-radius:14px;border:1px solid var(--line)}
+.small,small,footer{font-size:13px}.small{color:var(--sub)}.controls{margin:17px 0 22px;font-size:14px}
+button,select{padding:8px 12px;font:600 13px system-ui;color:var(--ink);border:1px solid #bccbd2;border-radius:6px;background:white;cursor:pointer}
+:focus-visible{outline:3px solid #e78837;outline-offset:2px}
+button:hover,select:hover{color:var(--teal);border-color:var(--teal)}
+button[aria-pressed=true],button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button[aria-pressed=true]:hover,button.primary:hover{background:#06594a}
+.choices,.options{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.choices{margin:18px 0 8px}.choices button{font-size:15px;padding:11px 19px}
+.cards{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:14px;margin:16px 0 8px}
+.metric{background:#f1f5f7;padding:14px 18px;border-radius:9px}.metric:first-child{background:#e3f5ee;color:var(--teal)}
+.metric small{font-weight:600}.metric strong{display:block;font-size:30px;letter-spacing:-1px}.metric p{margin-top:1px;font-size:13px}
+.bar{display:flex;overflow:hidden;border-radius:4px;height:10px;margin:11px 0 9px}.earlier{background:#088673}.tied{background:#b5c5ce}.later{background:#db7043}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}th{font-weight:600;font-size:12px;color:var(--sub)}th,td{padding:9px 11px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:580}tr.picked{background:#e4f5ee;color:#00594b;font-weight:650}tr.baseline{background:#edf2fb;color:#26458b}
+.scroll{overflow:auto;max-height:346px;margin:12px 0}.scroll thead th{background:#f4f7f9;position:sticky;top:0;z-index:1}
+#queue tr.first{background:#fff0e9;color:#a03413;font-weight:700}
+#queue tr:nth-child(odd):not(.first){background:#fafbfc}
+#queue td:nth-child(2){font:600 14px ui-monospace,Consolas,monospace}
+.note{background:var(--soft);border-left:3px solid var(--blue);padding:12px 15px;font-size:14px;margin:15px 0 10px;border-radius:0 7px 7px 0}
+#message{margin-top:14px}.warning{color:#934115;background:#fff3e8;border-color:#ca6024}
+#tradeoff{font-size:14px;margin-bottom:10px}details{margin-top:14px}summary{cursor:pointer;font-weight:600}
+a{color:var(--teal)}footer{padding-bottom:30px}.hint{margin:11px 0 2px;color:var(--sub);font-size:13px}
+.actions{margin-top:14px}.positive{color:var(--teal);font-weight:600}.negative{color:#a53714;font-weight:600}
+@media(max-width:710px){
+main,footer,header>div{padding-inline:12px}header small{font-size:11px}section{padding:17px 14px;margin:14px 0}.choices button{font-size:14px;padding:10px}
+.cards{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:11px 12px}.metric:last-child{grid-column:1/-1}.metric strong{font-size:24px}.metric small,.metric p{font-size:12px}
+td,th{font-size:12px;padding:8px 4px}th{font-size:11px;line-height:1.3}#queue td:nth-child(2){font-size:12px}#queue th:nth-child(5),#queue td:nth-child(5){display:none}
+#queue th:nth-child(3),#queue td:nth-child(3){display:none}#queue td:nth-child(2)::after{content:attr(data-last);display:block;font:11px system-ui;color:var(--sub)}
+#comparisons td:first-child{width:36%}.note{padding:10px;font-size:13px}.options button,.options select{padding:8px}
+h2{font-size:18px}
+}
+</style></head>
+<body>
+<header><div><div class="logo"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#81dfc2" stroke-width="4" stroke-linecap="round"><path d="M3 7h22M3 16h10M3 25h17"/></g><circle cx="23" cy="16" r="3.2" fill="#ff977f"/></svg>FirstFail</div><small>Phase 05 &nbsp; / &nbsp; ABB Paint Control</small></div></header>
+<main>
+<div class="eyebrow">Test planner &nbsp; / &nbsp; Validation cycles 212–281</div>
+<h1>Which test should run first?</h1>
+<p>Choose the failure you want to catch. Every test still runs. Only the order changes.</p>
+<noscript>Enable JavaScript to explore the queues or open the CSV files in the package.</noscript>
+<div class="choices" role="group" aria-label="Choose the failure to detect"><button id="any">Any failure</button><button id="change">Pass → fail</button></div>
+<p id="desc"></p>
+<section aria-live="polite">
+<div class="row"><h2>Mean wait for the first match</h2><span class="small" id="n"></span></div>
+<div class="cards">
+<div class="metric"><small>FirstFail planner</small><strong id="ours"></strong><p id="median"></p></div>
+<div class="metric"><small>Baseline</small><strong id="rule"></strong><p id="base"></p></div>
+<div class="metric"><small>FirstFail vs. baseline</small><div class="bar" aria-hidden="true"><span class="earlier" id="e"></span><span class="tied" id="t"></span><span class="later" id="l"></span></div><p id="record"></p></div>
+</div>
+<p class="small">Each percentage is the share of a cycle’s runtime through the first matching failure. Lower is better.</p>
+<div id="stability" class="note"></div>
+<details><summary>Check the first and second halves separately</summary>
+<table><thead><tr><th>Cycles</th><th>Baseline</th><th>FirstFail</th></tr></thead><tbody id="halves"></tbody></table>
+<p class="hint">The two periods have the same number of cycles. Only cycles with a matching failure contribute to each mean.</p></details>
+</section>
+<section>
+<div class="row"><h2>Replay a test queue</h2><div class="options"><button id="prev" aria-label="Previous cycle">‹</button><select id="cycle" aria-label="Test cycle"></select><button id="next" aria-label="Next cycle">›</button></div></div>
+<p id="strategy"></p>
+<div class="note" id="reason"></div>
+<div class="row actions"><div class="options"><button class="primary" id="reveal">Reveal outcomes</button><button id="save">Save order as CSV</button></div><span class="small" id="count"></span></div>
+<div id="message" aria-live="polite"></div>
+<div class="scroll" tabindex="0" aria-label="Scheduled test list" id="holder">
+<table id="queue"><thead><tr><th>Rank</th><th>Test ID</th><th>Last result</th><th>Recent fails</th><th>Est. time</th><th>Score¹</th><th>Result</th></tr></thead><tbody id="tests"></tbody></table>
+</div>
+<p class="small">¹ Within each group, score = (failures + 1) ÷ (runs + 2) ÷ estimated time. Displayed per 1,000 time units. A higher score goes first. New tests run last.</p>
+</section>
+<section>
+<h2>Compare all 11 orders</h2>
+<p id="tradeoff"></p>
+<table id="comparisons"><thead><tr><th>Order</th><th>Mean</th><th>Median</th><th>Earlier</th><th>Later</th></tr></thead><tbody id="ranking"></tbody></table>
+<p class="hint" id="notes"></p>
+<details><summary>How to read the results</summary>
+<p>FirstFail uses up to five earlier runs. The ten-run rows use the same formula with a longer history. The two simple baselines group tests by the previous result and put shorter tests first within each group. The model rows rank by predicted failure probability divided by estimated duration. All three classifiers were fitted on cycles 1–211.</p>
+<p>These are exploratory results from one project. We compared variants on this validation period. Earlier outcomes update each test’s history. Tests run in sequence and only the first attempt per cycle counts. A change means a failure after the last observed pass. It can have several causes, including an intermittent test. Cycles 282–352 remain reserved.</p>
+</details>
+</section>
+</main>
+<footer>FirstFail &nbsp; / &nbsp; <a href="https://github.com/yourkevin/atcs-data">ABB Paint Control data</a> &nbsp; / &nbsp; Offline replay</footer>
+<script>
+const data=/*DATA*/null;
+const by=id=>document.getElementById(id), write=(id,value)=>by(id).textContent=value;
+const pct=v=>v==null?'—':v.toFixed(2)+'%', fmt=v=>v==null?'—':v.toLocaleString('en-US');
+const picker=by('cycle');
+for(const c of Object.keys(data.detail.any))picker.add(new Option('Cycle '+c,c));
+picker.value='252';
+let mode='any',show=false;
+const current=()=>data.detail[mode][picker.value];
+function switchMode(goal){
+ mode=goal;
+ for(const id of ['any','change'])by(id).setAttribute('aria-pressed',String(mode===id));
+ const s=data.stats.filter(r=>r.target===mode).sort((a,b)=>a.mean_pct-b.mean_pct);
+ const ours=s.find(r=>r.policy===data.pick[mode]), base=s.find(r=>r.policy===data.base[mode]);
+ const other=s.find(r=>r.policy===data.pick[mode==='any'?'change':'any']);
+ write('desc',goal==='any'?'Find the first failing test, including a repeat failure.':'Find a failure in a test that passed on its last recorded run. Tests with no history cannot qualify.');
+ write('n',fmt(data.total[goal])+' matching failures in '+ours.cycles+' of 70 cycles');
+ write('ours',pct(ours.mean_pct));write('rule',pct(base.mean_pct));write('base',base.policy);write('median','Median '+pct(ours.median_pct));
+ write('record',ours.earlier+' earlier · '+ours.tied+' tied · '+ours.later+' later');
+ for(const k of ['earlier','tied','later'])by(k[0]).style.width=(100*ours[k]/ours.cycles)+'%';
+ const stable=ours.min_gain_after_one_omission>0;
+ const worse=ours.second_half_pct>base.second_half_pct;
+ by('stability').className='note'+(worse?' warning':'');
+ write('stability',(stable?'The average stayed lower after removing any one qualifying cycle. The smallest remaining lead was '+ours.min_gain_after_one_omission.toFixed(3)+' percentage points.':'Removing one cycle can erase the lead.')+(worse?' In cycles 247–281, the planner was slower than the baseline.':' The planner also had a lower average in both halves.'));
+ by('halves').innerHTML=[['212–246','first_half_pct'],['247–281','second_half_pct']].map(([range,col])=>'<tr><td>'+range+'</td><td>'+pct(base[col])+'</td><td>'+pct(ours[col])+'</td></tr>').join('');
+ write('strategy',goal==='any'?'Run tests that failed last time first. Within each group, weigh recent failures against estimated duration.':'Run tests that passed last time first. Within each group, weigh recent failures against estimated duration.');
+ write('tradeoff','For this goal, switching to the other FirstFail mode changes the mean wait from '+pct(ours.mean_pct)+' to '+pct(other.mean_pct)+'.');
+ by('ranking').innerHTML=s.map(r=>'<tr class="'+(r===ours?'picked':r===base?'baseline':'')+'"><td>'+r.policy+'</td><td>'+pct(r.mean_pct)+'</td><td>'+pct(r.median_pct)+'</td><td>'+r.earlier+'</td><td>'+r.later+'</td></tr>').join('');
+ write('notes','Earlier and later count cycles against “'+base.policy+'”. The remaining cycles are ties. Each row covers the same '+ours.cycles+' cycles.');
+ reset();
+}
+function score(row){return row[4]==null?'—':(1000*(row[2]+1)/(row[3]+2)/row[4]).toFixed(4)}
+function renderQueue(){
+ const q=current(), first=q.rows[0];
+ write('count',q.rows.length+' tests');
+ write('reason',first[4]==null?'No earlier durations are available. The queue uses test ID order.':'Test '+first[0]+' goes first. It '+(first[1]==='fail'?'failed':'passed')+' last time. It failed '+first[2]+' of its last '+first[3]+' runs and its estimated time is '+fmt(first[4])+' units. Its score is '+score(first)+'.');
+ write('reveal',show?'Hide outcomes':'Reveal outcomes');
+ by('tests').innerHTML=q.rows.map((r,i)=>'<tr class="'+(show&&i+1===q.rank?'first':'')+'"><td>'+(i+1)+'</td><td data-last="Last '+r[1]+'">'+r[0]+'</td><td>'+r[1]+'</td><td>'+(r[3]?r[2]+' / '+r[3]:'—')+'</td><td>'+fmt(r[4])+'</td><td>'+score(r)+'</td><td>'+(show?(r[5]?'<span class="negative">Fail</span>':'Pass'):'—')+'</td></tr>').join('');
+ const info=by('message');info.hidden=!show;
+ if(show){
+  info.className='note'+(q.ours>q.base?' warning':'');
+  write('message',q.rank===null?'No matching failure in this cycle. It is excluded from the mean wait.':'Test '+q.rows[q.rank-1][0]+' was the first match at rank '+q.rank+'. The planner used '+pct(q.ours)+' of runtime. The baseline used '+pct(q.base)+'.');
+ }
+ const holder=by('holder'), row=by('tests').querySelector('.first');
+ holder.scrollTop=row?Math.max(0,row.getBoundingClientRect().top-holder.getBoundingClientRect().top+holder.scrollTop-105):0;
+ by('prev').disabled=picker.selectedIndex===0;by('next').disabled=picker.selectedIndex===picker.options.length-1;
+}
+function reset(){show=false;renderQueue()}
+by('any').onclick=()=>switchMode('any');by('change').onclick=()=>switchMode('change');
+picker.onchange=reset;
+by('next').onclick=()=>{picker.selectedIndex++;reset()};by('prev').onclick=()=>{picker.selectedIndex--;reset()};
+by('reveal').onclick=()=>{show=!show;renderQueue()};
+by('save').onclick=()=>{
+ const csv=['Cycle,position,Name,previous,failures,runs,estimated_duration',...current().rows.map((r,i)=>[picker.value,i+1,...r.slice(0,5)].join(','))].join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ link.download='FirstFail_'+mode+'_'+picker.value+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+switchMode('any');
+</script></body></html>

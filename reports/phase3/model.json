@@ -1,0 +1,87 @@
+{
+  "sklearn": "1.8.0",
+  "trained_through": 211,
+  "feature_order": [
+    "last_verdict",
+    "failure_rate_5",
+    "failure_rate_10",
+    "consecutive_failures",
+    "cycles_since_failure",
+    "execution_count",
+    "estimated_duration"
+  ],
+  "medians": [
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    10.0,
+    81.0,
+    25736.0
+  ],
+  "missing_flags_for_indices": [
+    0,
+    1,
+    2,
+    4,
+    6
+  ],
+  "transformed_names": [
+    "last_verdict",
+    "failure_rate_5",
+    "failure_rate_10",
+    "consecutive_failures",
+    "cycles_since_failure",
+    "execution_count",
+    "estimated_duration",
+    "missingindicator_last_verdict",
+    "missingindicator_failure_rate_5",
+    "missingindicator_failure_rate_10",
+    "missingindicator_cycles_since_failure",
+    "missingindicator_estimated_duration"
+  ],
+  "means": [
+    0.13937807393304774,
+    0.14151858903167802,
+    0.14403653840826616,
+    0.4829446295414882,
+    14.02284626368396,
+    82.92971600825004,
+    25234.127161669046,
+    0.006266857052197366,
+    0.006266857052197366,
+    0.006266857052197366,
+    0.09320958273837855,
+    0.006266857052197366
+  ],
+  "scales": [
+    0.34634062198904947,
+    0.24523310261077394,
+    0.18960004482362924,
+    2.62639902649443,
+    14.134351773940516,
+    49.94148069095364,
+    14950.306272600139,
+    0.07891504010570287,
+    0.07891504010570287,
+    0.07891504010570287,
+    0.29072591288723465,
+    0.07891504010570287
+  ],
+  "weights": [
+    1.143361961452765,
+    -0.10274300904075,
+    -0.4946289677460286,
+    0.6454148629802813,
+    -0.06117986798648486,
+    0.016971306414721152,
+    0.008970457772743272,
+    0.03593093468105452,
+    0.03593093468105452,
+    0.03593093468105452,
+    -0.1101324544927047,
+    0.03593093468105452
+  ],
+  "intercept": -2.345359730871345,
+  "positive_class": 1
+}

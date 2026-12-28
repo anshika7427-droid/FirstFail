@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FirstFail | Historical test replay</title>
+<style>
+:root{--ink:#122d3c;--secondary:#466072;--line:#dae4e8;--paper:#f4f7f8;--teal:#006d5c;--red:#b03723;--light:#e5f5ee}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+header{background:#102b39;color:white}
+main,.top,footer{width:min(1060px,94vw);margin:auto}
+.top,.row,.nav,.brand,.pick,.quick,.legend,.sort{display:flex;align-items:center;gap:12px}
+.top,.row{justify-content:space-between}
+.top{height:66px}.brand{font-size:22px;letter-spacing:-.7px;font-weight:760}
+.top .small{color:#c4dbdf}.top a{color:#a2e7ce;font-size:14px;text-underline-offset:4px}
+.nav{gap:24px}
+main{padding:30px 0 4px}
+h1,h2,p,h3{margin:0}h1,h2,h3{line-height:1.22}h1{font-weight:740;letter-spacing:-1.4px;font-size:clamp(26px,3.2vw,36px)}
+h2{font-size:21px;letter-spacing:-.5px}h3{font-size:16px}
+p,.small{color:var(--secondary)}
+p{margin-top:6px}.small,small{font-size:13px}
+.eyebrow{font:650 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1.45px;color:var(--teal);text-transform:uppercase;margin-bottom:7px}
+section{background:white;border-radius:14px;border:1px solid var(--line);padding:25px 28px;margin:22px 0;box-shadow:0 2px 3px #19364004}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:18px 0 0;margin-top:18px}
+.stat{padding:0 22px;border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0;border:0}
+.stat b{font-size:28px;letter-spacing:-1px;display:block}.stat:last-child b{color:var(--teal)}
+.stat span{font-weight:650;font-size:14px}
+.overall{margin-top:13px;color:var(--secondary);font-size:13px}
+button,select,input{font:inherit;color:var(--ink);background:white;border:1px solid #c4d3d9;border-radius:7px;cursor:pointer;font-weight:590}
+button,select{min-height:36px;padding:6px 12px;font-size:13px}
+button:hover,select:hover,button[aria-pressed=true]{background:var(--light);color:#07584a;border-color:#6eb19e}
+:focus-visible{outline:3px solid #cc6700;outline-offset:3px}
+button:disabled{opacity:.38;cursor:default}
+.pick{gap:5px}.pick button{font:600 18px/1 system-ui;width:36px;padding:4px}
+.pick select{min-width:116px}
+.quick{gap:8px;flex-wrap:wrap;margin:13px 0 0}
+.quick button{border-radius:22px;font-weight:500;min-height:30px;padding:4px 11px}
+#detail{font-size:14px}
+.legend{font-size:12px;color:var(--secondary);gap:15px;justify-content:flex-end;margin:16px 0 7px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:#dce6e9}
+.legend .before{background:#489488}.legend .mark{background:var(--red);border-radius:50%}
+.lane,.labels{display:grid;grid-template-columns:195px minmax(0,1fr) 86px;gap:17px;align-items:center}
+.lane{height:66px;border-top:1px solid #edf1f3}
+.lane b{font-size:14px}.lane small{display:block;color:var(--secondary);font-size:12px}
+.rail{height:14px;background:#e0eaec;border-radius:3px;position:relative}
+.fill{height:100%;border-radius:3px 0 0 3px;background:#489488}
+.pin{background:var(--red);position:absolute;top:50%;height:13px;width:13px;box-shadow:0 0 0 2px #fff;border-radius:50%;transform:translate(-50%,-50%)}
+.value{text-align:right;font-size:19px;font-weight:720;letter-spacing:-.4px}
+.labels{font-size:11px;color:var(--secondary)}
+.ticks{display:flex;justify-content:space-between}
+#insight{background:#ebf6f2;color:#164c42;border-left:3px solid #2c917e;padding:12px 15px;font-size:14px;margin-top:16px;border-radius:0 6px 6px 0}
+.sort{gap:7px;flex-wrap:wrap;margin:18px 0 13px}
+#help{font-size:14px;min-height:24px;margin-bottom:10px}
+.scroll{max-height:336px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:right;font-size:13px;white-space:nowrap}
+th{position:sticky;top:0;background:#ebf0f3;color:#385768}
+td,th{padding:10px 14px;border-bottom:1px solid #e8eef0}
+td:nth-child(1),th:nth-child(1),td:nth-child(2),th:nth-child(2){text-align:left}
+tr:nth-child(even){background:#f9fbfc}
+tr.failed td{background:#fff1eb}
+.bad{color:var(--red);font-weight:680}.ok{color:var(--teal)}
+#method{scroll-margin:14px}
+#method p{font-size:14px;margin-top:11px}
+footer{padding:0 0 32px;font-size:12px;color:var(--secondary)}
+a{color:var(--teal);text-underline-offset:3px}
+summary{cursor:pointer;font-weight:700}
+details pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#cycleDesc{font-weight:650}
+@media(max-width:730px){
+.top .small{display:none}.top{height:54px}.brand{font-size:20px}main{padding-top:22px}section{padding:18px 15px;margin:15px 0}
+.row{flex-wrap:wrap;gap:8px}.stats{padding:13px 0 0;margin-top:12px}
+.stat{padding:0 7px}.stat span{line-height:1.22;display:block;font-size:12px;min-height:32px}.stat b{font-size:22px}.stat:last-child{padding-right:0}
+.lane,.labels{grid-template-columns:1fr auto;gap:5px 10px}
+.rail,.ticks{grid-column:1/-1}.lane .value{grid-column:2;grid-row:1;font-size:16px}.lane{height:86px;padding:8px 5px}
+.legend{justify-content:flex-start;font-size:11px;gap:10px;flex-wrap:wrap}
+.labels span:empty{display:none}
+.ticks{padding:4px 1px}
+.pick select{min-width:106px}
+.sort button{padding:6px 9px;font-size:12px}
+#help{min-height:0}h2{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#81dfc2" stroke-width="4" stroke-linecap="round"><path d="M3 7h22M3 16h10M3 25h17"/></g><circle cx="23" cy="16" r="3.2" fill="#ff977f"/></svg>FirstFail</div>
+<div class="nav"><span class="small">Phase 01 &nbsp; / &nbsp; ABB Paint Control</span><a href="#method">How it works</a></div></div></header>
+<main>
+<div class="eyebrow">Historical replay &nbsp; / &nbsp; Rule-based comparison</div>
+<h1>How soon does the first test fail?</h1>
+<p>Same tests, different order. The lower the share of runtime used before the first failure finishes, the better.</p>
+<noscript>Enable JavaScript to explore each cycle. The project also includes summary.csv and by_cycle.csv.</noscript>
+<section>
+<div class="row"><h2>Median runtime to the first failure</h2><span class="small" id="sample"></span></div>
+<div id="stats" class="stats"></div>
+<div id="overall" class="overall"></div>
+</section>
+<section aria-labelledby="cycleTitle">
+<div class="row">
+<div><h2 id="cycleTitle">Compare a test cycle</h2><p id="detail"></p></div>
+<div class="pick"><button id="prev" aria-label="Previous cycle">‹</button><select id="cycle" aria-label="Choose a test cycle"></select><button id="next" aria-label="Next cycle">›</button></div>
+</div>
+<div class="quick"><span class="small">Try a case</span>
+<button data-cycle="33">33 · History helps</button><button data-cycle="41">41 · File order wins</button><button data-cycle="1">1 · All pass</button></div>
+<div class="legend"><span><i class="before"></i>Elapsed</span><span><i class="mark"></i>First failure</span><span><i></i>Remaining</span></div>
+<div id="lanes"></div>
+<div class="labels"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div>
+<div id="insight" aria-live="polite"></div>
+</section>
+<section>
+<div class="row"><h2>Inspect the execution order</h2><span class="small" id="cycleDesc"></span></div>
+<div class="sort" id="sort"></div>
+<p id="help"></p>
+<div class="scroll" tabindex="0" aria-label="Scrollable test results">
+<table><thead><tr><th>Position</th><th>Test ID</th><th>Prior result</th><th>Estimated cost</th><th>Result</th><th>Runtime used</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div>
+<p class="small">Cost uses the dataset’s duration units. “New” indicates no retained result from an earlier cycle.</p>
+</section>
+<section id="method">
+<h2>How to read the experiment</h2>
+<p><strong>A cycle</strong> is a batch of automated tests. A test may appear several times. The replay keeps the first occurrence of each test per cycle, in file order, to avoid treating possible retries as planned tests.</p>
+<p><strong>Before the run</strong>, the two history rules can use the last retained outcome and duration for that test from an earlier cycle. Unseen tests go last. Test ID breaks remaining ties. File order is the order of records in this dataset.</p>
+<p><strong>After choosing the order</strong>, add up durations through the end of the first failed test. Divide by the sum for all retained tests in that cycle, then multiply by 100. The replay assumes one test at a time, independent results and no gaps. All tests still run. The comparison measures earlier feedback, not a reduction in total work.</p>
+<p><strong>Scope.</strong> The first 281 cycles are for exploration. Cycles 282–352 are reserved for later evaluation. The percentages are from a historical simulation. No machine learning model has been trained yet.</p>
+</section>
+</main>
+<footer>FirstFail &nbsp; / &nbsp; <a href="https://github.com/yourkevin/atcs-data">ABB Paint Control data</a> &nbsp; / &nbsp; <a href="https://arxiv.org/abs/1811.04122">RETECS research</a>
+<details><summary>Dataset licence</summary><pre>__DATA_LICENSE__</pre></details></footer>
+<script>
+'use strict';
+const data=/*REPLAY_DATA*/null;
+const el=id=>document.getElementById(id);
+const pct=x=>Number(x).toFixed(2)+'%';
+const num=x=>Number(x).toLocaleString('en-US');
+const ids=Object.keys(data.cycles).map(Number);
+let selected=2;
+const policies=[
+ 'Follow the first appearance of each test in the file.',
+ 'Start with the lowest prior duration. Put new tests last.',
+ 'Run tests that failed last time first, with shorter tests first within each group. Put new tests last.'
+];
+const failures=data.summary[0].failing_cycles;
+el('sample').textContent=failures+' cycles with at least one failure';
+el('stats').innerHTML=data.summary.map((row,i)=>'<div class="stat"><span>'+data.names[i]+'</span><b>'+pct(row.median_first_pct)+'</b></div>').join('');
+el('overall').textContent='Cycles '+ids[0]+'–'+ids.at(-1)+' · '+(ids.length-failures)+' all-pass cycles excluded from these medians. No model trained.';
+for(const id of ids) el('cycle').add(new Option('Cycle '+id,id));
+function current(){return data.cycles[el('cycle').value]}
+function score(cycle,order){
+ let count=0,elapsed=0;
+ for(const ix of order){
+  count+=1;elapsed+=cycle.rows[ix][1];
+  if(cycle.rows[ix][2]) return {count,elapsed,test:cycle.rows[ix][0]};
+ }
+ return null;
+}
+function total(c){return c.rows.reduce((s,r)=>s+r[1],0)}
+function drawTable(){
+ const c=current(),cost=total(c);
+ document.querySelectorAll('#sort button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+ el('help').textContent=policies[selected];
+ let elapsed=0;
+ el('rows').innerHTML=c.orders[selected].map((ix,n)=>{
+  const [id,dur,outcome,prior,est]=c.rows[ix];elapsed+=dur;
+  const label=prior===-1?'New':prior?'Fail':'Pass';
+  return '<tr class="'+(outcome?'failed':'')+'"><td>'+(n+1)+'</td><td>'+id+'</td><td>'+label+'</td><td>'+(est===-1?'—':num(est))+'</td><td class="'+(outcome?'bad':'ok')+'">'+(outcome?'Fail':'Pass')+'</td><td>'+pct(100*elapsed/cost)+'</td></tr>';
+ }).join('');
+ document.querySelector('.scroll').scrollTop=0;
+}
+function draw(){
+ const c=current(),count=c.rows.length,cost=total(c),failed=c.rows.reduce((s,r)=>s+r[2],0);
+ el('prev').disabled=el('cycle').selectedIndex===0;el('next').disabled=el('cycle').selectedIndex===ids.length-1;
+ el('detail').textContent=count+' test'+(count===1?'':'s')+' · '+failed+' failed · '+(count-failed)+' passed';
+ el('cycleDesc').textContent='Cycle '+el('cycle').value;
+ document.querySelectorAll('[data-cycle]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cycle===el('cycle').value)));
+ const scores=c.orders.map(order=>score(c,order));
+ el('lanes').innerHTML=scores.map((s,i)=>{
+  const value=s?100*s.elapsed/cost:100;
+  return '<div class="lane"><div><b>'+data.names[i]+'</b><small>'+(s?'Position '+s.count+' · Test '+s.test:'All tests passed')+'</small></div><div class="rail"><div class="fill" style="width:'+value+'%"></div>'+(s?'<div class="pin" style="left:'+value+'%"></div>':'')+'</div><div class="value">'+(s?pct(value):'—')+'</div></div>'
+ }).join('');
+ if(!failed){
+  el('insight').textContent='Every retained test passed. There is no first failure in this cycle, so it contributes no value to the median.';
+ }else{
+  const best=Math.min(...scores.map(s=>s.elapsed)),winners=data.names.filter((name,i)=>scores[i].elapsed===best);
+  const line=winners.length===3?'All three orders tie.':winners.length===2?winners.join(' and ')+' tie for the earliest result.':winners[0]+' finds a failure earliest.';
+  el('insight').textContent=line+' The first failed test finishes after '+num(best)+' of '+num(cost)+' duration units ('+pct(best*100/cost)+').';
+ }
+ drawTable();
+}
+data.names.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{selected=i;drawTable()};el('sort').append(b)});
+el('cycle').onchange=draw;
+el('prev').onclick=()=>{el('cycle').selectedIndex--;draw()};
+el('next').onclick=()=>{el('cycle').selectedIndex++;draw()};
+document.querySelectorAll('[data-cycle]').forEach(b=>{b.hidden=!data.cycles[b.dataset.cycle];b.onclick=()=>{el('cycle').value=b.dataset.cycle;draw()}});
+el('cycle').value=data.cycles[33]?'33':String(ids[0]);draw();
+</script>
+</body>
+</html>

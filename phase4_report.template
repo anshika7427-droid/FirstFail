@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FirstFail · Comparing models</title>
+<style>
+:root{--ink:#102b39;--sub:#455f70;--line:#d9e4e8;--teal:#006b59;--blue:#3557aa;--soft:#eef4ff}
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:var(--ink);font:15px/1.54 system-ui,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:#fff}header>div,main,footer{max-width:1030px;margin:auto;padding:0 22px}
+header>div,.row,.logo,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div,.row{justify-content:space-between}header>div{min-height:62px;padding-block:11px}.logo{font-size:21px;font-weight:bold;letter-spacing:-.6px}header small{color:#bcd8dc}
+main{padding-top:27px}.eyebrow{font:700 11.5px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.3vw,36px);line-height:1.18;letter-spacing:-1.3px;margin:8px 0 10px}h2{font-size:20px;line-height:1.3;letter-spacing:-.5px}h3{font-size:15px}
+p,footer{color:var(--sub)}p{margin-top:6px}section{padding:24px 26px;margin:20px 0;background:white;border-radius:14px;border:1px solid var(--line)}
+.small,small,footer{font-size:13px}.small{color:var(--sub)}.controls{margin:17px 0 22px;font-size:14px}
+button,select{padding:8px 12px;font:600 13px system-ui;color:var(--ink);border:1px solid #bccbd2;border-radius:6px;background:white;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{background:#e4f4ef;border-color:#669f92;color:var(--teal)}
+:focus-visible{outline:3px solid #a35c17;outline-offset:2px}
+.barline{display:grid;grid-template-columns:214px 1fr 63px;align-items:center;gap:10px;margin:17px 0;font-size:14px}
+.barline b{font-size:19px;text-align:right}.track{background:#eef2f5;width:100%;height:18px;border-radius:4px;overflow:hidden}
+.track div{height:100%;background:var(--teal);transition:width .2s ease}.forest .track div{background:var(--blue)}
+.rule{color:var(--teal)}.forest{color:var(--blue)}.message{background:#eef4fb;margin:17px 0 8px;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:12px 15px;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:15px 0 5px;text-align:right;font-size:14px}td,th{padding:9px 10px;border-bottom:1px solid #e1e9ed}td:first-child,th:first-child{text-align:left}
+th{font-size:12px;font-weight:650;color:var(--sub)}td:first-child{font-weight:560}.emph{background:#eaf6f1}.mainml{background:var(--soft)}
+tr.group td{border-top:2px solid var(--line)}.strong{color:var(--teal);font-weight:760}summary{cursor:pointer;font-weight:650}details{margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 10px;gap:12px}
+.card{padding:17px;background:#f1f5f7;border-radius:8px}.card strong{font-size:26px;letter-spacing:-.8px;line-height:1.45;display:block;color:var(--blue)}
+.card p{font-size:14px}.answer{padding:11px 15px;background:#eaf6f1;color:#145746;border-radius:8px;font-size:14px;font-weight:560}
+a{color:var(--teal)}footer{padding-bottom:32px}
+@media(max-width:700px){
+main,footer,header>div{padding-inline:12px}header small{font-size:11px}
+section{padding:17px 14px;margin:14px 0}h2{font-size:18px}.controls{gap:6px}.controls label{width:100%}
+.controls button,.controls select{font-size:12px;padding:8px}.barline{grid-template-columns:1fr auto;gap:1px}
+.track{grid-row:2;grid-column:1/-1;height:12px}.cards{grid-template-columns:1fr}
+td,th{padding:9px 4px;font-size:12px}th{font-size:11px;line-height:1.3}td:first-child{width:34%}
+.card{padding:13px}.card strong{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){.track div{transition:none}}
+</style>
+</head>
+<body>
+<header><div><div class="logo"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#81dfc2" stroke-width="4" stroke-linecap="round"><path d="M3 7h22M3 16h10M3 25h17"/></g><circle cx="23" cy="16" r="3.2" fill="#ff977f"/></svg>FirstFail</div><small>Phase 04 &nbsp; / &nbsp; ABB Paint Control</small></div></header>
+<main>
+<div class="eyebrow">Model comparison &nbsp; / &nbsp; Validation cycles 212–281</div>
+<h1>Can one cycle change the winner?</h1>
+<p>Each strategy runs the same tests. We measure the share of runtime used by the time the first failing test finishes. A smaller share means earlier feedback.</p>
+<noscript>Enable JavaScript to compare individual cycles. The ZIP also contains the scores in comparison.csv.</noscript>
+<section>
+<div class="row"><h2>Mean wait for a failure</h2><span id="n" class="small"></span></div>
+<div class="controls">
+<button id="all">All cycles</button><button id="big">Without cycle 227</button>
+<label for="omit">Leave out another cycle</label><select id="omit" aria-label="Leave out one failing cycle"><option value="">None</option></select>
+</div>
+<div class="barline rule"><strong>Previous failures first</strong><div class="track"><div id="a"></div></div><b id="va"></b></div>
+<div class="barline forest"><strong>Random forest / duration</strong><div class="track"><div id="b"></div></div><b id="vb"></b></div>
+<div class="small" id="axis"></div>
+<div id="winner" class="message" aria-live="polite"></div>
+<p class="small" id="why"></p>
+</section>
+<section>
+<div class="row"><h2>All nine test orders</h2><span class="small" id="view"></span></div>
+<p class="small">The last column counts cycles in which the first test failed. A long first test can still delay feedback.</p>
+<table><thead><tr><th>Run order</th><th>Mean wait</th><th>Median wait</th><th>First test failed</th></tr></thead><tbody id="stats"></tbody></table>
+<p class="small">Each model has two orders. The first uses the estimated failure probability. The second divides that probability by the estimated duration to favour quicker tests. Both run higher scores first.</p>
+</section>
+<section>
+<div class="eyebrow">Worked example &nbsp; / &nbsp; Cycle 220, test 113234</div>
+<h2 style="margin-top:7px">Why three models disagree about one test</h2>
+<p id="info"></p>
+<div class="cards">
+<div class="card"><h3>Logistic regression</h3><strong id="lr"></strong><p id="linear"></p></div>
+<div class="card"><h3>Decision tree</h3><strong id="dt"></strong><p id="tree"></p></div>
+<div class="card"><h3>Random forest</h3><strong id="rf"></strong><p id="forest"></p></div>
+</div>
+<div class="answer" id="outcome"></div>
+<details><summary>Follow the decision tree</summary><ol id="steps"></ol></details>
+</section>
+<section>
+<h2>How well did each model predict failures?</h2>
+<p class="small">These scores always cover all 4,751 validation rows. The 0.50 threshold applies to classification only. It never removes a test from the schedule.</p>
+<table><thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>Average precision</th></tr></thead><tbody id="metrics"></tbody></table>
+<p class="small">Precision asks how many flagged tests failed. Recall asks how many actual failures were flagged. F1 balances both. Average precision evaluates the ranking of failures across thresholds.</p>
+<details><summary>Experiment design and limits</summary>
+<p>Training used 12,606 rows in cycles 1–211. Completed cycles supply the next cycle’s history. The model stays fixed. Cycles 282–352 remain reserved.</p>
+<p>Timing excludes two all-pass cycles because they have no first failure. We keep the earliest execution of each test per cycle and replay serial runs without pauses. The percentages describe simulation results. The total amount of work stays the same.</p>
+<p>The single tree can ask up to five questions per path. The forest has 160 trees, each at most eight levels deep. All models use the same seven historical inputs. The file-order comparison follows the CSV.</p>
+</details>
+</section>
+</main>
+<footer>FirstFail &nbsp; / &nbsp; <a href="https://github.com/yourkevin/atcs-data">ABB Paint Control data</a> &nbsp; / &nbsp; <a href="https://arxiv.org/abs/1811.04122">RETECS research</a></footer>
+<script>
+'use strict';
+const d=/*DATA*/null;
+const el=id=>document.getElementById(id),pct=v=>v.toFixed(2)+'%',mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const rule=d.names.indexOf(d.rule),forest=d.names.indexOf(d.forest);
+const opts=el('omit');
+const valid=d.ids.map((id,i)=>({id:id,v:d.shares[i]})).filter(row=>row.v[rule]!==null);
+for(const r of valid)opts.add(new Option('Cycle '+r.id,r.id));
+function med(a){const b=[...a].sort((x,y)=>x-y);return (b[Math.floor((b.length-1)/2)]+b[Math.floor(b.length/2)])/2}
+function draw(){
+ const rows=valid.filter(r=>r.id!==Number(opts.value));
+ el('all').setAttribute('aria-pressed',String(!opts.value));
+ el('big').setAttribute('aria-pressed',String(opts.value==='227'));
+ const stats=d.names.map((s,j)=>{const values=rows.map(r=>r.v[j]);return {name:s,avg:mean(values),median:med(values),hits:rows.filter(r=>d.first[d.ids.indexOf(r.id)][j]===1).length}});
+ const a=stats[rule].avg,b=stats[forest].avg,delta=a-b;
+ const faster=rows.filter(r=>r.v[forest]<r.v[rule]).length;
+ const slower=rows.filter(r=>r.v[forest]>r.v[rule]).length;
+ const scale=Math.max(4,Math.ceil(Math.max(a,b)));
+ el('axis').textContent='Bar scale 0–'+scale+'% of cycle runtime. Both bars start at zero.';
+ el('n').textContent=rows.length+' failing cycles';
+ el('a').style.width=(a/scale*100)+'%';el('b').style.width=(b/scale*100)+'%';
+ el('va').textContent=pct(a);el('vb').textContent=pct(b);
+ el('view').textContent=opts.value?'Excluding cycle '+opts.value:'All failing validation cycles';
+ el('winner').textContent=(delta>0?'The forest has the shorter mean wait':'The previous-failures rule has the shorter mean wait')+' by '+Math.abs(delta).toFixed(3)+' percentage points. The forest wins '+faster+' cycles, ties '+(rows.length-faster-slower)+' and loses '+slower+'.';
+ const focus=valid.find(r=>r.id===Number(opts.value||227));
+ el('why').textContent='In cycle '+focus.id+', the rule used '+pct(focus.v[rule])+' of runtime and the forest used '+pct(focus.v[forest])+'. '+(opts.value?'The selected cycle is excluded from the timing comparison above.':'Try removing cycle 227 to see how one large gain changes the average.');
+ const bestA=Math.min(...stats.map(s=>s.avg)),bestM=Math.min(...stats.map(s=>s.median)),bestH=Math.max(...stats.map(s=>s.hits));
+ const cell=(v,on)=>'<td class="'+(on?'strong':'')+'">'+v+'</td>';
+ el('stats').innerHTML=stats.map((s,j)=>'<tr class="'+(j===rule?'emph':j===forest?'mainml':j>=3&&j%2?'group':'')+'"><td>'+s.name+'</td>'+cell(pct(s.avg),s.avg===bestA)+cell(pct(s.median),s.median===bestM)+cell(s.hits+' / '+rows.length,s.hits===bestH)+'</tr>').join('');
+}
+function choose(v){opts.value=v;draw()}
+opts.onchange=draw;el('all').onclick=()=>choose('');el('big').onclick=()=>choose('227');
+const ex=d.example, ps=ex.probabilities,treeP=ps['Decision tree'];
+const probability=p=>p>.9999?'Over 99.99%':pct(100*p);
+el('lr').textContent=probability(ps['Logistic regression']);
+el('dt').textContent=probability(treeP);
+el('rf').textContent=probability(ps['Random forest']);
+el('info').textContent='Before this cycle, the test had failed '+ex.inputs.consecutive_failures+' times in a row. The three models used the same history to estimate its chance of failure.';
+el('linear').textContent='The long failure streak added '+ex.terms.consecutive_failures.toFixed(2)+' to the model’s weighted score. That pushed its estimate close to 100%.';
+el('tree').textContent='The tree reached a group of '+ex.leaf_size+' training examples. Only '+Math.round(treeP*ex.leaf_size)+' of those failed. Open the questions below to see why the streak did not decide this prediction.';
+el('forest').textContent='The forest averaged estimates from '+ex.forest_estimates.length+' trees. Each tree saw a different sample of the training rows and considered a subset of features at each split.';
+el('steps').innerHTML=ex.tree_path.map(item=>'<li>'+item.feature.replaceAll('_',' ')+' was '+item.value+'. The split asked whether it was at most '+Number(item.threshold.toFixed(4))+'. '+(item.left?'Yes, follow the left branch.':'No, follow the right branch.')+'</li>').join('');
+el('outcome').textContent='The actual result was a '+(ex.actual?'failure':'pass')+'. These percentages are model estimates. One outcome cannot establish that any model is reliable.';
+el('metrics').innerHTML=d.metrics.map(r=>'<tr><td>'+r.model+'</td><td>'+pct(100*r.precision)+'</td><td>'+pct(100*r.recall)+'</td><td>'+r.f1.toFixed(3)+'</td><td>'+r.average_precision.toFixed(3)+'</td></tr>').join('');
+draw();
+</script>
+</body>
+</html>
