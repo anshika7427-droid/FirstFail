@@ -3,7 +3,7 @@
   "installCommand": "npm ci --prefix frontend",
   "buildCommand": "npm --prefix frontend run build -- --mode vercel --outDir vercel-dist",
   "outputDirectory": "frontend/vercel-dist",
-  "functions": {"api/server.py": {"maxDuration": 240, "includeFiles": "firstfail_api/*.py", "experimentalTriggers": [{"type":"queue/v2beta","topic":"firstfail-push"}]}},
+  "functions": {"api/server.py": {"maxDuration": 240, "includeFiles": "firstfail_api/*.py"}, "api/push.py": {"maxDuration": 240, "includeFiles": "{firstfail_api/*.py,api/server.py,worker.py}", "experimentalTriggers": [{"type":"queue/v2beta","topic":"firstfail-push"}]}},
   "rewrites": [{"source": "/api/(.*)", "destination": "/api/server"}],
   "headers": [
     {"source": "/(.*)", "headers": [
