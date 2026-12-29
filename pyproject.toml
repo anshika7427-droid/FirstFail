@@ -14,6 +14,3 @@ dependencies = [
     "vercel-sandbox==1.5.1",
     "vercel-queue==0.11.6",
 ]
-
-[[tool.vercel.subscribers]]
-entrypoint = "worker:handle_push"

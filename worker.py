@@ -6,4 +6,6 @@ from vercel.queue import subscribe
 async def handle_push(message):
     from api.server import backend
     from firstfail_api.hooks import process
-    await asyncio.to_thread(process, backend.state.engine, message['uid'])
+    from firstfail_api.credentials import vault
+    uid = vault().decrypt(message['proof'].encode(), ttl=86400).decode()
+    await asyncio.to_thread(process, backend.state.engine, uid)

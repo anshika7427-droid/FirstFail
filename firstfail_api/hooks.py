@@ -112,7 +112,8 @@ def install(app, engine, current, source):
         if uid:
             from vercel.queue import send
             try:
-                await send('firstfail-push', {'uid':uid}, idempotency_key=uid)
+                proof = credentials.vault().encrypt(uid.encode()).decode()
+                await send('firstfail-push', {'proof':proof}, idempotency_key=uid)
             except Exception:
                 raise HTTPException(503, 'Queue unavailable. Redeliver this event from GitHub.')
             with transaction(engine, write=True) as db:

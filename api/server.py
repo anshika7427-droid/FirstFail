@@ -13,4 +13,18 @@ from firstfail_api.main import create_app
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 backend = create_app(url.replace('postgres://', 'postgresql://', 1))
+from fastapi import Request, Response
+from vercel.queue import accept_and_handle
+import worker
+
+
+@app.post('/api/server')
+async def queue_delivery(request: Request):
+    if (request.headers.get('ce-type') != 'com.vercel.queue.v2beta' or
+            request.headers.get('ce-vqsqueuename') != 'firstfail-push'):
+        return Response(status_code=403)
+    await accept_and_handle(await request.body(), dict(request.headers))
+    return Response(status_code=204)
+
+
 app.mount('/api', backend)
