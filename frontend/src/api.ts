@@ -47,7 +47,7 @@ export async function api<T>(path: string, body?: unknown, method = 'POST'): Pro
         : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) },
     )
   } catch {
-    throw Error('Dashboard disconnected. Check both terminals, then refresh.')
+    throw Error('Connection lost. Check your internet connection and refresh.')
   }
   const value = await response
     .json()

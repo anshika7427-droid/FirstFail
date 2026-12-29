@@ -97,7 +97,7 @@ export function Welcome({children}:{children:(user:string,logout:()=>void)=>Reac
     </div>
     {page==='home'&&<div className="features">
       <div><Layers/><h2>Plan the queue</h2><p>Prioritize any failure or focus on tests that went from passing to failing.</p></div>
-      {browserMode?<div><Play/><h2>Bring your results</h2><p>Record a run manually or fill your queue from JSON. Try a sample to see both scheduling goals.</p></div>:<div><Play/><h2>Run from the browser</h2><p>Upload a ZIP or connect GitHub. Run Python, JavaScript and TypeScript tests on each new revision.</p></div>}
+      {browserMode?<div><Play/><h2>Bring your results</h2><p>Record a run manually or fill your queue from JSON. Try a sample to see both scheduling goals.</p></div>:<div><Play/><h2>Run from the browser</h2><p>Upload a ZIP or connect GitHub. Run Python, JavaScript and TypeScript tests on new revisions while the project is open.</p></div>}
       <div><ChartNoAxesCombined/><h2>Compare cycles</h2><p>Explore failure rates, individual test times and the order of each run.</p></div>
     </div>}
   </div>

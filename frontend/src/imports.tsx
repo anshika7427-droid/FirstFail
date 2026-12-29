@@ -138,7 +138,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
           {exists&&<label className="agree"><input type="checkbox" required key={name}/>Replace this project's source and keep its cycle history</label>}
           <label>Run order<select name="mode" disabled={busy}><option value="any">Any failure</option><option value="change">Pass to fail</option></select></label>
           {git&&<label className="agree"><input type="checkbox" name="auto" defaultChecked disabled={busy}/>Run automatically on default branch changes while this project is open</label>}
-          <p>Use test_*.py, *.test.js or *.test.ts files. FirstFail installs Python wheels from requirements.txt and npm packages from package.json before running tests offline. Dependency and Node projects report one result per test file.</p>
+          <p>Use test_*.py, *.test.js or *.test.ts files. FirstFail installs Python wheels from requirements.txt and test or dev requirements files, plus npm packages from package.json before running tests offline. Dependency and Node projects report one result per test file.</p>
           {!git&&<p>Remove secrets before uploading. FirstFail stores your ZIP for reruns.</p>}
           {warning}
         </div>

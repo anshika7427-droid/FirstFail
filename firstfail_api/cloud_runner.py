@@ -21,11 +21,15 @@ def execute_cloud(root, order):
 async def run(root, order):
     from vercel.sandbox import create_sandbox, NetworkPolicy
     packages = ['pytest']
-    req = root / 'requirements.txt'
     python = any(t.endswith('.py') for t in order)
-    if python and req.is_file():
+    for filename in ('requirements.txt', 'requirements-dev.txt', 'requirements-test.txt'):
+        req = root / filename
+        if not python or not req.is_file():
+            continue
         for line in req.read_text(errors='replace').splitlines():
             spec = line.partition('#')[0].strip()
+            if spec in ('-r requirements.txt', '--requirement requirements.txt'):
+                continue
             if spec:
                 if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._,+!~<>=*\[\] -]*', spec):
                     raise HTTPException(422, 'Only public Python wheel requirements are supported.')
@@ -59,7 +63,7 @@ async def run(root, order):
         rows = []
         for name in order:
             start = time.monotonic()
-            test = ('PYTHONPATH=/tmp/deps:.:src python3 -m pytest -q --tb=short -- "$1"'
+            test = ('PYTHONPATH=/tmp/deps:.:src python3 -m pytest -q --disable-warnings --tb=short -- "$1"'
                     if name.endswith('.py') else
                     'if [ -x node_modules/.bin/vitest ]; then node_modules/.bin/vitest run "$1"; '
                     'elif [ -x node_modules/.bin/jest ]; then node_modules/.bin/jest --runInBand '
