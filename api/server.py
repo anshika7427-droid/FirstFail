@@ -1,7 +1,12 @@
+import logging
 import base64
 import hmac
 import os
 from fastapi import FastAPI
+
+# GitHub private archive redirect URLs carry short-lived authorization.
+for name in ('httpx', 'httpx2', 'httpcore', 'httpcore2'):
+    logging.getLogger(name).setLevel(logging.WARNING)
 
 url = os.environ.get('DATABASE_URL') or os.environ['POSTGRES_URL']
 os.environ['FIRSTFAIL_ORIGIN'] = 'https://firstfail.vercel.app'

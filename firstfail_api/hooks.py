@@ -125,10 +125,11 @@ def install(app, engine, current, source):
 
 def process(engine, uid):
     from .imports import run, Source
-    with transaction(engine) as db:
-        job = db.get(Delivery, uid)
+    with transaction(engine, write=True) as db:
+        job = db.get(Delivery, uid, with_for_update=True)
         if not job or job.state in ('completed','failed'):
             return
+        job.state = 'running'
     try:
         run(engine, job.slug, scheduled=True, delivery=uid)
     except HTTPException as exc:
