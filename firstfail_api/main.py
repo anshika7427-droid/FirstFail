@@ -32,6 +32,9 @@ def create_app(database_url=None):
 
     @asynccontextmanager
     async def lifespan(_app):
+        if cloud:
+            yield
+            return
         try:
             Base.metadata.create_all(engine)
             stop = imports.monitor(engine)
@@ -85,10 +88,20 @@ def create_app(database_url=None):
         origin = request.headers.get('origin')
         if origin and origin != (os.environ['FIRSTFAIL_ORIGIN'] if cloud else 'http://' + request.headers['host']):
             return JSONResponse({'detail': 'Invalid origin.'}, status_code=403)
+        if cloud and request.method not in ('GET','HEAD'):
+            if request.headers.get('content-type','').partition(';')[0].strip().lower() != 'application/json':
+                return JSONResponse({'detail':'Expected JSON.'},status_code=415)
+            cap = 4300000 if path in ('/uploads','/imports') or path.startswith('/hooks/') else 500000
+            if path.startswith('/auth/') or path == '/github/verify':
+                cap = 8192
+            size = request.headers.get('content-length','')
+            if (size.isdecimal() and int(size)>cap) or len(await request.body())>cap:
+                return JSONResponse({'detail':'Request too large.'},status_code=413)
         response = await call_next(request)
         response.headers['Cache-Control'] = 'no-store'
         return response
 
+    app.state.engine = engine
     current = accounts.install(app, engine)
     imports.install(app, engine, current)
 

@@ -19,12 +19,12 @@ from pydantic import SecretStr, BaseModel, Field, ValidationError
 from sqlalchemy import ForeignKey, JSON, select
 from sqlalchemy.orm import Mapped, mapped_column
 
-from . import service, credentials, toolchain, limits
-from .accounts import Owner
+from . import service, credentials, toolchain, limits, hooks, uploads
+from .accounts import Owner, throttle
 from .database import Base, Project, Cycle, transaction
 from .schemas import Slug, PlanIn, ResultsIn, Mode
 
-MAX = 5_000_000
+MAX = uploads.MAX
 lock = Lock()
 
 
@@ -44,6 +44,7 @@ class Source(Base):
 class ImportBody(BaseModel):
     slug: Slug
     token: SecretStr = SecretStr("")
+    ticket: str = Field(default="", max_length=64)
     archive: str = Field(default='', max_length=6700000)
     repo: str = Field(default='', max_length=190)
     auto: bool = False
@@ -91,7 +92,7 @@ def github(url, token=''):
             for chunk in response.iter_raw():
                 raw.extend(chunk)
                 if len(raw) > MAX:
-                    reject('Repository archive exceeds 5 MB.')
+                    reject('Repository archive exceeds 15 MB.')
             return bytes(raw)
     except httpx2.HTTPError:
         reject('Cannot reach GitHub. Check your connection or upload a ZIP.')
@@ -108,7 +109,7 @@ def latest(repo,token=""):
 
 def unpack(raw, root):
     if len(raw) > MAX:
-        reject('ZIP exceeds 5 MB.')
+        reject('ZIP exceeds 15 MB.')
     try:
         with zipfile.ZipFile(BytesIO(raw)) as z:
             entries = z.infolist()
@@ -116,8 +117,8 @@ def unpack(raw, root):
                    or (e.external_attr >> 16) & 0o170000 == 0o120000
                    or e.flag_bits & 1 for e in entries):
                 reject('Only unencrypted, regular ZIP entries using store or deflate are supported.')
-            if len(entries) > 2000 or sum(e.file_size for e in entries) > 20000000:
-                reject('ZIP exceeds 2,000 entries or 20 MB expanded.')
+            if len(entries) > 2000 or sum(e.file_size for e in entries) > 40000000:
+                reject('ZIP exceeds 2,000 entries or 40 MB expanded.')
             files = []
             for e in entries:
                 parts = e.filename.split('/')
@@ -162,7 +163,7 @@ def guest(root, order=None):
     return value
 
 
-def run(engine, slug, body=None, scheduled=False, creator=None):
+def run(engine, slug, body=None, scheduled=False, creator=None, delivery=None, staged=None):
     if not lock.acquire(blocking=False):
         raise HTTPException(409,'Import runner busy. Try again shortly.')
     try:
@@ -170,17 +171,24 @@ def run(engine, slug, body=None, scheduled=False, creator=None):
             source = db.get(Source, slug)
             if scheduled and (not source or not source.auto):
                 return
+            if delivery:
+                job = db.get(hooks.Delivery, delivery)
+                hook = db.get(hooks.Hook, slug)
+                if not job or job.cycle or not hook or job.generation != hook.generation:
+                    return
+            if scheduled and not delivery and db.get(hooks.Hook,slug):
+                return
             saved = db.get(credentials.Credential,slug)
             if body:
                 token=body.token.get_secret_value().strip()
                 if token and (not body.repo or not re.fullmatch('[A-Za-z0-9_]{20,255}',token)):
                     reject('Provide a valid GitHub access token for a repository.')
-                if bool(body.repo) == bool(body.archive):
+                if sum(map(bool,(body.repo,body.archive,staged))) != 1:
                     reject('Choose one ZIP or GitHub repository.')
                 repo = repository(body.repo) if body.repo else ''
                 mode, auto = body.mode, bool(repo and body.auto)
                 try:
-                    raw = base64.b64decode(body.archive, validate=True)
+                    raw = staged or base64.b64decode(body.archive, validate=True)
                 except (binascii.Error, ValueError):
                     reject('Invalid ZIP encoding.')
             else:
@@ -191,8 +199,8 @@ def run(engine, slug, body=None, scheduled=False, creator=None):
             previous = source.revision if source else ''
         if not scheduled:
             limits.reserve(engine,slug,creator)
-        revision = latest(repo,token) if token else latest(repo) if repo else ''
-        if scheduled and previous == revision:
+        revision = job.revision if delivery else latest(repo,token) if token else latest(repo) if repo else ''
+        if scheduled and not delivery and previous == revision:
             if source.error:
                 with transaction(engine, write=True) as db:
                     db.get(Source,slug).error = ''
@@ -236,14 +244,27 @@ def run(engine, slug, body=None, scheduled=False, creator=None):
                 db.flush()
                 db.add(Owner(slug=slug,username=creator))
             service.project(db,slug,lock=True)
+            if delivery:
+                job = db.get(hooks.Delivery, delivery, with_for_update=True)
+                current = db.get(Source, slug)
+                if not job or job.cycle or not current or not current.auto or current.repo != repo:
+                    return
+                job.state, job.cycle = 'completed', number
+            if not body and not db.get(Source,slug):
+                raise HTTPException(409,'Source disconnected.')
             if db.get(Cycle,(slug,number)):
                 reject('Cycle changed during execution. Retry.')
             service.plan(db,slug,plan)
             service.complete(db,slug,number,batch)
             source = db.get(Source,slug)
+            if body:
+                hooks.invalidate(db, slug)
             if source is None:
                 source = Source(slug=slug)
                 db.add(source)
+            if not repo and body:
+                with db.no_autoflush:
+                    uploads.capacity(db, len(raw), Source, slug)
             source.repo,source.revision,source.archive = repo,revision,raw if not repo else b''
             source.mode,source.last,source.error = mode,number,''
             source.failures = {r.name:m for r,m in zip(batch.results,messages) if r.verdict}
@@ -286,10 +307,13 @@ def monitor(engine):
 
 
 def install(app, engine, current):
+    uploads.install(app,engine,current,Source)
+    hooks.install(app,engine,current,Source)
     path = '/projects/{slug}/source'
 
     @app.post('/github/verify')
     def verify(body: AccessCheck, user=Depends(current)):
+        throttle(engine,"verify",user,6)
         repo = repository(body.repo)
         token = body.token.get_secret_value().strip()
         if not re.fullmatch('[A-Za-z0-9_]{20,255}',token):
@@ -314,7 +338,7 @@ def install(app, engine, current):
     def info(slug: Slug, user=Depends(current)):
         with transaction(engine) as db:
             s = db.get(Source,slug)
-            return None if not s else dict(authenticated=bool(db.get(credentials.Credential,slug)),repo=s.repo, revision=s.revision, auto=s.auto,
+            return None if not s else dict(webhook=hooks.status(db,slug),authenticated=bool(db.get(credentials.Credential,slug)),repo=s.repo, revision=s.revision, auto=s.auto,
                 cycle=s.last, failures=s.failures,error=s.error)
 
     @app.post('/imports')
@@ -328,11 +352,14 @@ def install(app, engine, current):
                     raise HTTPException(409,'Choose a different project name.')
             else:
                 limits.project_slot(db,user)
-        return run(engine,body.slug,body,creator=creator)
+        staged = uploads.consume(engine,user,body.ticket) if body.ticket else None
+        return run(engine,body.slug,body,creator=creator,staged=staged)
 
     @app.post(path+'/disconnect')
     def disconnect(slug: Slug, user=Depends(current)):
         with lock, transaction(engine,write=True) as db:
+            db.get(Project,slug,with_for_update=True)
+            hooks.invalidate(db,slug)
             for model in (credentials.Credential,Source):
                 row=db.get(model,slug)
                 if row:
@@ -345,6 +372,7 @@ def install(app, engine, current):
 
     @app.post(path+'/sync')
     def sync(slug: Slug, user=Depends(current)):
+        throttle(engine,"sync",user,12)
         return run(engine,slug,scheduled=True)
 
     @app.post(path+'/watch')
@@ -354,4 +382,6 @@ def install(app, engine, current):
             if not s or not s.repo:
                 reject('Connect GitHub first.')
             s.auto = body.auto
+            if not body.auto:
+                hooks.invalidate(db,slug)
         return {'auto':body.auto}

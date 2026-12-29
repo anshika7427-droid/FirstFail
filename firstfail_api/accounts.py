@@ -33,6 +33,28 @@ class Owner(Base):
     username: Mapped[str] = mapped_column(ForeignKey('ff_accounts.username'), index=True)
 
 
+class Throttle(Base):
+    __tablename__ = 'ff_throttle'
+    bucket: Mapped[str] = mapped_column(primary_key=True)
+    minute: Mapped[int] = mapped_column(index=True)
+    count: Mapped[int]
+
+
+def throttle(engine, scope, key, cap):
+    if not os.getenv('FIRSTFAIL_VERCEL'):
+        return
+    from sqlalchemy.dialects.postgresql import insert
+    minute = int(time.time()//60)
+    bucket = hashlib.sha256(f'{scope}:{minute}:{key}'.encode()).hexdigest()
+    with transaction(engine,write=True) as db:
+        db.execute(delete(Throttle).where(Throttle.minute < minute-1))
+        stmt = insert(Throttle).values(bucket=bucket,minute=minute,count=1)
+        attempts = db.scalar(stmt.on_conflict_do_update(
+            index_elements=[Throttle.bucket],set_={'count':Throttle.count+1}).returning(Throttle.count))
+    if attempts>cap:
+        raise HTTPException(429,'Too many requests. Try again in a minute.')
+
+
 class Credentials(BaseModel):
     username: str = Field(pattern=r'^[a-zA-Z0-9_-]{3,40}$')
     password: str = Field(min_length=12, max_length=256)
@@ -80,6 +102,9 @@ def install(app, engine):
     def authenticate(body: Credentials, request: Request, response: Response):
         user = body.username.lower()
         now = int(time.time())
+        ip = request.headers.get('x-vercel-forwarded-for') or request.headers.get('x-forwarded-for','')
+        throttle(engine,'auth-ip',ip.split(',')[0].strip(),30)
+        throttle(engine,'auth-user',user,10)
         with lock:
             attempts[:] = [(name,t) for name,t in attempts if t > now - 60]
             if len(attempts) >= 180 or sum(name==user for name,_ in attempts)>=10:

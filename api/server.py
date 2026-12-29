@@ -12,4 +12,5 @@ os.environ.setdefault('FIRSTFAIL_TOKEN_KEY', base64.urlsafe_b64encode(
 from firstfail_api.main import create_app
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-app.mount('/api', create_app(url.replace('postgres://', 'postgresql://', 1)))
+backend = create_app(url.replace('postgres://', 'postgresql://', 1))
+app.mount('/api', backend)

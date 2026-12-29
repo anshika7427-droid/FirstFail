@@ -1361,3 +1361,9 @@ input[type='checkbox'] {
 .sourcePanel details{min-width:0}
 .sourcePanel .agree{margin:0}
 @media(max-width:540px){.sourceBar button{font-size:12px;padding:8px}.sourcePanel{padding:14px}.sourceTitle{width:100%}}
+
+.pushSetup { padding:16px; background:#f2f9f7; border:1px solid #cbe4dc; border-radius:12px; margin-top:14px; overflow-wrap:anywhere }
+.pushSetup p,.pushSetup small { display:block; margin:8px 0; line-height:1.55 }
+.pushSetup label { display:block; margin-top:12px }
+.pushSetup input { display:block; padding:10px; width:100%; margin-top:5px; font-family:monospace }
+.pushSetup button { margin:6px 8px 0 0 }
