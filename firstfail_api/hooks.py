@@ -1,4 +1,4 @@
-﻿"""Signed GitHub push deliveries. Queue messages contain only opaque IDs."""
+"""Signed GitHub push deliveries. Persist verified pushes before dispatching a background run."""
 import hashlib
 import hmac
 import json
@@ -6,7 +6,7 @@ import re
 import secrets
 import time
 
-from fastapi import Depends, HTTPException, Request
+from fastapi import BackgroundTasks, Depends, HTTPException, Request
 from sqlalchemy import ForeignKey, select, delete
 from sqlalchemy.orm import Mapped, mapped_column
 from starlette.concurrency import run_in_threadpool
@@ -80,8 +80,12 @@ def receive(engine, source, slug, raw, signature, event):
                 Delivery.slug == slug, Delivery.created > int(time.time())-3600))
             if recent >= 12:
                 raise HTTPException(429, 'Push quota reached. Redeliver next hour.')
-        if old and old.state != 'pending':
-            return None
+        if old:
+            # Permit explicit redelivery of a failed or abandoned run.
+            if old.state == 'failed' or (not old.cycle and time.time()-old.created > 300):
+                old.state, old.created = 'pending', int(time.time())
+            else:
+                return None
         if not old:
             db.add(Delivery(uid=uid, slug=slug, generation=hook.generation, revision=revision,
                             state='pending', created=int(time.time())))
@@ -104,22 +108,17 @@ def install(app, engine, current, source):
             return {'secret': key}
 
     @app.post('/hooks/github/{slug}', status_code=202)
-    async def github_event(slug: Slug, request: Request):
+    async def github_event(slug: Slug, request: Request, background: BackgroundTasks):
         raw = await request.body()
         uid = await run_in_threadpool(receive, engine, source, slug, raw,
                                     request.headers.get('x-hub-signature-256',''),
                                     request.headers.get('x-github-event',''))
         if uid:
-            from vercel.queue import send
-            try:
-                proof = credentials.vault().encrypt(uid.encode()).decode()
-                await send('firstfail-push', {'proof':proof}, idempotency_key=uid)
-            except Exception:
-                raise HTTPException(503, 'Queue unavailable. Redeliver this event from GitHub.')
             with transaction(engine, write=True) as db:
                 row = db.get(Delivery, uid, with_for_update=True)
                 if row and row.state == 'pending':
                     row.state = 'queued'
+                    background.add_task(process, engine, uid)
         return {'accepted': True}
 
 
@@ -132,12 +131,11 @@ def process(engine, uid):
         job.state = 'running'
     try:
         run(engine, job.slug, scheduled=True, delivery=uid)
-    except HTTPException as exc:
-        if exc.status_code in (409,503) and time.time()-job.created < 600:
-            raise
+    except Exception as exc:
+        detail = exc.detail if isinstance(exc,HTTPException) else 'Run interrupted. Redeliver from GitHub.'
         with transaction(engine, write=True) as db:
             row = db.get(Delivery, uid, with_for_update=True)
             src = db.get(Source, job.slug)
             if row and src and not row.cycle:
                 row.state = 'failed'
-                src.error = 'Push '+job.revision[:8]+': '+str(exc.detail)[:240]
+                src.error = 'Push '+job.revision[:8]+': '+str(detail)[:240]

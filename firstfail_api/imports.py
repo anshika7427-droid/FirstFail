@@ -164,7 +164,7 @@ def guest(root, order=None):
 
 
 def run(engine, slug, body=None, scheduled=False, creator=None, delivery=None, staged=None):
-    if not lock.acquire(blocking=False):
+    if not lock.acquire(timeout=25 if delivery else 0):
         raise HTTPException(409,'Import runner busy. Try again shortly.')
     try:
         with transaction(engine) as db:

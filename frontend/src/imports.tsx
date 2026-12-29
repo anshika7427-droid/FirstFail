@@ -118,6 +118,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
           <button onClick={()=>void navigator.clipboard.writeText(secret).catch(()=>fail('Select and copy the secret manually.'))}>Copy secret</button>
           <button onClick={()=>{setSecret('');update(v=>v+1)}}>Done</button>
         </div>}
+        {source.webhook?.state==='failed'&&<p>Open GitHub webhook settings and redeliver the failed push to retry.</p>}
         {source.webhook&&<small>Disabling runs or replacing the source invalidates this webhook. Remove it in GitHub too.</small>}
       </div>}
       {source&&source.cycle!==cycle&&<button className="link" onClick={()=>reload(slug,source.cycle)}>View latest imported run</button>}
