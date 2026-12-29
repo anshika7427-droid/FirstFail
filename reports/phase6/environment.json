@@ -1,0 +1,7 @@
+{
+  "python": "3.11.7",
+  "pandas": "3.1.2",
+  "numpy": "2.4.6",
+  "sklearn": "1.8.0",
+  "plan_digest": "e5af72143494aeb5861a5cea49348ada683f5a0ce99f7c5baa9c038d21cdb902"
+}

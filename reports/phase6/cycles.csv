@@ -1,0 +1,2539 @@
+Cycle,tests,qualifying_failures,total_cost,first_test,first_position,first_cost,first_pct,policy,target,period
+212,1,0,39050,,,,,FirstFail / any,any,validation
+213,26,1,747231,112175,10,133647,17.885633759841333,FirstFail / any,any,validation
+214,78,1,1910033,113234,1,41606,2.178286972005196,FirstFail / any,any,validation
+215,78,2,1910033,113234,1,41606,2.178286972005196,FirstFail / any,any,validation
+216,78,15,1910033,113234,1,41606,2.178286972005196,FirstFail / any,any,validation
+217,78,15,1910033,115911,1,3567,0.18675070011879377,FirstFail / any,any,validation
+218,77,72,1870983,115911,1,3567,0.19064844522905874,FirstFail / any,any,validation
+219,78,70,1910033,115911,1,3567,0.18675070011879377,FirstFail / any,any,validation
+220,78,36,1910033,115911,2,5411,0.2832935347190336,FirstFail / any,any,validation
+221,78,50,1910033,115911,3,6922,0.3624021155655426,FirstFail / any,any,validation
+222,81,75,2455878,115001,1,1844,0.07508516302519913,FirstFail / any,any,validation
+223,78,72,1910033,115001,1,1844,0.0965428346002399,FirstFail / any,any,validation
+224,78,70,1910033,115001,1,1844,0.0965428346002399,FirstFail / any,any,validation
+225,51,16,1359923,115911,2,5922,0.4354658315213435,FirstFail / any,any,validation
+226,78,45,1910033,115911,3,7665,0.40130196703407744,FirstFail / any,any,validation
+227,59,29,1467204,114053,19,441344,30.080615919803925,FirstFail / any,any,validation
+228,33,26,853043,115911,1,3567,0.4181500815316461,FirstFail / any,any,validation
+229,78,69,1910033,115001,1,1844,0.0965428346002399,FirstFail / any,any,validation
+230,72,21,1661178,115911,4,10020,0.603186413496928,FirstFail / any,any,validation
+231,78,53,1910033,112180,1,1000,0.05235511637757044,FirstFail / any,any,validation
+232,78,46,1910033,112486,2,3355,0.17565141544674884,FirstFail / any,any,validation
+233,1,1,39050,112175,1,39050,100.0,FirstFail / any,any,validation
+234,78,45,1910033,112486,1,2355,0.12329629906917838,FirstFail / any,any,validation
+235,66,15,1635558,115911,2,5922,0.36207826319824793,FirstFail / any,any,validation
+236,10,3,318049,112433,1,45758,14.387091297252939,FirstFail / any,any,validation
+237,78,50,1910033,115911,1,3567,0.18675070011879377,FirstFail / any,any,validation
+238,78,45,1910033,115911,1,3567,0.18675070011879377,FirstFail / any,any,validation
+239,79,25,1925526,112486,1,2355,0.12230424310032686,FirstFail / any,any,validation
+240,79,69,1925526,112486,1,2355,0.12230424310032686,FirstFail / any,any,validation
+241,78,5,1910033,113793,9,38775,2.030069637540294,FirstFail / any,any,validation
+242,78,2,1910033,113234,3,56182,2.9414151483246624,FirstFail / any,any,validation
+243,20,0,615528,,,,,FirstFail / any,any,validation
+244,78,6,1910033,113234,1,41606,2.178286972005196,FirstFail / any,any,validation
+245,77,4,1868010,115370,3,16246,0.8696955583749552,FirstFail / any,any,validation
+246,73,5,1785375,115370,1,7606,0.42601694321921163,FirstFail / any,any,validation
+247,78,3,1910033,113234,4,68120,3.5664305276400983,FirstFail / any,any,validation
+248,78,1,1910033,113234,2,52858,2.7673867414856184,FirstFail / any,any,validation
+249,76,3,1884856,113234,1,41606,2.2073834818150564,FirstFail / any,any,validation
+250,78,2,1910033,113234,1,41606,2.178286972005196,FirstFail / any,any,validation
+251,78,8,1910033,113234,2,45173,2.3650376721239894,FirstFail / any,any,validation
+252,77,4,1868029,113234,2,42606,2.280799709212223,FirstFail / any,any,validation
+253,78,10,1910033,112478,1,8620,0.4513011031746572,FirstFail / any,any,validation
+254,78,3,1910033,112478,2,13746,0.7196734297260833,FirstFail / any,any,validation
+255,78,3,1910033,112478,1,8620,0.4513011031746572,FirstFail / any,any,validation
+256,77,3,1868029,112478,1,8620,0.46144893896186834,FirstFail / any,any,validation
+257,78,3,1910033,112478,1,8620,0.4513011031746572,FirstFail / any,any,validation
+258,27,7,753793,112478,1,8620,1.1435500197003687,FirstFail / any,any,validation
+259,78,2,1910033,112478,2,9620,0.5036562195522276,FirstFail / any,any,validation
+260,78,2,1910033,112478,1,8620,0.4513011031746572,FirstFail / any,any,validation
+261,78,2,1910033,112478,1,8620,0.4513011031746572,FirstFail / any,any,validation
+262,78,17,1910033,112478,1,8620,0.4513011031746572,FirstFail / any,any,validation
+263,78,37,1910033,112486,1,2355,0.12329629906917838,FirstFail / any,any,validation
+264,15,3,456288,112478,2,9620,2.108317553825654,FirstFail / any,any,validation
+265,28,14,783199,112478,2,10975,1.4013041385395026,FirstFail / any,any,validation
+266,78,2,1900503,112478,2,9620,0.5061817845065227,FirstFail / any,any,validation
+267,80,4,1984317,112478,1,8620,0.43440639776809853,FirstFail / any,any,validation
+268,80,4,1984317,112478,1,8620,0.43440639776809853,FirstFail / any,any,validation
+269,79,3,1954911,112478,1,8620,0.44094078963185535,FirstFail / any,any,validation
+270,73,2,1766801,112479,1,38936,2.203756959612316,FirstFail / any,any,validation
+271,79,3,1954911,112478,1,8620,0.44094078963185535,FirstFail / any,any,validation
+272,27,7,753793,112478,1,8620,1.1435500197003687,FirstFail / any,any,validation
+273,79,3,1954911,112478,2,9620,0.492094013487059,FirstFail / any,any,validation
+274,79,3,1954911,112478,1,8620,0.44094078963185535,FirstFail / any,any,validation
+275,79,3,1954911,112478,1,8620,0.44094078963185535,FirstFail / any,any,validation
+276,78,4,1935253,112478,1,8620,0.4454197978248839,FirstFail / any,any,validation
+277,75,3,1795079,112478,1,8620,0.4802017070000819,FirstFail / any,any,validation
+278,79,3,1954911,112478,1,8620,0.44094078963185535,FirstFail / any,any,validation
+279,27,7,753793,112478,1,8620,1.1435500197003687,FirstFail / any,any,validation
+280,78,3,1909366,112478,2,9620,0.5038321620894056,FirstFail / any,any,validation
+281,80,4,1984317,112478,1,8620,0.43440639776809853,FirstFail / any,any,validation
+212,1,0,39050,,,,,FirstFail / any,change,validation
+213,26,1,747231,112175,10,133647,17.885633759841333,FirstFail / any,change,validation
+214,78,0,1910033,,,,,FirstFail / any,change,validation
+215,78,1,1910033,115922,28,247796,12.973388417896444,FirstFail / any,change,validation
+216,78,13,1910033,115911,7,67133,3.5147560277754364,FirstFail / any,change,validation
+217,78,0,1910033,,,,,FirstFail / any,change,validation
+218,77,57,1870983,115001,17,364060,19.458220625200763,FirstFail / any,change,validation
+219,78,0,1910033,,,,,FirstFail / any,change,validation
+220,78,1,1910033,112180,71,1681791,88.05036352775056,FirstFail / any,change,validation
+221,78,29,1910033,115001,37,869494,45.522459559599234,FirstFail / any,change,validation
+222,81,24,2455878,112486,52,1130512,46.032905543353536,FirstFail / any,change,validation
+223,78,0,1910033,,,,,FirstFail / any,change,validation
+224,78,0,1910033,,,,,FirstFail / any,change,validation
+225,51,2,1359923,112433,47,1212189,89.13659082168623,FirstFail / any,change,validation
+226,78,30,1910033,112486,44,956883,50.097720824718735,FirstFail / any,change,validation
+227,59,28,1467204,115001,27,759719,51.780052398984736,FirstFail / any,change,validation
+228,33,3,853043,112471,28,651657,76.3920458874875,FirstFail / any,change,validation
+229,78,21,1910033,112486,51,1176272,61.58385745167754,FirstFail / any,change,validation
+230,72,2,1661178,112180,69,1589147,95.6638602244913,FirstFail / any,change,validation
+231,78,31,1910033,112486,25,524128,27.44078243674324,FirstFail / any,change,validation
+232,78,0,1910033,,,,,FirstFail / any,change,validation
+233,1,0,39050,,,,,FirstFail / any,change,validation
+234,78,0,1910033,,,,,FirstFail / any,change,validation
+235,66,0,1635558,,,,,FirstFail / any,change,validation
+236,10,2,318049,112461,4,93519,29.40395976720568,FirstFail / any,change,validation
+237,78,34,1910033,115001,20,441776,23.12923389281756,FirstFail / any,change,validation
+238,78,22,1910033,112486,51,1153020,60.366496285666265,FirstFail / any,change,validation
+239,79,1,1925526,117667,59,1309052,67.98412485731171,FirstFail / any,change,validation
+240,79,44,1925526,115001,26,599976,31.15907030079054,FirstFail / any,change,validation
+241,78,2,1910033,120272,70,1653287,86.5580332905243,FirstFail / any,change,validation
+242,78,1,1910033,112484,57,1086499,56.88378158911391,FirstFail / any,change,validation
+243,20,0,615528,,,,,FirstFail / any,change,validation
+244,78,5,1910033,113793,6,54837,2.8709975167968302,FirstFail / any,change,validation
+245,77,0,1868010,,,,,FirstFail / any,change,validation
+246,73,1,1785375,112492,55,1085581,60.8040887768676,FirstFail / any,change,validation
+247,78,2,1910033,112485,27,272731,14.278863244771163,FirstFail / any,change,validation
+248,78,0,1910033,,,,,FirstFail / any,change,validation
+249,76,2,1884856,112289,59,1147959,60.90433433641615,FirstFail / any,change,validation
+250,78,1,1910033,115911,10,154031,8.064310930753553,FirstFail / any,change,validation
+251,78,7,1910033,112180,3,46173,2.41739278850156,FirstFail / any,change,validation
+252,77,3,1868029,112478,23,348449,18.653297138320657,FirstFail / any,change,validation
+253,78,7,1910033,114909,14,171098,8.957855701969548,FirstFail / any,change,validation
+254,78,0,1910033,,,,,FirstFail / any,change,validation
+255,78,0,1910033,,,,,FirstFail / any,change,validation
+256,77,0,1868029,,,,,FirstFail / any,change,validation
+257,78,0,1910033,,,,,FirstFail / any,change,validation
+258,27,5,753793,112180,3,48556,6.441556236261149,FirstFail / any,change,validation
+259,78,0,1910033,,,,,FirstFail / any,change,validation
+260,78,0,1910033,,,,,FirstFail / any,change,validation
+261,78,0,1910033,,,,,FirstFail / any,change,validation
+262,78,15,1910033,112486,6,55009,2.8800025968137724,FirstFail / any,change,validation
+263,78,20,1910033,112180,18,486530,25.472334771179344,FirstFail / any,change,validation
+264,15,0,456288,,,,,FirstFail / any,change,validation
+265,28,10,783199,112180,16,391819,50.02802608277079,FirstFail / any,change,validation
+266,78,0,1900503,,,,,FirstFail / any,change,validation
+267,80,0,1984317,,,,,FirstFail / any,change,validation
+268,80,0,1984317,,,,,FirstFail / any,change,validation
+269,79,0,1954911,,,,,FirstFail / any,change,validation
+270,73,0,1766801,,,,,FirstFail / any,change,validation
+271,79,0,1954911,,,,,FirstFail / any,change,validation
+272,27,5,753793,112180,3,48556,6.441556236261149,FirstFail / any,change,validation
+273,79,0,1954911,,,,,FirstFail / any,change,validation
+274,79,0,1954911,,,,,FirstFail / any,change,validation
+275,79,0,1954911,,,,,FirstFail / any,change,validation
+276,78,1,1935253,120272,22,205840,10.636335404208133,FirstFail / any,change,validation
+277,75,0,1795079,,,,,FirstFail / any,change,validation
+278,79,0,1954911,,,,,FirstFail / any,change,validation
+279,27,5,753793,112180,3,48556,6.441556236261149,FirstFail / any,change,validation
+280,78,0,1909366,,,,,FirstFail / any,change,validation
+281,80,0,1984317,,,,,FirstFail / any,change,validation
+212,1,0,39050,,,,,Previous failures first,any,validation
+213,26,1,747231,112175,15,260645,34.88144897628712,Previous failures first,any,validation
+214,78,1,1910033,113234,2,80656,4.222754266549321,Previous failures first,any,validation
+215,78,2,1910033,113234,1,41606,2.178286972005196,Previous failures first,any,validation
+216,78,15,1910033,115922,1,14507,0.7595156732894144,Previous failures first,any,validation
+217,78,15,1910033,115911,1,3567,0.18675070011879377,Previous failures first,any,validation
+218,77,72,1870983,115911,1,3567,0.19064844522905874,Previous failures first,any,validation
+219,78,70,1910033,115001,1,1844,0.0965428346002399,Previous failures first,any,validation
+220,78,36,1910033,112486,3,6453,0.33784756598446203,Previous failures first,any,validation
+221,78,50,1910033,115911,3,6922,0.3624021155655426,Previous failures first,any,validation
+222,81,75,2455878,115001,1,1844,0.07508516302519913,Previous failures first,any,validation
+223,78,72,1910033,115001,1,1844,0.0965428346002399,Previous failures first,any,validation
+224,78,70,1910033,115001,1,1844,0.0965428346002399,Previous failures first,any,validation
+225,51,16,1359923,115911,2,5922,0.4354658315213435,Previous failures first,any,validation
+226,78,45,1910033,115911,3,7665,0.40130196703407744,Previous failures first,any,validation
+227,59,29,1467204,114053,19,441344,30.080615919803925,Previous failures first,any,validation
+228,33,26,853043,115911,1,3567,0.4181500815316461,Previous failures first,any,validation
+229,78,69,1910033,115001,1,1844,0.0965428346002399,Previous failures first,any,validation
+230,72,21,1661178,115911,4,10020,0.603186413496928,Previous failures first,any,validation
+231,78,53,1910033,112180,1,1000,0.05235511637757044,Previous failures first,any,validation
+232,78,46,1910033,112486,2,3355,0.17565141544674884,Previous failures first,any,validation
+233,1,1,39050,112175,1,39050,100.0,Previous failures first,any,validation
+234,78,45,1910033,112486,1,2355,0.12329629906917838,Previous failures first,any,validation
+235,66,15,1635558,115911,2,5922,0.36207826319824793,Previous failures first,any,validation
+236,10,3,318049,112433,1,45758,14.387091297252939,Previous failures first,any,validation
+237,78,50,1910033,115911,1,3567,0.18675070011879377,Previous failures first,any,validation
+238,78,45,1910033,115001,1,1844,0.0965428346002399,Previous failures first,any,validation
+239,79,25,1925526,112486,2,4199,0.21807028313302443,Previous failures first,any,validation
+240,79,69,1925526,112486,1,2355,0.12230424310032686,Previous failures first,any,validation
+241,78,5,1910033,113793,6,18660,0.9769464716054644,Previous failures first,any,validation
+242,78,2,1910033,113234,4,85010,4.4507084432572634,Previous failures first,any,validation
+243,20,0,615528,,,,,Previous failures first,any,validation
+244,78,6,1910033,113234,1,41606,2.178286972005196,Previous failures first,any,validation
+245,77,4,1868010,115370,3,16246,0.8696955583749552,Previous failures first,any,validation
+246,73,5,1785375,115370,1,7606,0.42601694321921163,Previous failures first,any,validation
+247,78,3,1910033,113234,4,68120,3.5664305276400983,Previous failures first,any,validation
+248,78,1,1910033,113234,3,74501,3.9005085252453755,Previous failures first,any,validation
+249,76,3,1884856,113234,1,41606,2.2073834818150564,Previous failures first,any,validation
+250,78,2,1910033,113234,2,80663,4.223120752363965,Previous failures first,any,validation
+251,78,8,1910033,113234,2,45173,2.3650376721239894,Previous failures first,any,validation
+252,77,4,1868029,113234,4,120713,6.462051713329933,Previous failures first,any,validation
+253,78,10,1910033,112478,1,8620,0.4513011031746572,Previous failures first,any,validation
+254,78,3,1910033,112478,3,21544,1.1279386272383776,Previous failures first,any,validation
+255,78,3,1910033,112478,1,8620,0.4513011031746572,Previous failures first,any,validation
+256,77,3,1868029,112478,1,8620,0.46144893896186834,Previous failures first,any,validation
+257,78,3,1910033,112478,1,8620,0.4513011031746572,Previous failures first,any,validation
+258,27,7,753793,112478,1,8620,1.1435500197003687,Previous failures first,any,validation
+259,78,2,1910033,112478,2,9620,0.5036562195522276,Previous failures first,any,validation
+260,78,2,1910033,112478,1,8620,0.4513011031746572,Previous failures first,any,validation
+261,78,2,1910033,112478,1,8620,0.4513011031746572,Previous failures first,any,validation
+262,78,17,1910033,112478,1,8620,0.4513011031746572,Previous failures first,any,validation
+263,78,37,1910033,112486,1,2355,0.12329629906917838,Previous failures first,any,validation
+264,15,3,456288,112478,2,9620,2.108317553825654,Previous failures first,any,validation
+265,28,14,783199,112478,3,17537,2.2391499478421193,Previous failures first,any,validation
+266,78,2,1900503,112478,6,34524,1.8165717181188348,Previous failures first,any,validation
+267,80,4,1984317,112478,1,8620,0.43440639776809853,Previous failures first,any,validation
+268,80,4,1984317,112478,1,8620,0.43440639776809853,Previous failures first,any,validation
+269,79,3,1954911,112478,1,8620,0.44094078963185535,Previous failures first,any,validation
+270,73,2,1766801,112479,1,38936,2.203756959612316,Previous failures first,any,validation
+271,79,3,1954911,112478,1,8620,0.44094078963185535,Previous failures first,any,validation
+272,27,7,753793,112478,1,8620,1.1435500197003687,Previous failures first,any,validation
+273,79,3,1954911,112478,2,9620,0.492094013487059,Previous failures first,any,validation
+274,79,3,1954911,112478,1,8620,0.44094078963185535,Previous failures first,any,validation
+275,79,3,1954911,112478,1,8620,0.44094078963185535,Previous failures first,any,validation
+276,78,4,1935253,112478,1,8620,0.4454197978248839,Previous failures first,any,validation
+277,75,3,1795079,112478,1,8620,0.4802017070000819,Previous failures first,any,validation
+278,79,3,1954911,112478,1,8620,0.44094078963185535,Previous failures first,any,validation
+279,27,7,753793,112478,1,8620,1.1435500197003687,Previous failures first,any,validation
+280,78,3,1909366,112478,2,9620,0.5038321620894056,Previous failures first,any,validation
+281,80,4,1984317,112478,1,8620,0.43440639776809853,Previous failures first,any,validation
+212,1,0,39050,,,,,Previous failures first,change,validation
+213,26,1,747231,112175,15,260645,34.88144897628712,Previous failures first,change,validation
+214,78,0,1910033,,,,,Previous failures first,change,validation
+215,78,1,1910033,115922,28,247796,12.973388417896444,Previous failures first,change,validation
+216,78,13,1910033,115911,7,67133,3.5147560277754364,Previous failures first,change,validation
+217,78,0,1910033,,,,,Previous failures first,change,validation
+218,77,57,1870983,115001,17,364060,19.458220625200763,Previous failures first,change,validation
+219,78,0,1910033,,,,,Previous failures first,change,validation
+220,78,1,1910033,112180,71,1681791,88.05036352775056,Previous failures first,change,validation
+221,78,29,1910033,115001,37,869494,45.522459559599234,Previous failures first,change,validation
+222,81,24,2455878,112486,52,1130512,46.032905543353536,Previous failures first,change,validation
+223,78,0,1910033,,,,,Previous failures first,change,validation
+224,78,0,1910033,,,,,Previous failures first,change,validation
+225,51,2,1359923,112175,48,1227977,90.29753890477623,Previous failures first,change,validation
+226,78,30,1910033,112486,45,957883,50.150075941096304,Previous failures first,change,validation
+227,59,28,1467204,115001,28,760719,51.848209246975884,Previous failures first,change,validation
+228,33,3,853043,112471,30,713210,83.60774310321989,Previous failures first,change,validation
+229,78,21,1910033,112486,52,1177272,61.63621256805511,Previous failures first,change,validation
+230,72,2,1661178,112180,69,1589147,95.6638602244913,Previous failures first,change,validation
+231,78,31,1910033,112486,25,524128,27.44078243674324,Previous failures first,change,validation
+232,78,0,1910033,,,,,Previous failures first,change,validation
+233,1,0,39050,,,,,Previous failures first,change,validation
+234,78,0,1910033,,,,,Previous failures first,change,validation
+235,66,0,1635558,,,,,Previous failures first,change,validation
+236,10,2,318049,112461,5,104004,32.700621602331715,Previous failures first,change,validation
+237,78,34,1910033,115001,19,439421,23.00593759374838,Previous failures first,change,validation
+238,78,22,1910033,112486,52,1154020,60.41885140204384,Previous failures first,change,validation
+239,79,1,1925526,117667,58,1270566,65.98539827558807,Previous failures first,change,validation
+240,79,44,1925526,115001,27,600976,31.211004161979634,Previous failures first,change,validation
+241,78,2,1910033,120272,70,1653287,86.5580332905243,Previous failures first,change,validation
+242,78,1,1910033,112484,72,1633257,85.50936030948156,Previous failures first,change,validation
+243,20,0,615528,,,,,Previous failures first,change,validation
+244,78,5,1910033,115250,7,56801,2.9738229653623787,Previous failures first,change,validation
+245,77,0,1868010,,,,,Previous failures first,change,validation
+246,73,1,1785375,112492,62,1294969,72.53204508856683,Previous failures first,change,validation
+247,78,2,1910033,112485,25,238502,12.486799966283305,Previous failures first,change,validation
+248,78,0,1910033,,,,,Previous failures first,change,validation
+249,76,2,1884856,112289,58,1105936,58.67482714859915,Previous failures first,change,validation
+250,78,1,1910033,115911,8,138627,7.257832718073457,Previous failures first,change,validation
+251,78,7,1910033,112180,3,46173,2.41739278850156,Previous failures first,change,validation
+252,77,3,1868029,112478,22,337197,18.050951029132847,Previous failures first,change,validation
+253,78,7,1910033,114909,14,171098,8.957855701969548,Previous failures first,change,validation
+254,78,0,1910033,,,,,Previous failures first,change,validation
+255,78,0,1910033,,,,,Previous failures first,change,validation
+256,77,0,1868029,,,,,Previous failures first,change,validation
+257,78,0,1910033,,,,,Previous failures first,change,validation
+258,27,5,753793,112180,3,48556,6.441556236261149,Previous failures first,change,validation
+259,78,0,1910033,,,,,Previous failures first,change,validation
+260,78,0,1910033,,,,,Previous failures first,change,validation
+261,78,0,1910033,,,,,Previous failures first,change,validation
+262,78,15,1910033,112486,6,55009,2.8800025968137724,Previous failures first,change,validation
+263,78,20,1910033,112180,18,486530,25.472334771179344,Previous failures first,change,validation
+264,15,0,456288,,,,,Previous failures first,change,validation
+265,28,10,783199,112180,16,391819,50.02802608277079,Previous failures first,change,validation
+266,78,0,1900503,,,,,Previous failures first,change,validation
+267,80,0,1984317,,,,,Previous failures first,change,validation
+268,80,0,1984317,,,,,Previous failures first,change,validation
+269,79,0,1954911,,,,,Previous failures first,change,validation
+270,73,0,1766801,,,,,Previous failures first,change,validation
+271,79,0,1954911,,,,,Previous failures first,change,validation
+272,27,5,753793,112180,3,48556,6.441556236261149,Previous failures first,change,validation
+273,79,0,1954911,,,,,Previous failures first,change,validation
+274,79,0,1954911,,,,,Previous failures first,change,validation
+275,79,0,1954911,,,,,Previous failures first,change,validation
+276,78,1,1935253,120272,22,205840,10.636335404208133,Previous failures first,change,validation
+277,75,0,1795079,,,,,Previous failures first,change,validation
+278,79,0,1954911,,,,,Previous failures first,change,validation
+279,27,5,753793,112180,3,48556,6.441556236261149,Previous failures first,change,validation
+280,78,0,1909366,,,,,Previous failures first,change,validation
+281,80,0,1984317,,,,,Previous failures first,change,validation
+212,1,0,39050,,,,,FirstFail / change,any,validation
+213,26,1,747231,112175,10,133647,17.885633759841333,FirstFail / change,any,validation
+214,78,1,1910033,113234,77,1870983,97.95553270545588,FirstFail / change,any,validation
+215,78,2,1910033,115922,27,206190,10.795101445891248,FirstFail / change,any,validation
+216,78,15,1910033,115911,5,11020,0.5769533824808263,FirstFail / change,any,validation
+217,78,15,1910033,115911,64,1552384,81.27524498267832,FirstFail / change,any,validation
+218,77,72,1870983,115001,2,2844,0.15200565691938409,FirstFail / change,any,validation
+219,78,70,1910033,115911,7,162786,8.522679974639182,FirstFail / change,any,validation
+220,78,36,1910033,112180,1,1000,0.05235511637757044,FirstFail / change,any,validation
+221,78,50,1910033,115001,1,1844,0.0965428346002399,FirstFail / change,any,validation
+222,81,75,2455878,112486,2,3355,0.13661102058001254,FirstFail / change,any,validation
+223,78,72,1910033,115001,6,122013,6.388004814576502,FirstFail / change,any,validation
+224,78,70,1910033,115001,7,161063,8.432472109120628,FirstFail / change,any,validation
+225,51,16,1359923,112433,4,81508,5.9935746362110205,FirstFail / change,any,validation
+226,78,45,1910033,112486,1,2355,0.12329629906917838,FirstFail / change,any,validation
+227,59,29,1467204,115001,1,1844,0.1256812276956715,FirstFail / change,any,validation
+228,33,26,853043,112471,4,81450,9.548170490819338,FirstFail / change,any,validation
+229,78,69,1910033,112486,1,2355,0.12329629906917838,FirstFail / change,any,validation
+230,72,21,1661178,112180,1,1000,0.06019824485997286,FirstFail / change,any,validation
+231,78,53,1910033,112486,3,6453,0.33784756598446203,FirstFail / change,any,validation
+232,78,46,1910033,112486,27,525392,27.50695930384449,FirstFail / change,any,validation
+233,1,1,39050,112175,1,39050,100.0,FirstFail / change,any,validation
+234,78,45,1910033,112486,33,718802,37.63296236243039,FirstFail / change,any,validation
+235,66,15,1635558,115911,23,486944,29.77234680763385,FirstFail / change,any,validation
+236,10,3,318049,112461,3,47761,15.016868469952744,FirstFail / change,any,validation
+237,78,50,1910033,115001,3,5199,0.2721942500469887,FirstFail / change,any,validation
+238,78,45,1910033,112486,1,2355,0.12329629906917838,FirstFail / change,any,validation
+239,79,25,1925526,117667,14,145325,7.547288377305733,FirstFail / change,any,validation
+240,79,69,1925526,115001,1,1844,0.09576604003269756,FirstFail / change,any,validation
+241,78,5,1910033,120272,2,11111,0.5817176980711851,FirstFail / change,any,validation
+242,78,2,1910033,112484,52,957503,50.13018099687283,FirstFail / change,any,validation
+243,20,0,615528,,,,,FirstFail / change,any,validation
+244,78,6,1910033,113793,5,13231,0.6927105447916345,FirstFail / change,any,validation
+245,77,4,1868010,115370,74,1807496,96.76050984737769,FirstFail / change,any,validation
+246,73,5,1785375,112492,51,1017461,56.98864384233004,FirstFail / change,any,validation
+247,78,3,1910033,112485,22,162588,8.512313661596423,FirstFail / change,any,validation
+248,78,1,1910033,113234,77,1888390,98.86687821624024,FirstFail / change,any,validation
+249,76,3,1884856,112289,58,1106353,58.69695085460109,FirstFail / change,any,validation
+250,78,2,1910033,115911,7,26424,1.3834315951609213,FirstFail / change,any,validation
+251,78,8,1910033,112180,1,1000,0.05235511637757044,FirstFail / change,any,validation
+252,77,4,1868029,112478,16,92458,4.949494895421859,FirstFail / change,any,validation
+253,78,10,1910033,114909,9,29821,1.5612819254955281,FirstFail / change,any,validation
+254,78,3,1910033,112478,70,1673310,87.6063397857524,FirstFail / change,any,validation
+255,78,3,1910033,112478,76,1829491,95.78321421671772,FirstFail / change,any,validation
+256,77,3,1868029,112478,75,1787487,95.68839670047949,FirstFail / change,any,validation
+257,78,3,1910033,112478,76,1829491,95.78321421671772,FirstFail / change,any,validation
+258,27,7,753793,112180,1,1000,0.13266241527846503,FirstFail / change,any,validation
+259,78,2,1910033,112478,72,1658495,86.83069873661869,FirstFail / change,any,validation
+260,78,2,1910033,112478,77,1871097,97.96150118872292,FirstFail / change,any,validation
+261,78,2,1910033,112478,77,1871097,97.96150118872292,FirstFail / change,any,validation
+262,78,17,1910033,112486,4,7453,0.3902026823620325,FirstFail / change,any,validation
+263,78,37,1910033,112180,1,1000,0.05235511637757044,FirstFail / change,any,validation
+264,15,3,456288,112478,4,42601,9.336427870117118,FirstFail / change,any,validation
+265,28,14,783199,112180,1,1000,0.12768147048195924,FirstFail / change,any,validation
+266,78,2,1900503,112478,55,1226555,64.53844061282723,FirstFail / change,any,validation
+267,80,4,1984317,112478,77,1871097,94.29425842745891,FirstFail / change,any,validation
+268,80,4,1984317,112478,77,1871097,94.29425842745891,FirstFail / change,any,validation
+269,79,3,1954911,112478,77,1871097,95.71264369579997,FirstFail / change,any,validation
+270,73,2,1766801,112479,72,1721923,97.45992899030507,FirstFail / change,any,validation
+271,79,3,1954911,112478,77,1871097,95.71264369579997,FirstFail / change,any,validation
+272,27,7,753793,112180,1,1000,0.13266241527846503,FirstFail / change,any,validation
+273,79,3,1954911,112478,73,1700101,86.96564702945557,FirstFail / change,any,validation
+274,79,3,1954911,112478,77,1871097,95.71264369579997,FirstFail / change,any,validation
+275,79,3,1954911,112478,77,1871097,95.71264369579997,FirstFail / change,any,validation
+276,78,4,1935253,120272,19,113406,5.860009001407051,FirstFail / change,any,validation
+277,75,3,1795079,112478,72,1701154,94.76763975290224,FirstFail / change,any,validation
+278,79,3,1954911,112478,77,1871097,95.71264369579997,FirstFail / change,any,validation
+279,27,7,753793,112180,1,1000,0.13266241527846503,FirstFail / change,any,validation
+280,78,3,1909366,112478,72,1654556,86.65473251330546,FirstFail / change,any,validation
+281,80,4,1984317,112478,77,1871097,94.29425842745891,FirstFail / change,any,validation
+212,1,0,39050,,,,,FirstFail / change,change,validation
+213,26,1,747231,112175,10,133647,17.885633759841333,FirstFail / change,change,validation
+214,78,0,1910033,,,,,FirstFail / change,change,validation
+215,78,1,1910033,115922,27,206190,10.795101445891248,FirstFail / change,change,validation
+216,78,13,1910033,115911,5,11020,0.5769533824808263,FirstFail / change,change,validation
+217,78,0,1910033,,,,,FirstFail / change,change,validation
+218,77,57,1870983,115001,2,2844,0.15200565691938409,FirstFail / change,change,validation
+219,78,0,1910033,,,,,FirstFail / change,change,validation
+220,78,1,1910033,112180,1,1000,0.05235511637757044,FirstFail / change,change,validation
+221,78,29,1910033,115001,1,1844,0.0965428346002399,FirstFail / change,change,validation
+222,81,24,2455878,112486,2,3355,0.13661102058001254,FirstFail / change,change,validation
+223,78,0,1910033,,,,,FirstFail / change,change,validation
+224,78,0,1910033,,,,,FirstFail / change,change,validation
+225,51,2,1359923,112433,4,81508,5.9935746362110205,FirstFail / change,change,validation
+226,78,30,1910033,112486,1,2355,0.12329629906917838,FirstFail / change,change,validation
+227,59,28,1467204,115001,1,1844,0.1256812276956715,FirstFail / change,change,validation
+228,33,3,853043,112471,4,81450,9.548170490819338,FirstFail / change,change,validation
+229,78,21,1910033,112486,1,2355,0.12329629906917838,FirstFail / change,change,validation
+230,72,2,1661178,112180,1,1000,0.06019824485997286,FirstFail / change,change,validation
+231,78,31,1910033,112486,3,6453,0.33784756598446203,FirstFail / change,change,validation
+232,78,0,1910033,,,,,FirstFail / change,change,validation
+233,1,0,39050,,,,,FirstFail / change,change,validation
+234,78,0,1910033,,,,,FirstFail / change,change,validation
+235,66,0,1635558,,,,,FirstFail / change,change,validation
+236,10,2,318049,112461,3,47761,15.016868469952744,FirstFail / change,change,validation
+237,78,34,1910033,115001,3,5199,0.2721942500469887,FirstFail / change,change,validation
+238,78,22,1910033,112486,1,2355,0.12329629906917838,FirstFail / change,change,validation
+239,79,1,1925526,117667,14,145325,7.547288377305733,FirstFail / change,change,validation
+240,79,44,1925526,115001,1,1844,0.09576604003269756,FirstFail / change,change,validation
+241,78,2,1910033,120272,2,11111,0.5817176980711851,FirstFail / change,change,validation
+242,78,1,1910033,112484,52,957503,50.13018099687283,FirstFail / change,change,validation
+243,20,0,615528,,,,,FirstFail / change,change,validation
+244,78,5,1910033,113793,5,13231,0.6927105447916345,FirstFail / change,change,validation
+245,77,0,1868010,,,,,FirstFail / change,change,validation
+246,73,1,1785375,112492,51,1017461,56.98864384233004,FirstFail / change,change,validation
+247,78,2,1910033,112485,22,162588,8.512313661596423,FirstFail / change,change,validation
+248,78,0,1910033,,,,,FirstFail / change,change,validation
+249,76,2,1884856,112289,58,1106353,58.69695085460109,FirstFail / change,change,validation
+250,78,1,1910033,115911,7,26424,1.3834315951609213,FirstFail / change,change,validation
+251,78,7,1910033,112180,1,1000,0.05235511637757044,FirstFail / change,change,validation
+252,77,3,1868029,112478,16,92458,4.949494895421859,FirstFail / change,change,validation
+253,78,7,1910033,114909,9,29821,1.5612819254955281,FirstFail / change,change,validation
+254,78,0,1910033,,,,,FirstFail / change,change,validation
+255,78,0,1910033,,,,,FirstFail / change,change,validation
+256,77,0,1868029,,,,,FirstFail / change,change,validation
+257,78,0,1910033,,,,,FirstFail / change,change,validation
+258,27,5,753793,112180,1,1000,0.13266241527846503,FirstFail / change,change,validation
+259,78,0,1910033,,,,,FirstFail / change,change,validation
+260,78,0,1910033,,,,,FirstFail / change,change,validation
+261,78,0,1910033,,,,,FirstFail / change,change,validation
+262,78,15,1910033,112486,4,7453,0.3902026823620325,FirstFail / change,change,validation
+263,78,20,1910033,112180,1,1000,0.05235511637757044,FirstFail / change,change,validation
+264,15,0,456288,,,,,FirstFail / change,change,validation
+265,28,10,783199,112180,1,1000,0.12768147048195924,FirstFail / change,change,validation
+266,78,0,1900503,,,,,FirstFail / change,change,validation
+267,80,0,1984317,,,,,FirstFail / change,change,validation
+268,80,0,1984317,,,,,FirstFail / change,change,validation
+269,79,0,1954911,,,,,FirstFail / change,change,validation
+270,73,0,1766801,,,,,FirstFail / change,change,validation
+271,79,0,1954911,,,,,FirstFail / change,change,validation
+272,27,5,753793,112180,1,1000,0.13266241527846503,FirstFail / change,change,validation
+273,79,0,1954911,,,,,FirstFail / change,change,validation
+274,79,0,1954911,,,,,FirstFail / change,change,validation
+275,79,0,1954911,,,,,FirstFail / change,change,validation
+276,78,1,1935253,120272,19,113406,5.860009001407051,FirstFail / change,change,validation
+277,75,0,1795079,,,,,FirstFail / change,change,validation
+278,79,0,1954911,,,,,FirstFail / change,change,validation
+279,27,5,753793,112180,1,1000,0.13266241527846503,FirstFail / change,change,validation
+280,78,0,1909366,,,,,FirstFail / change,change,validation
+281,80,0,1984317,,,,,FirstFail / change,change,validation
+212,1,0,39050,,,,,Previous passes first,any,validation
+213,26,1,747231,112175,15,260645,34.88144897628712,Previous passes first,any,validation
+214,78,1,1910033,113234,78,1910033,100.0,Previous passes first,any,validation
+215,78,2,1910033,115922,27,206190,10.795101445891248,Previous passes first,any,validation
+216,78,15,1910033,115911,5,11020,0.5769533824808263,Previous passes first,any,validation
+217,78,15,1910033,115911,64,1552384,81.27524498267832,Previous passes first,any,validation
+218,77,72,1870983,115001,2,2844,0.15200565691938409,Previous passes first,any,validation
+219,78,70,1910033,115001,7,161063,8.432472109120628,Previous passes first,any,validation
+220,78,36,1910033,112180,1,1000,0.05235511637757044,Previous passes first,any,validation
+221,78,50,1910033,115001,1,1844,0.0965428346002399,Previous passes first,any,validation
+222,81,75,2455878,112486,2,3355,0.13661102058001254,Previous passes first,any,validation
+223,78,72,1910033,115001,6,122013,6.388004814576502,Previous passes first,any,validation
+224,78,70,1910033,115001,7,161063,8.432472109120628,Previous passes first,any,validation
+225,51,16,1359923,112175,5,97296,7.15452271930102,Previous passes first,any,validation
+226,78,45,1910033,112486,2,3355,0.17565141544674884,Previous passes first,any,validation
+227,59,29,1467204,115001,2,2844,0.19383807568681655,Previous passes first,any,validation
+228,33,26,853043,112471,6,143003,16.76386770655172,Previous passes first,any,validation
+229,78,69,1910033,112486,2,3355,0.17565141544674884,Previous passes first,any,validation
+230,72,21,1661178,112180,1,1000,0.06019824485997286,Previous passes first,any,validation
+231,78,53,1910033,112486,3,6453,0.33784756598446203,Previous passes first,any,validation
+232,78,46,1910033,112486,27,525392,27.50695930384449,Previous passes first,any,validation
+233,1,1,39050,112175,1,39050,100.0,Previous passes first,any,validation
+234,78,45,1910033,112486,33,718802,37.63296236243039,Previous passes first,any,validation
+235,66,15,1635558,115911,23,486944,29.77234680763385,Previous passes first,any,validation
+236,10,3,318049,112461,4,58246,18.31353030507878,Previous passes first,any,validation
+237,78,50,1910033,115001,2,2844,0.14889795097781033,Previous passes first,any,validation
+238,78,45,1910033,112486,2,3355,0.17565141544674884,Previous passes first,any,validation
+239,79,25,1925526,117667,13,106839,5.54856179558209,Previous passes first,any,validation
+240,79,69,1925526,115001,2,2844,0.14769990122179602,Previous passes first,any,validation
+241,78,5,1910033,120272,2,11111,0.5817176980711851,Previous passes first,any,validation
+242,78,2,1910033,112484,67,1504261,78.7557597172405,Previous passes first,any,validation
+243,20,0,615528,,,,,Previous passes first,any,validation
+244,78,6,1910033,115250,6,15195,0.7955359933571828,Previous passes first,any,validation
+245,77,4,1868010,115370,74,1807496,96.76050984737769,Previous passes first,any,validation
+246,73,5,1785375,112492,58,1226849,68.71660015402927,Previous passes first,any,validation
+247,78,3,1910033,112485,20,128359,6.7202503831085645,Previous passes first,any,validation
+248,78,1,1910033,113234,78,1910033,100.0,Previous passes first,any,validation
+249,76,3,1884856,112289,57,1064330,56.46744366678409,Previous passes first,any,validation
+250,78,2,1910033,115911,5,11020,0.5769533824808263,Previous passes first,any,validation
+251,78,8,1910033,112180,1,1000,0.05235511637757044,Previous passes first,any,validation
+252,77,4,1868029,112478,15,81206,4.3471487862340465,Previous passes first,any,validation
+253,78,10,1910033,114909,9,29821,1.5612819254955281,Previous passes first,any,validation
+254,78,3,1910033,112478,71,1681108,88.01460498326469,Previous passes first,any,validation
+255,78,3,1910033,112478,76,1829491,95.78321421671772,Previous passes first,any,validation
+256,77,3,1868029,112478,75,1787487,95.68839670047949,Previous passes first,any,validation
+257,78,3,1910033,112478,76,1829491,95.78321421671772,Previous passes first,any,validation
+258,27,7,753793,112180,1,1000,0.13266241527846503,Previous passes first,any,validation
+259,78,2,1910033,112478,72,1658495,86.83069873661869,Previous passes first,any,validation
+260,78,2,1910033,112478,77,1871097,97.96150118872292,Previous passes first,any,validation
+261,78,2,1910033,112478,77,1871097,97.96150118872292,Previous passes first,any,validation
+262,78,17,1910033,112486,4,7453,0.3902026823620325,Previous passes first,any,validation
+263,78,37,1910033,112180,1,1000,0.05235511637757044,Previous passes first,any,validation
+264,15,3,456288,112478,4,42601,9.336427870117118,Previous passes first,any,validation
+265,28,14,783199,112180,1,1000,0.12768147048195924,Previous passes first,any,validation
+266,78,2,1900503,112478,59,1251459,65.84883054643954,Previous passes first,any,validation
+267,80,4,1984317,112478,77,1871097,94.29425842745891,Previous passes first,any,validation
+268,80,4,1984317,112478,77,1871097,94.29425842745891,Previous passes first,any,validation
+269,79,3,1954911,112478,77,1871097,95.71264369579997,Previous passes first,any,validation
+270,73,2,1766801,112479,72,1721923,97.45992899030507,Previous passes first,any,validation
+271,79,3,1954911,112478,77,1871097,95.71264369579997,Previous passes first,any,validation
+272,27,7,753793,112180,1,1000,0.13266241527846503,Previous passes first,any,validation
+273,79,3,1954911,112478,73,1700101,86.96564702945557,Previous passes first,any,validation
+274,79,3,1954911,112478,77,1871097,95.71264369579997,Previous passes first,any,validation
+275,79,3,1954911,112478,77,1871097,95.71264369579997,Previous passes first,any,validation
+276,78,4,1935253,120272,19,113406,5.860009001407051,Previous passes first,any,validation
+277,75,3,1795079,112478,72,1701154,94.76763975290224,Previous passes first,any,validation
+278,79,3,1954911,112478,77,1871097,95.71264369579997,Previous passes first,any,validation
+279,27,7,753793,112180,1,1000,0.13266241527846503,Previous passes first,any,validation
+280,78,3,1909366,112478,72,1654556,86.65473251330546,Previous passes first,any,validation
+281,80,4,1984317,112478,77,1871097,94.29425842745891,Previous passes first,any,validation
+212,1,0,39050,,,,,Previous passes first,change,validation
+213,26,1,747231,112175,15,260645,34.88144897628712,Previous passes first,change,validation
+214,78,0,1910033,,,,,Previous passes first,change,validation
+215,78,1,1910033,115922,27,206190,10.795101445891248,Previous passes first,change,validation
+216,78,13,1910033,115911,5,11020,0.5769533824808263,Previous passes first,change,validation
+217,78,0,1910033,,,,,Previous passes first,change,validation
+218,77,57,1870983,115001,2,2844,0.15200565691938409,Previous passes first,change,validation
+219,78,0,1910033,,,,,Previous passes first,change,validation
+220,78,1,1910033,112180,1,1000,0.05235511637757044,Previous passes first,change,validation
+221,78,29,1910033,115001,1,1844,0.0965428346002399,Previous passes first,change,validation
+222,81,24,2455878,112486,2,3355,0.13661102058001254,Previous passes first,change,validation
+223,78,0,1910033,,,,,Previous passes first,change,validation
+224,78,0,1910033,,,,,Previous passes first,change,validation
+225,51,2,1359923,112175,5,97296,7.15452271930102,Previous passes first,change,validation
+226,78,30,1910033,112486,2,3355,0.17565141544674884,Previous passes first,change,validation
+227,59,28,1467204,115001,2,2844,0.19383807568681655,Previous passes first,change,validation
+228,33,3,853043,112471,6,143003,16.76386770655172,Previous passes first,change,validation
+229,78,21,1910033,112486,2,3355,0.17565141544674884,Previous passes first,change,validation
+230,72,2,1661178,112180,1,1000,0.06019824485997286,Previous passes first,change,validation
+231,78,31,1910033,112486,3,6453,0.33784756598446203,Previous passes first,change,validation
+232,78,0,1910033,,,,,Previous passes first,change,validation
+233,1,0,39050,,,,,Previous passes first,change,validation
+234,78,0,1910033,,,,,Previous passes first,change,validation
+235,66,0,1635558,,,,,Previous passes first,change,validation
+236,10,2,318049,112461,4,58246,18.31353030507878,Previous passes first,change,validation
+237,78,34,1910033,115001,2,2844,0.14889795097781033,Previous passes first,change,validation
+238,78,22,1910033,112486,2,3355,0.17565141544674884,Previous passes first,change,validation
+239,79,1,1925526,117667,13,106839,5.54856179558209,Previous passes first,change,validation
+240,79,44,1925526,115001,2,2844,0.14769990122179602,Previous passes first,change,validation
+241,78,2,1910033,120272,2,11111,0.5817176980711851,Previous passes first,change,validation
+242,78,1,1910033,112484,67,1504261,78.7557597172405,Previous passes first,change,validation
+243,20,0,615528,,,,,Previous passes first,change,validation
+244,78,5,1910033,115250,6,15195,0.7955359933571828,Previous passes first,change,validation
+245,77,0,1868010,,,,,Previous passes first,change,validation
+246,73,1,1785375,112492,58,1226849,68.71660015402927,Previous passes first,change,validation
+247,78,2,1910033,112485,20,128359,6.7202503831085645,Previous passes first,change,validation
+248,78,0,1910033,,,,,Previous passes first,change,validation
+249,76,2,1884856,112289,57,1064330,56.46744366678409,Previous passes first,change,validation
+250,78,1,1910033,115911,5,11020,0.5769533824808263,Previous passes first,change,validation
+251,78,7,1910033,112180,1,1000,0.05235511637757044,Previous passes first,change,validation
+252,77,3,1868029,112478,15,81206,4.3471487862340465,Previous passes first,change,validation
+253,78,7,1910033,114909,9,29821,1.5612819254955281,Previous passes first,change,validation
+254,78,0,1910033,,,,,Previous passes first,change,validation
+255,78,0,1910033,,,,,Previous passes first,change,validation
+256,77,0,1868029,,,,,Previous passes first,change,validation
+257,78,0,1910033,,,,,Previous passes first,change,validation
+258,27,5,753793,112180,1,1000,0.13266241527846503,Previous passes first,change,validation
+259,78,0,1910033,,,,,Previous passes first,change,validation
+260,78,0,1910033,,,,,Previous passes first,change,validation
+261,78,0,1910033,,,,,Previous passes first,change,validation
+262,78,15,1910033,112486,4,7453,0.3902026823620325,Previous passes first,change,validation
+263,78,20,1910033,112180,1,1000,0.05235511637757044,Previous passes first,change,validation
+264,15,0,456288,,,,,Previous passes first,change,validation
+265,28,10,783199,112180,1,1000,0.12768147048195924,Previous passes first,change,validation
+266,78,0,1900503,,,,,Previous passes first,change,validation
+267,80,0,1984317,,,,,Previous passes first,change,validation
+268,80,0,1984317,,,,,Previous passes first,change,validation
+269,79,0,1954911,,,,,Previous passes first,change,validation
+270,73,0,1766801,,,,,Previous passes first,change,validation
+271,79,0,1954911,,,,,Previous passes first,change,validation
+272,27,5,753793,112180,1,1000,0.13266241527846503,Previous passes first,change,validation
+273,79,0,1954911,,,,,Previous passes first,change,validation
+274,79,0,1954911,,,,,Previous passes first,change,validation
+275,79,0,1954911,,,,,Previous passes first,change,validation
+276,78,1,1935253,120272,19,113406,5.860009001407051,Previous passes first,change,validation
+277,75,0,1795079,,,,,Previous passes first,change,validation
+278,79,0,1954911,,,,,Previous passes first,change,validation
+279,27,5,753793,112180,1,1000,0.13266241527846503,Previous passes first,change,validation
+280,78,0,1909366,,,,,Previous passes first,change,validation
+281,80,0,1984317,,,,,Previous passes first,change,validation
+212,1,0,39050,,,,,File order,any,validation
+213,26,1,747231,112175,26,747231,100.0,File order,any,validation
+214,78,1,1910033,113234,26,765391,40.072134879345015,File order,any,validation
+215,78,2,1910033,113234,26,765391,40.072134879345015,File order,any,validation
+216,78,15,1910033,113234,26,765391,40.072134879345015,File order,any,validation
+217,78,15,1910033,113234,26,765391,40.072134879345015,File order,any,validation
+218,77,72,1870983,112433,4,132946,7.105676534741363,File order,any,validation
+219,78,70,1910033,112464,7,243205,12.733026078607018,File order,any,validation
+220,78,36,1910033,112480,12,394854,20.672627122149198,File order,any,validation
+221,78,50,1910033,112433,4,132946,6.960403301932479,File order,any,validation
+222,81,75,2455878,112175,2,49535,2.0169975870136874,File order,any,validation
+223,78,72,1910033,112433,7,204977,10.731594689725256,File order,any,validation
+224,78,70,1910033,115912,1,34981,1.8314343260037915,File order,any,validation
+225,51,16,1359923,112175,2,49535,3.6424856407311297,File order,any,validation
+226,78,45,1910033,112433,34,755087,39.53266776019053,File order,any,validation
+227,59,29,1467204,115286,1,39443,2.6883105553147346,File order,any,validation
+228,33,26,853043,115204,1,28828,3.3794310486106798,File order,any,validation
+229,78,69,1910033,112472,1,21643,1.1331217837597571,File order,any,validation
+230,72,21,1661178,114402,26,694090,41.78299977485857,File order,any,validation
+231,78,53,1910033,112433,1,45758,2.395665415204868,File order,any,validation
+232,78,46,1910033,112479,1,38936,2.0384988112770825,File order,any,validation
+233,1,1,39050,112175,1,39050,100.0,File order,any,validation
+234,78,45,1910033,125169,3,33981,1.7790792096262211,File order,any,validation
+235,66,15,1635558,112433,7,204977,12.532542410602375,File order,any,validation
+236,10,3,318049,112433,7,204977,64.44824539614964,File order,any,validation
+237,78,50,1910033,112461,1,24265,1.2703968989017467,File order,any,validation
+238,78,45,1910033,115868,3,47230,2.472732146512652,File order,any,validation
+239,79,25,1925526,113234,7,208287,10.81714814549375,File order,any,validation
+240,79,69,1925526,117667,1,15493,0.8046113114027025,File order,any,validation
+241,78,5,1910033,112481,17,511871,26.799065775303358,File order,any,validation
+242,78,2,1910033,112484,20,615528,32.22604007365318,File order,any,validation
+243,20,0,615528,,,,,File order,any,validation
+244,78,6,1910033,113234,29,837422,43.84332626713779,File order,any,validation
+245,77,4,1868010,113234,1,41606,2.227290003800836,File order,any,validation
+246,73,5,1785375,112492,1,42023,2.353735209689841,File order,any,validation
+247,78,3,1910033,113234,7,208287,10.904890124935013,File order,any,validation
+248,78,1,1910033,113234,3,90191,4.721960301209456,File order,any,validation
+249,76,3,1884856,113234,2,83629,4.4368906696320565,File order,any,validation
+250,78,2,1910033,113234,4,108806,5.696550792577929,File order,any,validation
+251,78,8,1910033,112175,2,49535,2.5934106897629516,File order,any,validation
+252,77,4,1868029,113234,5,150669,8.065667074761688,File order,any,validation
+253,78,10,1910033,113234,6,192673,10.08741733781563,File order,any,validation
+254,78,3,1910033,113234,5,150669,7.888293029492161,File order,any,validation
+255,78,3,1910033,113234,5,150669,7.888293029492161,File order,any,validation
+256,77,3,1868029,113234,5,150669,8.065667074761688,File order,any,validation
+257,78,3,1910033,113234,6,192673,10.08741733781563,File order,any,validation
+258,27,7,753793,112180,6,120529,15.989668251098113,File order,any,validation
+259,78,2,1910033,112478,69,1682636,88.09460360108962,File order,any,validation
+260,78,2,1910033,112478,69,1682636,88.09460360108962,File order,any,validation
+261,78,2,1910033,112478,69,1682636,88.09460360108962,File order,any,validation
+262,78,17,1910033,112433,62,1470261,76.9756857604031,File order,any,validation
+263,78,37,1910033,112491,1,6562,0.3435542736696172,File order,any,validation
+264,15,3,456288,112433,7,204977,44.92272424433691,File order,any,validation
+265,28,14,783199,112471,14,353690,45.15965929476417,File order,any,validation
+266,78,2,1900503,120375,64,1483151,78.03991890567919,File order,any,validation
+267,80,4,1984317,112479,1,38936,1.9621864853246733,File order,any,validation
+268,80,4,1984317,112479,1,38936,1.9621864853246733,File order,any,validation
+269,79,3,1954911,112479,1,38936,1.9917019240262088,File order,any,validation
+270,73,2,1766801,112479,1,38936,2.203756959612316,File order,any,validation
+271,79,3,1954911,112478,6,188110,9.622432939402357,File order,any,validation
+272,27,7,753793,112478,1,8620,1.1435500197003687,File order,any,validation
+273,79,3,1954911,112478,1,8620,0.44094078963185535,File order,any,validation
+274,79,3,1954911,112478,1,8620,0.44094078963185535,File order,any,validation
+275,79,3,1954911,112478,1,8620,0.44094078963185535,File order,any,validation
+276,78,4,1935253,112478,1,8620,0.4454197978248839,File order,any,validation
+277,75,3,1795079,112478,2,28278,1.5753067135206862,File order,any,validation
+278,79,3,1954911,112478,6,188110,9.622432939402357,File order,any,validation
+279,27,7,753793,112478,2,28278,3.7514277792444344,File order,any,validation
+280,78,3,1909366,112478,2,28278,1.481015164195864,File order,any,validation
+281,80,4,1984317,112478,3,73823,3.7203229121153525,File order,any,validation
+212,1,0,39050,,,,,File order,change,validation
+213,26,1,747231,112175,26,747231,100.0,File order,change,validation
+214,78,0,1910033,,,,,File order,change,validation
+215,78,1,1910033,115922,47,1255799,65.74750279183658,File order,change,validation
+216,78,13,1910033,114402,33,943945,49.42035032902573,File order,change,validation
+217,78,0,1910033,,,,,File order,change,validation
+218,77,57,1870983,112433,4,132946,7.105676534741363,File order,change,validation
+219,78,0,1910033,,,,,File order,change,validation
+220,78,1,1910033,112180,45,1210681,63.38534465111336,File order,change,validation
+221,78,29,1910033,112433,4,132946,6.960403301932479,File order,change,validation
+222,81,24,2455878,112175,2,49535,2.0169975870136874,File order,change,validation
+223,78,0,1910033,,,,,File order,change,validation
+224,78,0,1910033,,,,,File order,change,validation
+225,51,2,1359923,112175,2,49535,3.6424856407311297,File order,change,validation
+226,78,30,1910033,112461,35,779352,40.80306465909228,File order,change,validation
+227,59,28,1467204,115286,1,39443,2.6883105553147346,File order,change,validation
+228,33,3,853043,112284,28,651319,76.35242303142984,File order,change,validation
+229,78,21,1910033,112472,1,21643,1.1331217837597571,File order,change,validation
+230,72,2,1661178,112180,71,1622128,97.64925853821806,File order,change,validation
+231,78,31,1910033,112289,2,84815,4.440499195563637,File order,change,validation
+232,78,0,1910033,,,,,File order,change,validation
+233,1,0,39050,,,,,File order,change,validation
+234,78,0,1910033,,,,,File order,change,validation
+235,66,0,1635558,,,,,File order,change,validation
+236,10,2,318049,112461,8,229242,72.07757295259536,File order,change,validation
+237,78,34,1910033,112489,4,158830,8.315563134249514,File order,change,validation
+238,78,22,1910033,112471,53,1239884,64.91427111468755,File order,change,validation
+239,79,1,1925526,117667,79,1925526,100.0,File order,change,validation
+240,79,44,1925526,112461,9,244735,12.710033518114011,File order,change,validation
+241,78,2,1910033,115204,34,981924,51.40874529392948,File order,change,validation
+242,78,1,1910033,112484,20,615528,32.22604007365318,File order,change,validation
+243,20,0,615528,,,,,File order,change,validation
+244,78,5,1910033,113793,31,874705,45.79528207104275,File order,change,validation
+245,77,0,1868010,,,,,File order,change,validation
+246,73,1,1785375,112492,1,42023,2.353735209689841,File order,change,validation
+247,78,2,1910033,112472,67,1624427,85.04706463186761,File order,change,validation
+248,78,0,1910033,,,,,File order,change,validation
+249,76,2,1884856,112289,57,1315459,69.79095485278451,File order,change,validation
+250,78,1,1910033,115911,17,393075,20.5794873701135,File order,change,validation
+251,78,7,1910033,112175,2,49535,2.5934106897629516,File order,change,validation
+252,77,3,1868029,120272,11,305282,16.34246577542426,File order,change,validation
+253,78,7,1910033,113352,7,225491,11.805607547094736,File order,change,validation
+254,78,0,1910033,,,,,File order,change,validation
+255,78,0,1910033,,,,,File order,change,validation
+256,77,0,1868029,,,,,File order,change,validation
+257,78,0,1910033,,,,,File order,change,validation
+258,27,5,753793,112180,6,120529,15.989668251098113,File order,change,validation
+259,78,0,1910033,,,,,File order,change,validation
+260,78,0,1910033,,,,,File order,change,validation
+261,78,0,1910033,,,,,File order,change,validation
+262,78,15,1910033,112433,62,1470261,76.9756857604031,File order,change,validation
+263,78,20,1910033,112491,1,6562,0.3435542736696172,File order,change,validation
+264,15,0,456288,,,,,File order,change,validation
+265,28,10,783199,112471,14,353690,45.15965929476417,File order,change,validation
+266,78,0,1900503,,,,,File order,change,validation
+267,80,0,1984317,,,,,File order,change,validation
+268,80,0,1984317,,,,,File order,change,validation
+269,79,0,1954911,,,,,File order,change,validation
+270,73,0,1766801,,,,,File order,change,validation
+271,79,0,1954911,,,,,File order,change,validation
+272,27,5,753793,112180,17,379042,50.284627211979945,File order,change,validation
+273,79,0,1954911,,,,,File order,change,validation
+274,79,0,1954911,,,,,File order,change,validation
+275,79,0,1954911,,,,,File order,change,validation
+276,78,1,1935253,120272,22,583303,30.140916975713253,File order,change,validation
+277,75,0,1795079,,,,,File order,change,validation
+278,79,0,1954911,,,,,File order,change,validation
+279,27,5,753793,112180,17,376204,49.90813127741966,File order,change,validation
+280,78,0,1909366,,,,,File order,change,validation
+281,80,0,1984317,,,,,File order,change,validation
+212,1,0,39050,,,,,Shortest first,any,validation
+213,26,1,747231,112175,15,260645,34.88144897628712,Shortest first,any,validation
+214,78,1,1910033,113234,63,1252077,65.55263704867926,Shortest first,any,validation
+215,78,2,1910033,115922,27,206190,10.795101445891248,Shortest first,any,validation
+216,78,15,1910033,115911,5,11020,0.5769533824808263,Shortest first,any,validation
+217,78,15,1910033,115911,5,11020,0.5769533824808263,Shortest first,any,validation
+218,77,72,1870983,115001,2,2844,0.15200565691938409,Shortest first,any,validation
+219,78,70,1910033,115001,2,2844,0.14889795097781033,Shortest first,any,validation
+220,78,36,1910033,112180,1,1000,0.05235511637757044,Shortest first,any,validation
+221,78,50,1910033,115001,2,2844,0.14889795097781033,Shortest first,any,validation
+222,81,75,2455878,115001,2,2844,0.11580379807140256,Shortest first,any,validation
+223,78,72,1910033,115001,2,2844,0.14889795097781033,Shortest first,any,validation
+224,78,70,1910033,115001,2,2844,0.14889795097781033,Shortest first,any,validation
+225,51,16,1359923,115911,3,6922,0.5089994065840493,Shortest first,any,validation
+226,78,45,1910033,112486,4,7453,0.3902026823620325,Shortest first,any,validation
+227,59,29,1467204,115001,2,2844,0.19383807568681655,Shortest first,any,validation
+228,33,26,853043,115911,2,4567,0.5353774663176417,Shortest first,any,validation
+229,78,69,1910033,115001,2,2844,0.14889795097781033,Shortest first,any,validation
+230,72,21,1661178,112180,1,1000,0.06019824485997286,Shortest first,any,validation
+231,78,53,1910033,112180,1,1000,0.05235511637757044,Shortest first,any,validation
+232,78,46,1910033,112486,4,7453,0.3902026823620325,Shortest first,any,validation
+233,1,1,39050,112175,1,39050,100.0,Shortest first,any,validation
+234,78,45,1910033,112486,4,7453,0.3902026823620325,Shortest first,any,validation
+235,66,15,1635558,115911,4,9176,0.5610317701970826,Shortest first,any,validation
+236,10,3,318049,112461,4,58246,18.31353030507878,Shortest first,any,validation
+237,78,50,1910033,115001,2,2844,0.14889795097781033,Shortest first,any,validation
+238,78,45,1910033,115001,2,2844,0.14889795097781033,Shortest first,any,validation
+239,79,25,1925526,112486,4,7453,0.3870630674423508,Shortest first,any,validation
+240,79,69,1925526,115001,2,2844,0.14769990122179602,Shortest first,any,validation
+241,78,5,1910033,113793,7,19660,1.029301587983035,Shortest first,any,validation
+242,78,2,1910033,113234,63,1252077,65.55263704867926,Shortest first,any,validation
+243,20,0,615528,,,,,Shortest first,any,validation
+244,78,6,1910033,115250,6,15195,0.7955359933571828,Shortest first,any,validation
+245,77,4,1868010,115370,13,57812,3.0948442460158136,Shortest first,any,validation
+246,73,5,1785375,115370,12,51250,2.870545403626689,Shortest first,any,validation
+247,78,3,1910033,112485,23,154873,8.108393938743466,Shortest first,any,validation
+248,78,1,1910033,113234,63,1252077,65.55263704867926,Shortest first,any,validation
+249,76,3,1884856,112289,57,1064330,56.46744366678409,Shortest first,any,validation
+250,78,2,1910033,115911,5,11020,0.5769533824808263,Shortest first,any,validation
+251,78,8,1910033,112180,1,1000,0.05235511637757044,Shortest first,any,validation
+252,77,4,1868029,112478,16,82206,4.400681145742384,Shortest first,any,validation
+253,78,10,1910033,114909,9,29821,1.5612819254955281,Shortest first,any,validation
+254,78,3,1910033,112478,16,82206,4.303904696934556,Shortest first,any,validation
+255,78,3,1910033,112478,16,82206,4.303904696934556,Shortest first,any,validation
+256,77,3,1868029,112478,16,82206,4.400681145742384,Shortest first,any,validation
+257,78,3,1910033,112478,16,82206,4.303904696934556,Shortest first,any,validation
+258,27,7,753793,112180,1,1000,0.13266241527846503,Shortest first,any,validation
+259,78,2,1910033,112478,16,82206,4.303904696934556,Shortest first,any,validation
+260,78,2,1910033,112478,16,82206,4.303904696934556,Shortest first,any,validation
+261,78,2,1910033,112478,16,82206,4.303904696934556,Shortest first,any,validation
+262,78,17,1910033,112486,4,7453,0.3902026823620325,Shortest first,any,validation
+263,78,37,1910033,112180,1,1000,0.05235511637757044,Shortest first,any,validation
+264,15,3,456288,112478,2,9620,2.108317553825654,Shortest first,any,validation
+265,28,14,783199,112180,1,1000,0.12768147048195924,Shortest first,any,validation
+266,78,2,1900503,112478,16,82206,4.3254864633205,Shortest first,any,validation
+267,80,4,1984317,112478,16,82206,4.142785653703516,Shortest first,any,validation
+268,80,4,1984317,112478,16,82206,4.142785653703516,Shortest first,any,validation
+269,79,3,1954911,112478,16,82206,4.20510192024087,Shortest first,any,validation
+270,73,2,1766801,112479,54,961479,54.419201709756784,Shortest first,any,validation
+271,79,3,1954911,112478,16,82206,4.20510192024087,Shortest first,any,validation
+272,27,7,753793,112180,1,1000,0.13266241527846503,Shortest first,any,validation
+273,79,3,1954911,112478,16,82206,4.20510192024087,Shortest first,any,validation
+274,79,3,1954911,112478,16,82206,4.20510192024087,Shortest first,any,validation
+275,79,3,1954911,112478,16,82206,4.20510192024087,Shortest first,any,validation
+276,78,4,1935253,112478,16,82206,4.247816693734618,Shortest first,any,validation
+277,75,3,1795079,112478,16,82206,4.579519898567138,Shortest first,any,validation
+278,79,3,1954911,112478,16,82206,4.20510192024087,Shortest first,any,validation
+279,27,7,753793,112180,1,1000,0.13266241527846503,Shortest first,any,validation
+280,78,3,1909366,112478,16,82206,4.305408182611401,Shortest first,any,validation
+281,80,4,1984317,112478,16,82206,4.142785653703516,Shortest first,any,validation
+212,1,0,39050,,,,,Shortest first,change,validation
+213,26,1,747231,112175,15,260645,34.88144897628712,Shortest first,change,validation
+214,78,0,1910033,,,,,Shortest first,change,validation
+215,78,1,1910033,115922,27,206190,10.795101445891248,Shortest first,change,validation
+216,78,13,1910033,115911,5,11020,0.5769533824808263,Shortest first,change,validation
+217,78,0,1910033,,,,,Shortest first,change,validation
+218,77,57,1870983,115001,2,2844,0.15200565691938409,Shortest first,change,validation
+219,78,0,1910033,,,,,Shortest first,change,validation
+220,78,1,1910033,112180,1,1000,0.05235511637757044,Shortest first,change,validation
+221,78,29,1910033,115001,2,2844,0.14889795097781033,Shortest first,change,validation
+222,81,24,2455878,112486,4,7453,0.3034759869993542,Shortest first,change,validation
+223,78,0,1910033,,,,,Shortest first,change,validation
+224,78,0,1910033,,,,,Shortest first,change,validation
+225,51,2,1359923,112175,34,622377,45.76560584680162,Shortest first,change,validation
+226,78,30,1910033,112486,4,7453,0.3902026823620325,Shortest first,change,validation
+227,59,28,1467204,115001,2,2844,0.19383807568681655,Shortest first,change,validation
+228,33,3,853043,112471,30,713210,83.60774310321989,Shortest first,change,validation
+229,78,21,1910033,112486,4,7453,0.3902026823620325,Shortest first,change,validation
+230,72,2,1661178,112180,1,1000,0.06019824485997286,Shortest first,change,validation
+231,78,31,1910033,112486,4,7453,0.3902026823620325,Shortest first,change,validation
+232,78,0,1910033,,,,,Shortest first,change,validation
+233,1,0,39050,,,,,Shortest first,change,validation
+234,78,0,1910033,,,,,Shortest first,change,validation
+235,66,0,1635558,,,,,Shortest first,change,validation
+236,10,2,318049,112461,4,58246,18.31353030507878,Shortest first,change,validation
+237,78,34,1910033,115001,2,2844,0.14889795097781033,Shortest first,change,validation
+238,78,22,1910033,112486,4,7453,0.3902026823620325,Shortest first,change,validation
+239,79,1,1925526,117667,30,252162,13.095746305165445,Shortest first,change,validation
+240,79,44,1925526,115001,2,2844,0.14769990122179602,Shortest first,change,validation
+241,78,2,1910033,120272,20,122026,6.38868543108941,Shortest first,change,validation
+242,78,1,1910033,112484,71,1589271,83.20646816049775,Shortest first,change,validation
+243,20,0,615528,,,,,Shortest first,change,validation
+244,78,5,1910033,115250,6,15195,0.7955359933571828,Shortest first,change,validation
+245,77,0,1868010,,,,,Shortest first,change,validation
+246,73,1,1785375,112492,62,1294969,72.53204508856683,Shortest first,change,validation
+247,78,2,1910033,112485,23,154873,8.108393938743466,Shortest first,change,validation
+248,78,0,1910033,,,,,Shortest first,change,validation
+249,76,2,1884856,112289,57,1064330,56.46744366678409,Shortest first,change,validation
+250,78,1,1910033,115911,5,11020,0.5769533824808263,Shortest first,change,validation
+251,78,7,1910033,112180,1,1000,0.05235511637757044,Shortest first,change,validation
+252,77,3,1868029,112478,16,82206,4.400681145742384,Shortest first,change,validation
+253,78,7,1910033,114909,9,29821,1.5612819254955281,Shortest first,change,validation
+254,78,0,1910033,,,,,Shortest first,change,validation
+255,78,0,1910033,,,,,Shortest first,change,validation
+256,77,0,1868029,,,,,Shortest first,change,validation
+257,78,0,1910033,,,,,Shortest first,change,validation
+258,27,5,753793,112180,1,1000,0.13266241527846503,Shortest first,change,validation
+259,78,0,1910033,,,,,Shortest first,change,validation
+260,78,0,1910033,,,,,Shortest first,change,validation
+261,78,0,1910033,,,,,Shortest first,change,validation
+262,78,15,1910033,112486,4,7453,0.3902026823620325,Shortest first,change,validation
+263,78,20,1910033,112180,1,1000,0.05235511637757044,Shortest first,change,validation
+264,15,0,456288,,,,,Shortest first,change,validation
+265,28,10,783199,112180,1,1000,0.12768147048195924,Shortest first,change,validation
+266,78,0,1900503,,,,,Shortest first,change,validation
+267,80,0,1984317,,,,,Shortest first,change,validation
+268,80,0,1984317,,,,,Shortest first,change,validation
+269,79,0,1954911,,,,,Shortest first,change,validation
+270,73,0,1766801,,,,,Shortest first,change,validation
+271,79,0,1954911,,,,,Shortest first,change,validation
+272,27,5,753793,112180,1,1000,0.13266241527846503,Shortest first,change,validation
+273,79,0,1954911,,,,,Shortest first,change,validation
+274,79,0,1954911,,,,,Shortest first,change,validation
+275,79,0,1954911,,,,,Shortest first,change,validation
+276,78,1,1935253,120272,20,122026,6.305428799231935,Shortest first,change,validation
+277,75,0,1795079,,,,,Shortest first,change,validation
+278,79,0,1954911,,,,,Shortest first,change,validation
+279,27,5,753793,112180,1,1000,0.13266241527846503,Shortest first,change,validation
+280,78,0,1909366,,,,,Shortest first,change,validation
+281,80,0,1984317,,,,,Shortest first,change,validation
+212,1,0,39050,,,,,Logistic regression / duration,any,validation
+213,26,1,747231,112175,24,663364,88.77629541600923,Logistic regression / duration,any,validation
+214,78,1,1910033,113234,5,49059,2.5684896543672284,Logistic regression / duration,any,validation
+215,78,2,1910033,113234,5,49059,2.5684896543672284,Logistic regression / duration,any,validation
+216,78,15,1910033,115922,2,15507,0.8118707896669848,Logistic regression / duration,any,validation
+217,78,15,1910033,115911,1,3567,0.18675070011879377,Logistic regression / duration,any,validation
+218,77,72,1870983,115911,1,3567,0.19064844522905874,Logistic regression / duration,any,validation
+219,78,70,1910033,115001,1,1844,0.0965428346002399,Logistic regression / duration,any,validation
+220,78,36,1910033,112486,3,6453,0.33784756598446203,Logistic regression / duration,any,validation
+221,78,50,1910033,115911,3,6922,0.3624021155655426,Logistic regression / duration,any,validation
+222,81,75,2455878,115001,1,1844,0.07508516302519913,Logistic regression / duration,any,validation
+223,78,72,1910033,115001,1,1844,0.0965428346002399,Logistic regression / duration,any,validation
+224,78,70,1910033,115001,1,1844,0.0965428346002399,Logistic regression / duration,any,validation
+225,51,16,1359923,115911,2,5922,0.4354658315213435,Logistic regression / duration,any,validation
+226,78,45,1910033,115911,3,7665,0.40130196703407744,Logistic regression / duration,any,validation
+227,59,29,1467204,115001,19,371306,25.30704660020011,Logistic regression / duration,any,validation
+228,33,26,853043,115911,1,3567,0.4181500815316461,Logistic regression / duration,any,validation
+229,78,69,1910033,115911,1,3567,0.18675070011879377,Logistic regression / duration,any,validation
+230,72,21,1661178,115911,1,3567,0.2147271394155232,Logistic regression / duration,any,validation
+231,78,53,1910033,112180,1,1000,0.05235511637757044,Logistic regression / duration,any,validation
+232,78,46,1910033,115911,2,4567,0.2391058164963642,Logistic regression / duration,any,validation
+233,1,1,39050,112175,1,39050,100.0,Logistic regression / duration,any,validation
+234,78,45,1910033,115911,1,3567,0.18675070011879377,Logistic regression / duration,any,validation
+235,66,15,1635558,115911,1,3567,0.21809070665791125,Logistic regression / duration,any,validation
+236,10,3,318049,112433,2,46758,14.701508258161478,Logistic regression / duration,any,validation
+237,78,50,1910033,115911,1,3567,0.18675070011879377,Logistic regression / duration,any,validation
+238,78,45,1910033,115911,1,3567,0.18675070011879377,Logistic regression / duration,any,validation
+239,79,25,1925526,115911,1,3567,0.1852480828615142,Logistic regression / duration,any,validation
+240,79,69,1925526,115911,1,3567,0.1852480828615142,Logistic regression / duration,any,validation
+241,78,5,1910033,113793,9,41818,2.1893862566772406,Logistic regression / duration,any,validation
+242,78,2,1910033,113234,5,59436,3.1117786970172765,Logistic regression / duration,any,validation
+243,20,0,615528,,,,,Logistic regression / duration,any,validation
+244,78,6,1910033,113234,4,46704,2.44519335529805,Logistic regression / duration,any,validation
+245,77,4,1868010,115370,4,17246,0.9232284623743984,Logistic regression / duration,any,validation
+246,73,5,1785375,115370,2,8606,0.4820275852411958,Logistic regression / duration,any,validation
+247,78,3,1910033,113234,8,75573,3.956633210002131,Logistic regression / duration,any,validation
+248,78,1,1910033,113234,7,81954,4.290711207607408,Logistic regression / duration,any,validation
+249,76,3,1884856,113234,5,49059,2.6027983039553155,Logistic regression / duration,any,validation
+250,78,2,1910033,113234,6,88116,4.613323434725997,Logistic regression / duration,any,validation
+251,78,8,1910033,112180,2,4567,0.2391058164963642,Logistic regression / duration,any,validation
+252,77,4,1868029,113234,5,49059,2.6262440251195245,Logistic regression / duration,any,validation
+253,78,10,1910033,112478,1,8620,0.4513011031746572,Logistic regression / duration,any,validation
+254,78,3,1910033,112478,2,13746,0.7196734297260833,Logistic regression / duration,any,validation
+255,78,3,1910033,112478,1,8620,0.4513011031746572,Logistic regression / duration,any,validation
+256,77,3,1868029,112478,1,8620,0.46144893896186834,Logistic regression / duration,any,validation
+257,78,3,1910033,112478,1,8620,0.4513011031746572,Logistic regression / duration,any,validation
+258,27,7,753793,112478,1,8620,1.1435500197003687,Logistic regression / duration,any,validation
+259,78,2,1910033,112478,2,9620,0.5036562195522276,Logistic regression / duration,any,validation
+260,78,2,1910033,112478,1,8620,0.4513011031746572,Logistic regression / duration,any,validation
+261,78,2,1910033,112478,1,8620,0.4513011031746572,Logistic regression / duration,any,validation
+262,78,17,1910033,112478,1,8620,0.4513011031746572,Logistic regression / duration,any,validation
+263,78,37,1910033,112486,1,2355,0.12329629906917838,Logistic regression / duration,any,validation
+264,15,3,456288,112478,2,9620,2.108317553825654,Logistic regression / duration,any,validation
+265,28,14,783199,112478,3,17537,2.2391499478421193,Logistic regression / duration,any,validation
+266,78,2,1900503,112478,4,19120,1.0060494511189932,Logistic regression / duration,any,validation
+267,80,4,1984317,112478,1,8620,0.43440639776809853,Logistic regression / duration,any,validation
+268,80,4,1984317,112478,1,8620,0.43440639776809853,Logistic regression / duration,any,validation
+269,79,3,1954911,112478,1,8620,0.44094078963185535,Logistic regression / duration,any,validation
+270,73,2,1766801,112479,4,44034,2.4923010571082993,Logistic regression / duration,any,validation
+271,79,3,1954911,112478,1,8620,0.44094078963185535,Logistic regression / duration,any,validation
+272,27,7,753793,112478,1,8620,1.1435500197003687,Logistic regression / duration,any,validation
+273,79,3,1954911,112478,2,9620,0.492094013487059,Logistic regression / duration,any,validation
+274,79,3,1954911,112478,1,8620,0.44094078963185535,Logistic regression / duration,any,validation
+275,79,3,1954911,112478,1,8620,0.44094078963185535,Logistic regression / duration,any,validation
+276,78,4,1935253,112478,1,8620,0.4454197978248839,Logistic regression / duration,any,validation
+277,75,3,1795079,112478,1,8620,0.4802017070000819,Logistic regression / duration,any,validation
+278,79,3,1954911,112478,1,8620,0.44094078963185535,Logistic regression / duration,any,validation
+279,27,7,753793,112478,1,8620,1.1435500197003687,Logistic regression / duration,any,validation
+280,78,3,1909366,112478,2,9620,0.5038321620894056,Logistic regression / duration,any,validation
+281,80,4,1984317,112478,1,8620,0.43440639776809853,Logistic regression / duration,any,validation
+212,1,0,39050,,,,,Logistic regression / duration,change,validation
+213,26,1,747231,112175,24,663364,88.77629541600923,Logistic regression / duration,change,validation
+214,78,0,1910033,,,,,Logistic regression / duration,change,validation
+215,78,1,1910033,115922,27,237685,12.44402583620283,Logistic regression / duration,change,validation
+216,78,13,1910033,115911,7,67133,3.5147560277754364,Logistic regression / duration,change,validation
+217,78,0,1910033,,,,,Logistic regression / duration,change,validation
+218,77,57,1870983,115001,9,71267,3.8090672122622173,Logistic regression / duration,change,validation
+219,78,0,1910033,,,,,Logistic regression / duration,change,validation
+220,78,1,1910033,112180,16,82206,4.303904696934556,Logistic regression / duration,change,validation
+221,78,29,1910033,115001,20,220663,11.552837045223827,Logistic regression / duration,change,validation
+222,81,24,2455878,112486,48,970489,39.516987407354925,Logistic regression / duration,change,validation
+223,78,0,1910033,,,,,Logistic regression / duration,change,validation
+224,78,0,1910033,,,,,Logistic regression / duration,change,validation
+225,51,2,1359923,112175,48,1242769,91.38524754710377,Logistic regression / duration,change,validation
+226,78,30,1910033,112486,45,957883,50.150075941096304,Logistic regression / duration,change,validation
+227,59,28,1467204,115001,19,371306,25.30704660020011,Logistic regression / duration,change,validation
+228,33,3,853043,112284,29,690376,80.93097299901646,Logistic regression / duration,change,validation
+229,78,21,1910033,112486,53,1187757,62.185155963273935,Logistic regression / duration,change,validation
+230,72,2,1661178,112180,9,40331,2.4278554134475656,Logistic regression / duration,change,validation
+231,78,31,1910033,112486,23,520030,27.226231169827955,Logistic regression / duration,change,validation
+232,78,0,1910033,,,,,Logistic regression / duration,change,validation
+233,1,0,39050,,,,,Logistic regression / duration,change,validation
+234,78,0,1910033,,,,,Logistic regression / duration,change,validation
+235,66,0,1635558,,,,,Logistic regression / duration,change,validation
+236,10,2,318049,112461,7,190192,59.7995906291169,Logistic regression / duration,change,validation
+237,78,34,1910033,115158,17,347129,18.17397919302965,Logistic regression / duration,change,validation
+238,78,22,1910033,112486,51,1116300,58.44401641228188,Logistic regression / duration,change,validation
+239,79,1,1925526,117667,54,1227264,63.73655821837773,Logistic regression / duration,change,validation
+240,79,44,1925526,115158,22,388260,20.163840945279368,Logistic regression / duration,change,validation
+241,78,2,1910033,120272,73,1725325,90.32959116413171,Logistic regression / duration,change,validation
+242,78,1,1910033,112484,70,1590145,83.25222653221175,Logistic regression / duration,change,validation
+243,20,0,615528,,,,,Logistic regression / duration,change,validation
+244,78,5,1910033,115250,5,50879,2.6637759661744065,Logistic regression / duration,change,validation
+245,77,0,1868010,,,,,Logistic regression / duration,change,validation
+246,73,1,1785375,112492,64,1424299,79.77590142127004,Logistic regression / duration,change,validation
+247,78,2,1910033,112485,22,210359,11.01336992606934,Logistic regression / duration,change,validation
+248,78,0,1910033,,,,,Logistic regression / duration,change,validation
+249,76,2,1884856,112289,44,631628,33.51067667768785,Logistic regression / duration,change,validation
+250,78,1,1910033,115911,7,91683,4.800074134844791,Logistic regression / duration,change,validation
+251,78,7,1910033,112180,2,4567,0.2391058164963642,Logistic regression / duration,change,validation
+252,77,3,1868029,112478,20,321793,17.226338563266417,Logistic regression / duration,change,validation
+253,78,7,1910033,114909,10,115419,6.042775177182802,Logistic regression / duration,change,validation
+254,78,0,1910033,,,,,Logistic regression / duration,change,validation
+255,78,0,1910033,,,,,Logistic regression / duration,change,validation
+256,77,0,1868029,,,,,Logistic regression / duration,change,validation
+257,78,0,1910033,,,,,Logistic regression / duration,change,validation
+258,27,5,753793,112180,2,9620,1.2762124349788337,Logistic regression / duration,change,validation
+259,78,0,1910033,,,,,Logistic regression / duration,change,validation
+260,78,0,1910033,,,,,Logistic regression / duration,change,validation
+261,78,0,1910033,,,,,Logistic regression / duration,change,validation
+262,78,15,1910033,112486,5,16073,0.8415037855366897,Logistic regression / duration,change,validation
+263,78,20,1910033,112180,4,23227,1.2160522881018285,Logistic regression / duration,change,validation
+264,15,0,456288,,,,,Logistic regression / duration,change,validation
+265,28,10,783199,112180,6,41386,5.284225337366365,Logistic regression / duration,change,validation
+266,78,0,1900503,,,,,Logistic regression / duration,change,validation
+267,80,0,1984317,,,,,Logistic regression / duration,change,validation
+268,80,0,1984317,,,,,Logistic regression / duration,change,validation
+269,79,0,1954911,,,,,Logistic regression / duration,change,validation
+270,73,0,1766801,,,,,Logistic regression / duration,change,validation
+271,79,0,1954911,,,,,Logistic regression / duration,change,validation
+272,27,5,753793,112180,2,9620,1.2762124349788337,Logistic regression / duration,change,validation
+273,79,0,1954911,,,,,Logistic regression / duration,change,validation
+274,79,0,1954911,,,,,Logistic regression / duration,change,validation
+275,79,0,1954911,,,,,Logistic regression / duration,change,validation
+276,78,1,1935253,120272,25,240567,12.430777784610074,Logistic regression / duration,change,validation
+277,75,0,1795079,,,,,Logistic regression / duration,change,validation
+278,79,0,1954911,,,,,Logistic regression / duration,change,validation
+279,27,5,753793,112180,2,9620,1.2762124349788337,Logistic regression / duration,change,validation
+280,78,0,1909366,,,,,Logistic regression / duration,change,validation
+281,80,0,1984317,,,,,Logistic regression / duration,change,validation
+212,1,0,39050,,,,,Decision tree / duration,any,validation
+213,26,1,747231,112175,15,260645,34.88144897628712,Decision tree / duration,any,validation
+214,78,1,1910033,113234,5,49059,2.5684896543672284,Decision tree / duration,any,validation
+215,78,2,1910033,115922,27,206190,10.795101445891248,Decision tree / duration,any,validation
+216,78,15,1910033,115922,2,15507,0.8118707896669848,Decision tree / duration,any,validation
+217,78,15,1910033,115911,1,3567,0.18675070011879377,Decision tree / duration,any,validation
+218,77,72,1870983,115911,1,3567,0.19064844522905874,Decision tree / duration,any,validation
+219,78,70,1910033,115001,1,1844,0.0965428346002399,Decision tree / duration,any,validation
+220,78,36,1910033,115911,2,5411,0.2832935347190336,Decision tree / duration,any,validation
+221,78,50,1910033,115911,2,4567,0.2391058164963642,Decision tree / duration,any,validation
+222,81,75,2455878,115001,1,1844,0.07508516302519913,Decision tree / duration,any,validation
+223,78,72,1910033,115001,1,1844,0.0965428346002399,Decision tree / duration,any,validation
+224,78,70,1910033,115001,1,1844,0.0965428346002399,Decision tree / duration,any,validation
+225,51,16,1359923,115911,1,3567,0.2622942622486714,Decision tree / duration,any,validation
+226,78,45,1910033,115911,2,8602,0.4503587110798609,Decision tree / duration,any,validation
+227,59,29,1467204,115001,4,9664,0.6586677789864259,Decision tree / duration,any,validation
+228,33,26,853043,115911,1,3567,0.4181500815316461,Decision tree / duration,any,validation
+229,78,69,1910033,115911,1,3567,0.18675070011879377,Decision tree / duration,any,validation
+230,72,21,1661178,115911,3,7665,0.461419546851692,Decision tree / duration,any,validation
+231,78,53,1910033,112180,1,1000,0.05235511637757044,Decision tree / duration,any,validation
+232,78,46,1910033,115911,2,4567,0.2391058164963642,Decision tree / duration,any,validation
+233,1,1,39050,112175,1,39050,100.0,Decision tree / duration,any,validation
+234,78,45,1910033,115911,1,3567,0.18675070011879377,Decision tree / duration,any,validation
+235,66,15,1635558,115911,1,3567,0.21809070665791125,Decision tree / duration,any,validation
+236,10,3,318049,112433,3,57243,17.998170093287513,Decision tree / duration,any,validation
+237,78,50,1910033,115911,1,3567,0.18675070011879377,Decision tree / duration,any,validation
+238,78,45,1910033,115001,1,1844,0.0965428346002399,Decision tree / duration,any,validation
+239,79,25,1925526,115911,2,5411,0.28101412289421174,Decision tree / duration,any,validation
+240,79,69,1925526,115911,1,3567,0.1852480828615142,Decision tree / duration,any,validation
+241,78,5,1910033,113793,20,138415,7.246733433401412,Decision tree / duration,any,validation
+242,78,2,1910033,113234,30,291683,15.271097410358879,Decision tree / duration,any,validation
+243,20,0,615528,,,,,Decision tree / duration,any,validation
+244,78,6,1910033,115250,7,25680,1.344479388576009,Decision tree / duration,any,validation
+245,77,4,1868010,115370,1,7606,0.4071712678197654,Decision tree / duration,any,validation
+246,73,5,1785375,115370,1,7606,0.42601694321921163,Decision tree / duration,any,validation
+247,78,3,1910033,112485,23,154873,8.108393938743466,Decision tree / duration,any,validation
+248,78,1,1910033,113234,30,284498,14.894925899186035,Decision tree / duration,any,validation
+249,76,3,1884856,113234,28,256293,13.597484370158782,Decision tree / duration,any,validation
+250,78,2,1910033,115911,6,21505,1.1258967776996522,Decision tree / duration,any,validation
+251,78,8,1910033,112180,1,1000,0.05235511637757044,Decision tree / duration,any,validation
+252,77,4,1868029,112478,17,92691,4.961967935187301,Decision tree / duration,any,validation
+253,78,10,1910033,112478,8,78673,4.1189340707726,Decision tree / duration,any,validation
+254,78,3,1910033,112478,8,39482,2.0670847048192362,Decision tree / duration,any,validation
+255,78,3,1910033,112478,6,26558,1.3904471807555157,Decision tree / duration,any,validation
+256,77,3,1868029,112478,6,26558,1.4217124038224247,Decision tree / duration,any,validation
+257,78,3,1910033,112478,6,26558,1.3904471807555157,Decision tree / duration,any,validation
+258,27,7,753793,112180,1,1000,0.13266241527846503,Decision tree / duration,any,validation
+259,78,2,1910033,112478,6,26558,1.3904471807555157,Decision tree / duration,any,validation
+260,78,2,1910033,112478,6,26558,1.3904471807555157,Decision tree / duration,any,validation
+261,78,2,1910033,112478,6,26558,1.3904471807555157,Decision tree / duration,any,validation
+262,78,17,1910033,112486,5,17938,0.9391460775808586,Decision tree / duration,any,validation
+263,78,37,1910033,112486,1,2355,0.12329629906917838,Decision tree / duration,any,validation
+264,15,3,456288,112478,3,20105,4.406208359632513,Decision tree / duration,any,validation
+265,28,14,783199,112180,5,32766,4.1836110618118765,Decision tree / duration,any,validation
+266,78,2,1900503,112478,17,254743,13.403977789037954,Decision tree / duration,any,validation
+267,80,4,1984317,112479,6,56874,2.8661751121418604,Decision tree / duration,any,validation
+268,80,4,1984317,112478,6,26558,1.3383950245852856,Decision tree / duration,any,validation
+269,79,3,1954911,112478,6,26558,1.3585273191464982,Decision tree / duration,any,validation
+270,73,2,1766801,131226,26,227941,12.901339766051752,Decision tree / duration,any,validation
+271,79,3,1954911,112478,1,8620,0.44094078963185535,Decision tree / duration,any,validation
+272,27,7,753793,112180,1,1000,0.13266241527846503,Decision tree / duration,any,validation
+273,79,3,1954911,112478,6,26558,1.3585273191464982,Decision tree / duration,any,validation
+274,79,3,1954911,112478,6,26558,1.3585273191464982,Decision tree / duration,any,validation
+275,79,3,1954911,112478,6,26558,1.3585273191464982,Decision tree / duration,any,validation
+276,78,4,1935253,112478,6,26558,1.372327029075785,Decision tree / duration,any,validation
+277,75,3,1795079,112478,7,36669,2.042751321808121,Decision tree / duration,any,validation
+278,79,3,1954911,112478,6,26558,1.3585273191464982,Decision tree / duration,any,validation
+279,27,7,753793,112180,1,1000,0.13266241527846503,Decision tree / duration,any,validation
+280,78,3,1909366,112478,6,26558,1.3909329065249931,Decision tree / duration,any,validation
+281,80,4,1984317,112478,6,26558,1.3383950245852856,Decision tree / duration,any,validation
+212,1,0,39050,,,,,Decision tree / duration,change,validation
+213,26,1,747231,112175,15,260645,34.88144897628712,Decision tree / duration,change,validation
+214,78,0,1910033,,,,,Decision tree / duration,change,validation
+215,78,1,1910033,115922,27,206190,10.795101445891248,Decision tree / duration,change,validation
+216,78,13,1910033,115911,6,25527,1.3364690557702406,Decision tree / duration,change,validation
+217,78,0,1910033,,,,,Decision tree / duration,change,validation
+218,77,57,1870983,115001,9,71267,3.8090672122622173,Decision tree / duration,change,validation
+219,78,0,1910033,,,,,Decision tree / duration,change,validation
+220,78,1,1910033,112180,17,106744,5.588594542607379,Decision tree / duration,change,validation
+221,78,29,1910033,115001,11,60232,3.153453369653823,Decision tree / duration,change,validation
+222,81,24,2455878,112486,26,223586,9.10411673544044,Decision tree / duration,change,validation
+223,78,0,1910033,,,,,Decision tree / duration,change,validation
+224,78,0,1910033,,,,,Decision tree / duration,change,validation
+225,51,2,1359923,112175,48,1227977,90.29753890477623,Decision tree / duration,change,validation
+226,78,30,1910033,112486,11,83532,4.373327581251214,Decision tree / duration,change,validation
+227,59,28,1467204,115001,4,9664,0.6586677789864259,Decision tree / duration,change,validation
+228,33,3,853043,112471,20,472842,55.43003107697971,Decision tree / duration,change,validation
+229,78,21,1910033,112486,12,102191,5.3502216977403005,Decision tree / duration,change,validation
+230,72,2,1661178,112180,12,57524,3.462843837325079,Decision tree / duration,change,validation
+231,78,31,1910033,112486,13,87630,4.587878848166498,Decision tree / duration,change,validation
+232,78,0,1910033,,,,,Decision tree / duration,change,validation
+233,1,0,39050,,,,,Decision tree / duration,change,validation
+234,78,0,1910033,,,,,Decision tree / duration,change,validation
+235,66,0,1635558,,,,,Decision tree / duration,change,validation
+236,10,2,318049,112461,5,104004,32.700621602331715,Decision tree / duration,change,validation
+237,78,34,1910033,115001,9,71267,3.7311920788803126,Decision tree / duration,change,validation
+238,78,22,1910033,112486,25,219121,11.472105455769613,Decision tree / duration,change,validation
+239,79,1,1925526,117667,30,483944,25.133080519297064,Decision tree / duration,change,validation
+240,79,44,1925526,115001,12,97531,5.065161415633962,Decision tree / duration,change,validation
+241,78,2,1910033,120272,56,1033273,54.09712816480134,Decision tree / duration,change,validation
+242,78,1,1910033,112484,72,1633257,85.50936030948156,Decision tree / duration,change,validation
+243,20,0,615528,,,,,Decision tree / duration,change,validation
+244,78,5,1910033,115250,7,25680,1.344479388576009,Decision tree / duration,change,validation
+245,77,0,1868010,,,,,Decision tree / duration,change,validation
+246,73,1,1785375,112492,62,1294969,72.53204508856683,Decision tree / duration,change,validation
+247,78,2,1910033,112485,23,154873,8.108393938743466,Decision tree / duration,change,validation
+248,78,0,1910033,,,,,Decision tree / duration,change,validation
+249,76,2,1884856,112289,58,1105936,58.67482714859915,Decision tree / duration,change,validation
+250,78,1,1910033,115911,6,21505,1.1258967776996522,Decision tree / duration,change,validation
+251,78,7,1910033,112180,1,1000,0.05235511637757044,Decision tree / duration,change,validation
+252,77,3,1868029,112478,17,92691,4.961967935187301,Decision tree / duration,change,validation
+253,78,7,1910033,114909,13,101041,5.290013313906095,Decision tree / duration,change,validation
+254,78,0,1910033,,,,,Decision tree / duration,change,validation
+255,78,0,1910033,,,,,Decision tree / duration,change,validation
+256,77,0,1868029,,,,,Decision tree / duration,change,validation
+257,78,0,1910033,,,,,Decision tree / duration,change,validation
+258,27,5,753793,112180,1,1000,0.13266241527846503,Decision tree / duration,change,validation
+259,78,0,1910033,,,,,Decision tree / duration,change,validation
+260,78,0,1910033,,,,,Decision tree / duration,change,validation
+261,78,0,1910033,,,,,Decision tree / duration,change,validation
+262,78,15,1910033,112486,5,17938,0.9391460775808586,Decision tree / duration,change,validation
+263,78,20,1910033,112180,2,3355,0.17565141544674884,Decision tree / duration,change,validation
+264,15,0,456288,,,,,Decision tree / duration,change,validation
+265,28,10,783199,112180,5,32766,4.1836110618118765,Decision tree / duration,change,validation
+266,78,0,1900503,,,,,Decision tree / duration,change,validation
+267,80,0,1984317,,,,,Decision tree / duration,change,validation
+268,80,0,1984317,,,,,Decision tree / duration,change,validation
+269,79,0,1954911,,,,,Decision tree / duration,change,validation
+270,73,0,1766801,,,,,Decision tree / duration,change,validation
+271,79,0,1954911,,,,,Decision tree / duration,change,validation
+272,27,5,753793,112180,1,1000,0.13266241527846503,Decision tree / duration,change,validation
+273,79,0,1954911,,,,,Decision tree / duration,change,validation
+274,79,0,1954911,,,,,Decision tree / duration,change,validation
+275,79,0,1954911,,,,,Decision tree / duration,change,validation
+276,78,1,1935253,120272,21,132511,6.847218425704546,Decision tree / duration,change,validation
+277,75,0,1795079,,,,,Decision tree / duration,change,validation
+278,79,0,1954911,,,,,Decision tree / duration,change,validation
+279,27,5,753793,112180,1,1000,0.13266241527846503,Decision tree / duration,change,validation
+280,78,0,1909366,,,,,Decision tree / duration,change,validation
+281,80,0,1984317,,,,,Decision tree / duration,change,validation
+212,1,0,39050,,,,,Random forest / duration,any,validation
+213,26,1,747231,112175,16,307897,41.20506242380201,Random forest / duration,any,validation
+214,78,1,1910033,113234,6,52626,2.755240354486022,Random forest / duration,any,validation
+215,78,2,1910033,113234,5,49059,2.5684896543672284,Random forest / duration,any,validation
+216,78,15,1910033,115922,2,15507,0.8118707896669848,Random forest / duration,any,validation
+217,78,15,1910033,115911,1,3567,0.18675070011879377,Random forest / duration,any,validation
+218,77,72,1870983,115911,1,3567,0.19064844522905874,Random forest / duration,any,validation
+219,78,70,1910033,115001,1,1844,0.0965428346002399,Random forest / duration,any,validation
+220,78,36,1910033,115911,2,5411,0.2832935347190336,Random forest / duration,any,validation
+221,78,50,1910033,115911,2,4567,0.2391058164963642,Random forest / duration,any,validation
+222,81,75,2455878,115001,1,1844,0.07508516302519913,Random forest / duration,any,validation
+223,78,72,1910033,115001,1,1844,0.0965428346002399,Random forest / duration,any,validation
+224,78,70,1910033,115001,1,1844,0.0965428346002399,Random forest / duration,any,validation
+225,51,16,1359923,115911,3,10387,0.7637932441763247,Random forest / duration,any,validation
+226,78,45,1910033,115911,1,3567,0.18675070011879377,Random forest / duration,any,validation
+227,59,29,1467204,115001,12,116641,7.9498829065351515,Random forest / duration,any,validation
+228,33,26,853043,115911,1,3567,0.4181500815316461,Random forest / duration,any,validation
+229,78,69,1910033,115911,1,3567,0.18675070011879377,Random forest / duration,any,validation
+230,72,21,1661178,115911,2,5411,0.32573270293731316,Random forest / duration,any,validation
+231,78,53,1910033,112180,1,1000,0.05235511637757044,Random forest / duration,any,validation
+232,78,46,1910033,115911,2,4567,0.2391058164963642,Random forest / duration,any,validation
+233,1,1,39050,112175,1,39050,100.0,Random forest / duration,any,validation
+234,78,45,1910033,115911,1,3567,0.18675070011879377,Random forest / duration,any,validation
+235,66,15,1635558,115911,2,5922,0.36207826319824793,Random forest / duration,any,validation
+236,10,3,318049,112433,2,46758,14.701508258161478,Random forest / duration,any,validation
+237,78,50,1910033,115911,1,3567,0.18675070011879377,Random forest / duration,any,validation
+238,78,45,1910033,115001,1,1844,0.0965428346002399,Random forest / duration,any,validation
+239,79,25,1925526,115911,2,5411,0.28101412289421174,Random forest / duration,any,validation
+240,79,69,1925526,112486,1,2355,0.12230424310032686,Random forest / duration,any,validation
+241,78,5,1910033,113793,7,23695,1.2405544825665316,Random forest / duration,any,validation
+242,78,2,1910033,113234,7,71765,3.7572649268363425,Random forest / duration,any,validation
+243,20,0,615528,,,,,Random forest / duration,any,validation
+244,78,6,1910033,115250,6,22113,1.157728688457215,Random forest / duration,any,validation
+245,77,4,1868010,115370,5,27731,1.484520960808561,Random forest / duration,any,validation
+246,73,5,1785375,115370,1,7606,0.42601694321921163,Random forest / duration,any,validation
+247,78,3,1910033,113234,12,107657,5.636394763860101,Random forest / duration,any,validation
+248,78,1,1910033,113234,6,68441,3.5832365199972984,Random forest / duration,any,validation
+249,76,3,1884856,113234,5,57189,3.0341309893169557,Random forest / duration,any,validation
+250,78,2,1910033,113234,7,63719,3.3360156604624107,Random forest / duration,any,validation
+251,78,8,1910033,112180,2,4567,0.2391058164963642,Random forest / duration,any,validation
+252,77,4,1868029,113234,6,59544,3.187530814564442,Random forest / duration,any,validation
+253,78,10,1910033,112478,4,30216,1.5819621964646684,Random forest / duration,any,validation
+254,78,3,1910033,112478,4,25231,1.3209719413224799,Random forest / duration,any,validation
+255,78,3,1910033,112478,2,19105,1.0002444983934833,Random forest / duration,any,validation
+256,77,3,1868029,112478,2,19105,1.022735728406786,Random forest / duration,any,validation
+257,78,3,1910033,112478,2,9620,0.5036562195522276,Random forest / duration,any,validation
+258,27,7,753793,112180,1,1000,0.13266241527846503,Random forest / duration,any,validation
+259,78,2,1910033,112478,2,9620,0.5036562195522276,Random forest / duration,any,validation
+260,78,2,1910033,112478,7,31593,1.6540551917165829,Random forest / duration,any,validation
+261,78,2,1910033,112478,4,21949,1.1491424493712936,Random forest / duration,any,validation
+262,78,17,1910033,112478,3,20105,1.0525996147710537,Random forest / duration,any,validation
+263,78,37,1910033,112486,1,2355,0.12329629906917838,Random forest / duration,any,validation
+264,15,3,456288,112478,3,20105,4.406208359632513,Random forest / duration,any,validation
+265,28,14,783199,112478,4,28022,3.577890165845462,Random forest / duration,any,validation
+266,78,2,1900503,112478,5,29605,1.5577455021118094,Random forest / duration,any,validation
+267,80,4,1984317,112478,3,20105,1.0131949683442716,Random forest / duration,any,validation
+268,80,4,1984317,112478,3,20105,1.0131949683442716,Random forest / duration,any,validation
+269,79,3,1954911,112478,3,20105,1.028435565608869,Random forest / duration,any,validation
+270,73,2,1766801,112479,9,71335,4.037523184557854,Random forest / duration,any,validation
+271,79,3,1954911,112478,3,20105,1.028435565608869,Random forest / duration,any,validation
+272,27,7,753793,112180,1,1000,0.13266241527846503,Random forest / duration,any,validation
+273,79,3,1954911,112478,3,20105,1.028435565608869,Random forest / duration,any,validation
+274,79,3,1954911,112478,2,19105,0.9772823417536655,Random forest / duration,any,validation
+275,79,3,1954911,112478,3,20105,1.028435565608869,Random forest / duration,any,validation
+276,78,4,1935253,112478,2,19105,0.9872094242974949,Random forest / duration,any,validation
+277,75,3,1795079,112478,2,19105,1.0642985629044739,Random forest / duration,any,validation
+278,79,3,1954911,112478,3,20105,1.028435565608869,Random forest / duration,any,validation
+279,27,7,753793,112180,1,1000,0.13266241527846503,Random forest / duration,any,validation
+280,78,3,1909366,112478,3,20105,1.0529673200423597,Random forest / duration,any,validation
+281,80,4,1984317,112478,2,19105,0.9627997945892718,Random forest / duration,any,validation
+212,1,0,39050,,,,,Random forest / duration,change,validation
+213,26,1,747231,112175,16,307897,41.20506242380201,Random forest / duration,change,validation
+214,78,0,1910033,,,,,Random forest / duration,change,validation
+215,78,1,1910033,115922,28,247796,12.973388417896444,Random forest / duration,change,validation
+216,78,13,1910033,115911,7,67133,3.5147560277754364,Random forest / duration,change,validation
+217,78,0,1910033,,,,,Random forest / duration,change,validation
+218,77,57,1870983,115001,9,71267,3.8090672122622173,Random forest / duration,change,validation
+219,78,0,1910033,,,,,Random forest / duration,change,validation
+220,78,1,1910033,112180,11,44901,2.3507970804692904,Random forest / duration,change,validation
+221,78,29,1910033,115001,18,160442,8.399959581850156,Random forest / duration,change,validation
+222,81,24,2455878,112486,51,1084754,44.16970224090936,Random forest / duration,change,validation
+223,78,0,1910033,,,,,Random forest / duration,change,validation
+224,78,0,1910033,,,,,Random forest / duration,change,validation
+225,51,2,1359923,112175,49,1289900,94.85095847338415,Random forest / duration,change,validation
+226,78,30,1910033,112486,33,544515,28.508146194332767,Random forest / duration,change,validation
+227,59,28,1467204,115001,12,116641,7.9498829065351515,Random forest / duration,change,validation
+228,33,3,853043,112284,29,690376,80.93097299901646,Random forest / duration,change,validation
+229,78,21,1910033,112486,34,520723,27.26251326547761,Random forest / duration,change,validation
+230,72,2,1661178,112180,10,40436,2.434176229157863,Random forest / duration,change,validation
+231,78,31,1910033,112486,23,439320,23.000649726994247,Random forest / duration,change,validation
+232,78,0,1910033,,,,,Random forest / duration,change,validation
+233,1,0,39050,,,,,Random forest / duration,change,validation
+234,78,0,1910033,,,,,Random forest / duration,change,validation
+235,66,0,1635558,,,,,Random forest / duration,change,validation
+236,10,2,318049,112461,7,190192,59.7995906291169,Random forest / duration,change,validation
+237,78,34,1910033,115001,9,71267,3.7311920788803126,Random forest / duration,change,validation
+238,78,22,1910033,112486,37,607771,31.819921435912363,Random forest / duration,change,validation
+239,79,1,1925526,117667,49,1192959,61.95496711028571,Random forest / duration,change,validation
+240,79,44,1925526,115001,15,133574,6.937013574472638,Random forest / duration,change,validation
+241,78,2,1910033,120272,71,1663772,87.10697668574312,Random forest / duration,change,validation
+242,78,1,1910033,112484,77,1864335,97.60747589177778,Random forest / duration,change,validation
+243,20,0,615528,,,,,Random forest / duration,change,validation
+244,78,5,1910033,115250,6,22113,1.157728688457215,Random forest / duration,change,validation
+245,77,0,1868010,,,,,Random forest / duration,change,validation
+246,73,1,1785375,112492,64,1432720,80.24756703773717,Random forest / duration,change,validation
+247,78,2,1910033,112485,32,401826,21.03764699353362,Random forest / duration,change,validation
+248,78,0,1910033,,,,,Random forest / duration,change,validation
+249,76,2,1884856,112289,51,861423,45.702324209382574,Random forest / duration,change,validation
+250,78,1,1910033,115911,8,67286,3.5227663605812047,Random forest / duration,change,validation
+251,78,7,1910033,112180,2,4567,0.2391058164963642,Random forest / duration,change,validation
+252,77,3,1868029,112478,15,115326,6.1736728926585185,Random forest / duration,change,validation
+253,78,7,1910033,114909,11,92041,4.818817266507961,Random forest / duration,change,validation
+254,78,0,1910033,,,,,Random forest / duration,change,validation
+255,78,0,1910033,,,,,Random forest / duration,change,validation
+256,77,0,1868029,,,,,Random forest / duration,change,validation
+257,78,0,1910033,,,,,Random forest / duration,change,validation
+258,27,5,753793,112180,1,1000,0.13266241527846503,Random forest / duration,change,validation
+259,78,0,1910033,,,,,Random forest / duration,change,validation
+260,78,0,1910033,,,,,Random forest / duration,change,validation
+261,78,0,1910033,,,,,Random forest / duration,change,validation
+262,78,15,1910033,112486,5,24304,1.272438748440472,Random forest / duration,change,validation
+263,78,20,1910033,112180,3,13840,0.7245948106655749,Random forest / duration,change,validation
+264,15,0,456288,,,,,Random forest / duration,change,validation
+265,28,10,783199,112180,5,29022,3.7055716363274214,Random forest / duration,change,validation
+266,78,0,1900503,,,,,Random forest / duration,change,validation
+267,80,0,1984317,,,,,Random forest / duration,change,validation
+268,80,0,1984317,,,,,Random forest / duration,change,validation
+269,79,0,1954911,,,,,Random forest / duration,change,validation
+270,73,0,1766801,,,,,Random forest / duration,change,validation
+271,79,0,1954911,,,,,Random forest / duration,change,validation
+272,27,5,753793,112180,1,1000,0.13266241527846503,Random forest / duration,change,validation
+273,79,0,1954911,,,,,Random forest / duration,change,validation
+274,79,0,1954911,,,,,Random forest / duration,change,validation
+275,79,0,1954911,,,,,Random forest / duration,change,validation
+276,78,1,1935253,120272,26,256045,13.230569853140649,Random forest / duration,change,validation
+277,75,0,1795079,,,,,Random forest / duration,change,validation
+278,79,0,1954911,,,,,Random forest / duration,change,validation
+279,27,5,753793,112180,1,1000,0.13266241527846503,Random forest / duration,change,validation
+280,78,0,1909366,,,,,Random forest / duration,change,validation
+281,80,0,1984317,,,,,Random forest / duration,change,validation
+282,80,4,1984317,112478,1,8620,0.43440639776809853,FirstFail / any,any,final
+283,79,3,1954911,112478,1,8620,0.44094078963185535,FirstFail / any,any,final
+284,71,3,1683413,112478,1,8620,0.512054974031922,FirstFail / any,any,final
+285,79,3,1954911,112478,1,8620,0.44094078963185535,FirstFail / any,any,final
+286,79,3,1954911,112478,1,8620,0.44094078963185535,FirstFail / any,any,final
+287,80,3,1984317,112478,2,9620,0.4848015715230984,FirstFail / any,any,final
+288,79,2,1954911,112478,1,8620,0.44094078963185535,FirstFail / any,any,final
+289,80,3,1984317,112478,1,8620,0.43440639776809853,FirstFail / any,any,final
+290,80,3,1984317,112478,1,8620,0.43440639776809853,FirstFail / any,any,final
+291,72,3,1705056,112478,1,8620,0.5055552427603551,FirstFail / any,any,final
+292,79,2,1954911,112478,1,8620,0.44094078963185535,FirstFail / any,any,final
+293,28,10,804460,112478,1,8620,1.0715262412052806,FirstFail / any,any,final
+294,80,3,2005578,112478,2,9620,0.47966222206266723,FirstFail / any,any,final
+295,80,3,2005578,112478,1,8620,0.4298012842183151,FirstFail / any,any,final
+296,81,2,2034984,120375,2,38026,1.8686142004064896,FirstFail / any,any,final
+297,81,1,2034984,120375,1,29406,1.4450236463775636,FirstFail / any,any,final
+298,76,0,1905348,,,,,FirstFail / any,any,final
+299,80,0,2005578,,,,,FirstFail / any,any,final
+300,31,0,854023,,,,,FirstFail / any,any,final
+301,28,0,795816,,,,,FirstFail / any,any,final
+302,81,0,2034984,,,,,FirstFail / any,any,final
+303,80,0,1992961,,,,,FirstFail / any,any,final
+304,81,0,2034984,,,,,FirstFail / any,any,final
+305,80,0,2028422,,,,,FirstFail / any,any,final
+306,81,0,2034984,,,,,FirstFail / any,any,final
+307,81,0,2034984,,,,,FirstFail / any,any,final
+308,79,1,1974506,120375,44,573522,29.046353872816795,FirstFail / any,any,final
+309,81,1,2034984,120375,1,29406,1.4450236463775636,FirstFail / any,any,final
+310,81,0,2034984,,,,,FirstFail / any,any,final
+311,81,1,2119167,134113,81,2119167,100.0,FirstFail / any,any,final
+312,81,1,2145557,134113,1,126187,5.881316599838644,FirstFail / any,any,final
+313,78,1,2058966,134113,1,126187,6.128658753957083,FirstFail / any,any,final
+314,82,1,2161171,134113,1,126187,5.838825340521412,FirstFail / any,any,final
+315,82,1,2161171,134113,1,126187,5.838825340521412,FirstFail / any,any,final
+316,82,2,2161171,134113,1,126187,5.838825340521412,FirstFail / any,any,final
+317,79,3,2061321,120375,1,29406,1.426560928647212,FirstFail / any,any,final
+318,73,1,1910427,134113,3,173909,9.103148144367726,FirstFail / any,any,final
+319,81,2,2114227,134113,1,126187,5.968469800073502,FirstFail / any,any,final
+320,72,0,1776336,,,,,FirstFail / any,any,final
+321,1,1,29406,120375,1,29406,100.0,FirstFail / any,any,final
+322,82,2,2161171,120375,1,29406,1.360651239536344,FirstFail / any,any,final
+323,82,2,2161171,120375,1,29406,1.360651239536344,FirstFail / any,any,final
+324,82,16,2161171,120375,1,29406,1.360651239536344,FirstFail / any,any,final
+325,81,15,2131765,115911,1,3567,0.16732613585456182,FirstFail / any,any,final
+326,82,82,2161171,115911,1,3567,0.16504941071298848,FirstFail / any,any,final
+327,26,2,842346,120375,4,41381,4.912589363515705,FirstFail / any,any,final
+328,56,14,1318825,115911,1,3567,0.2704680302542036,FirstFail / any,any,final
+329,1,1,29406,120375,1,29406,100.0,FirstFail / any,any,final
+330,82,3,2161171,120375,9,121770,5.63444540020202,FirstFail / any,any,final
+331,78,2,2060941,120375,1,29406,1.4268239605112423,FirstFail / any,any,final
+332,82,1,2161171,134113,2,155593,7.199476580057755,FirstFail / any,any,final
+333,80,0,2091390,,,,,FirstFail / any,any,final
+334,3,1,169278,120375,1,29406,17.371424520611065,FirstFail / any,any,final
+335,1,0,10485,,,,,FirstFail / any,any,final
+336,81,34,2118420,112486,5,11020,0.5201990162479584,FirstFail / any,any,final
+337,82,1,2147826,120375,12,115917,5.396945562629375,FirstFail / any,any,final
+338,82,1,2147826,120375,1,29406,1.36910531858726,FirstFail / any,any,final
+339,82,2,2147826,120375,1,29406,1.36910531858726,FirstFail / any,any,final
+340,82,1,2147826,120375,2,39517,1.8398603983749149,FirstFail / any,any,final
+341,83,3,2274013,120375,1,29406,1.293132449110889,FirstFail / any,any,final
+342,76,0,1985626,,,,,FirstFail / any,any,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,FirstFail / any,any,final
+344,82,3,2147826,120375,1,29406,1.36910531858726,FirstFail / any,any,final
+345,78,1,2051023,113352,49,787758,38.4080529569878,FirstFail / any,any,final
+346,3,0,67397,,,,,FirstFail / any,any,final
+347,1,1,78821,137303,1,78821,100.0,FirstFail / any,any,final
+348,82,3,2197241,137303,2,111639,5.08087187522898,FirstFail / any,any,final
+349,82,3,2197241,137303,2,107649,4.899280506781004,FirstFail / any,any,final
+350,1,0,41863,,,,,FirstFail / any,any,final
+351,82,1,2197241,137303,2,129488,5.893208801401394,FirstFail / any,any,final
+352,85,2,2333193,120375,1,29406,1.260332942881279,FirstFail / any,any,final
+282,80,0,1984317,,,,,FirstFail / any,change,final
+283,79,0,1954911,,,,,FirstFail / any,change,final
+284,71,0,1683413,,,,,FirstFail / any,change,final
+285,79,0,1954911,,,,,FirstFail / any,change,final
+286,79,1,1954911,112180,4,93434,4.779450317687097,FirstFail / any,change,final
+287,80,0,1984317,,,,,FirstFail / any,change,final
+288,79,0,1954911,,,,,FirstFail / any,change,final
+289,80,1,1984317,113352,52,835199,42.089998725002104,FirstFail / any,change,final
+290,80,1,1984317,120375,13,139601,7.035216651371732,FirstFail / any,change,final
+291,72,1,1705056,115911,6,57576,3.376780586678678,FirstFail / any,change,final
+292,79,0,1954911,,,,,FirstFail / any,change,final
+293,28,7,804460,112180,3,48556,6.035850135494617,FirstFail / any,change,final
+294,80,0,2005578,,,,,FirstFail / any,change,final
+295,80,1,2005578,132912,30,351309,17.516596213161492,FirstFail / any,change,final
+296,81,0,2034984,,,,,FirstFail / any,change,final
+297,81,0,2034984,,,,,FirstFail / any,change,final
+298,76,0,1905348,,,,,FirstFail / any,change,final
+299,80,0,2005578,,,,,FirstFail / any,change,final
+300,31,0,854023,,,,,FirstFail / any,change,final
+301,28,0,795816,,,,,FirstFail / any,change,final
+302,81,0,2034984,,,,,FirstFail / any,change,final
+303,80,0,1992961,,,,,FirstFail / any,change,final
+304,81,0,2034984,,,,,FirstFail / any,change,final
+305,80,0,2028422,,,,,FirstFail / any,change,final
+306,81,0,2034984,,,,,FirstFail / any,change,final
+307,81,0,2034984,,,,,FirstFail / any,change,final
+308,79,1,1974506,120375,44,573522,29.046353872816795,FirstFail / any,change,final
+309,81,0,2034984,,,,,FirstFail / any,change,final
+310,81,0,2034984,,,,,FirstFail / any,change,final
+311,81,0,2119167,,,,,FirstFail / any,change,final
+312,81,0,2145557,,,,,FirstFail / any,change,final
+313,78,0,2058966,,,,,FirstFail / any,change,final
+314,82,0,2161171,,,,,FirstFail / any,change,final
+315,82,0,2161171,,,,,FirstFail / any,change,final
+316,82,1,2161171,120375,46,718324,33.23772158704702,FirstFail / any,change,final
+317,79,1,2061321,115188,34,447116,21.690750737027372,FirstFail / any,change,final
+318,73,0,1910427,,,,,FirstFail / any,change,final
+319,81,1,2114227,120375,20,265715,12.567950366729779,FirstFail / any,change,final
+320,72,0,1776336,,,,,FirstFail / any,change,final
+321,1,0,29406,,,,,FirstFail / any,change,final
+322,82,0,2161171,,,,,FirstFail / any,change,final
+323,82,0,2161171,,,,,FirstFail / any,change,final
+324,82,14,2161171,115911,7,166613,7.709385328601948,FirstFail / any,change,final
+325,81,0,2131765,,,,,FirstFail / any,change,final
+326,82,66,2161171,112180,17,476203,22.034489635480025,FirstFail / any,change,final
+327,26,0,842346,,,,,FirstFail / any,change,final
+328,56,0,1318825,,,,,FirstFail / any,change,final
+329,1,0,29406,,,,,FirstFail / any,change,final
+330,82,1,2161171,112489,68,1533463,70.95519049626337,FirstFail / any,change,final
+331,78,0,2060941,,,,,FirstFail / any,change,final
+332,82,0,2161171,,,,,FirstFail / any,change,final
+333,80,0,2091390,,,,,FirstFail / any,change,final
+334,3,1,169278,120375,1,29406,17.371424520611065,FirstFail / any,change,final
+335,1,0,10485,,,,,FirstFail / any,change,final
+336,81,34,2118420,112486,5,11020,0.5201990162479584,FirstFail / any,change,final
+337,82,0,2147826,,,,,FirstFail / any,change,final
+338,82,0,2147826,,,,,FirstFail / any,change,final
+339,82,1,2147826,120272,14,94798,4.413672243468512,FirstFail / any,change,final
+340,82,0,2147826,,,,,FirstFail / any,change,final
+341,83,1,2274013,132912,59,1323360,58.194917971005445,FirstFail / any,change,final
+342,76,0,1985626,,,,,FirstFail / any,change,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,FirstFail / any,change,final
+344,82,2,2147826,114759,38,436027,20.300853048617533,FirstFail / any,change,final
+345,78,1,2051023,113352,49,787758,38.4080529569878,FirstFail / any,change,final
+346,3,0,67397,,,,,FirstFail / any,change,final
+347,1,0,78821,,,,,FirstFail / any,change,final
+348,82,2,2197241,132912,36,468352,21.31545879582622,FirstFail / any,change,final
+349,82,1,2197241,114747,57,1069695,48.683553601994504,FirstFail / any,change,final
+350,1,0,41863,,,,,FirstFail / any,change,final
+351,82,0,2197241,,,,,FirstFail / any,change,final
+352,85,0,2333193,,,,,FirstFail / any,change,final
+282,80,4,1984317,112478,1,8620,0.43440639776809853,Previous failures first,any,final
+283,79,3,1954911,112478,1,8620,0.44094078963185535,Previous failures first,any,final
+284,71,3,1683413,112478,1,8620,0.512054974031922,Previous failures first,any,final
+285,79,3,1954911,112478,1,8620,0.44094078963185535,Previous failures first,any,final
+286,79,3,1954911,112478,1,8620,0.44094078963185535,Previous failures first,any,final
+287,80,3,1984317,112478,2,9620,0.4848015715230984,Previous failures first,any,final
+288,79,2,1954911,112478,1,8620,0.44094078963185535,Previous failures first,any,final
+289,80,3,1984317,112478,1,8620,0.43440639776809853,Previous failures first,any,final
+290,80,3,1984317,112478,1,8620,0.43440639776809853,Previous failures first,any,final
+291,72,3,1705056,112478,1,8620,0.5055552427603551,Previous failures first,any,final
+292,79,2,1954911,112478,2,12187,0.6234043391233668,Previous failures first,any,final
+293,28,10,804460,112478,1,8620,1.0715262412052806,Previous failures first,any,final
+294,80,3,2005578,112478,2,9620,0.47966222206266723,Previous failures first,any,final
+295,80,3,2005578,112478,1,8620,0.4298012842183151,Previous failures first,any,final
+296,81,2,2034984,120375,2,38026,1.8686142004064896,Previous failures first,any,final
+297,81,1,2034984,120375,1,29406,1.4450236463775636,Previous failures first,any,final
+298,76,0,1905348,,,,,Previous failures first,any,final
+299,80,0,2005578,,,,,Previous failures first,any,final
+300,31,0,854023,,,,,Previous failures first,any,final
+301,28,0,795816,,,,,Previous failures first,any,final
+302,81,0,2034984,,,,,Previous failures first,any,final
+303,80,0,1992961,,,,,Previous failures first,any,final
+304,81,0,2034984,,,,,Previous failures first,any,final
+305,80,0,2028422,,,,,Previous failures first,any,final
+306,81,0,2034984,,,,,Previous failures first,any,final
+307,81,0,2034984,,,,,Previous failures first,any,final
+308,79,1,1974506,120375,44,573522,29.046353872816795,Previous failures first,any,final
+309,81,1,2034984,120375,1,29406,1.4450236463775636,Previous failures first,any,final
+310,81,0,2034984,,,,,Previous failures first,any,final
+311,81,1,2119167,134113,81,2119167,100.0,Previous failures first,any,final
+312,81,1,2145557,134113,1,126187,5.881316599838644,Previous failures first,any,final
+313,78,1,2058966,134113,1,126187,6.128658753957083,Previous failures first,any,final
+314,82,1,2161171,134113,1,126187,5.838825340521412,Previous failures first,any,final
+315,82,1,2161171,134113,1,126187,5.838825340521412,Previous failures first,any,final
+316,82,2,2161171,134113,1,126187,5.838825340521412,Previous failures first,any,final
+317,79,3,2061321,120375,1,29406,1.426560928647212,Previous failures first,any,final
+318,73,1,1910427,134113,3,173909,9.103148144367726,Previous failures first,any,final
+319,81,2,2114227,134113,1,126187,5.968469800073502,Previous failures first,any,final
+320,72,0,1776336,,,,,Previous failures first,any,final
+321,1,1,29406,120375,1,29406,100.0,Previous failures first,any,final
+322,82,2,2161171,120375,1,29406,1.360651239536344,Previous failures first,any,final
+323,82,2,2161171,120375,1,29406,1.360651239536344,Previous failures first,any,final
+324,82,16,2161171,120375,1,29406,1.360651239536344,Previous failures first,any,final
+325,81,15,2131765,115911,1,3567,0.16732613585456182,Previous failures first,any,final
+326,82,82,2161171,115911,1,3567,0.16504941071298848,Previous failures first,any,final
+327,26,2,842346,120375,13,193450,22.965622202752787,Previous failures first,any,final
+328,56,14,1318825,115911,3,7665,0.58119917350672,Previous failures first,any,final
+329,1,1,29406,120375,1,29406,100.0,Previous failures first,any,final
+330,82,3,2161171,120375,9,121770,5.63444540020202,Previous failures first,any,final
+331,78,2,2060941,120375,1,29406,1.4268239605112423,Previous failures first,any,final
+332,82,1,2161171,134113,2,155593,7.199476580057755,Previous failures first,any,final
+333,80,0,2091390,,,,,Previous failures first,any,final
+334,3,1,169278,120375,2,56436,33.339240775529014,Previous failures first,any,final
+335,1,0,10485,,,,,Previous failures first,any,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Previous failures first,any,final
+337,82,1,2147826,120375,18,235334,10.956846597443182,Previous failures first,any,final
+338,82,1,2147826,120375,1,29406,1.36910531858726,Previous failures first,any,final
+339,82,2,2147826,120375,1,29406,1.36910531858726,Previous failures first,any,final
+340,82,1,2147826,120375,2,39517,1.8398603983749149,Previous failures first,any,final
+341,83,3,2274013,120375,1,29406,1.293132449110889,Previous failures first,any,final
+342,76,0,1985626,,,,,Previous failures first,any,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,Previous failures first,any,final
+344,82,3,2147826,120375,2,44465,2.0702328773373635,Previous failures first,any,final
+345,78,1,2051023,113352,48,743772,36.26346462228849,Previous failures first,any,final
+346,3,0,67397,,,,,Previous failures first,any,final
+347,1,1,78821,137303,1,78821,100.0,Previous failures first,any,final
+348,82,3,2197241,137303,2,111639,5.08087187522898,Previous failures first,any,final
+349,82,3,2197241,132912,2,79495,3.6179463245042305,Previous failures first,any,final
+350,1,0,41863,,,,,Previous failures first,any,final
+351,82,1,2197241,137303,3,165490,7.531718186580353,Previous failures first,any,final
+352,85,2,2333193,120375,1,29406,1.260332942881279,Previous failures first,any,final
+282,80,0,1984317,,,,,Previous failures first,change,final
+283,79,0,1954911,,,,,Previous failures first,change,final
+284,71,0,1683413,,,,,Previous failures first,change,final
+285,79,0,1954911,,,,,Previous failures first,change,final
+286,79,1,1954911,112180,4,93434,4.779450317687097,Previous failures first,change,final
+287,80,0,1984317,,,,,Previous failures first,change,final
+288,79,0,1954911,,,,,Previous failures first,change,final
+289,80,1,1984317,113352,51,790321,39.82836411722522,Previous failures first,change,final
+290,80,1,1984317,120375,47,663891,33.456902299380594,Previous failures first,change,final
+291,72,1,1705056,115911,6,57576,3.376780586678678,Previous failures first,change,final
+292,79,0,1954911,,,,,Previous failures first,change,final
+293,28,7,804460,112180,3,48556,6.035850135494617,Previous failures first,change,final
+294,80,0,2005578,,,,,Previous failures first,change,final
+295,80,1,2005578,132912,80,2005578,100.0,Previous failures first,change,final
+296,81,0,2034984,,,,,Previous failures first,change,final
+297,81,0,2034984,,,,,Previous failures first,change,final
+298,76,0,1905348,,,,,Previous failures first,change,final
+299,80,0,2005578,,,,,Previous failures first,change,final
+300,31,0,854023,,,,,Previous failures first,change,final
+301,28,0,795816,,,,,Previous failures first,change,final
+302,81,0,2034984,,,,,Previous failures first,change,final
+303,80,0,1992961,,,,,Previous failures first,change,final
+304,81,0,2034984,,,,,Previous failures first,change,final
+305,80,0,2028422,,,,,Previous failures first,change,final
+306,81,0,2034984,,,,,Previous failures first,change,final
+307,81,0,2034984,,,,,Previous failures first,change,final
+308,79,1,1974506,120375,44,573522,29.046353872816795,Previous failures first,change,final
+309,81,0,2034984,,,,,Previous failures first,change,final
+310,81,0,2034984,,,,,Previous failures first,change,final
+311,81,0,2119167,,,,,Previous failures first,change,final
+312,81,0,2145557,,,,,Previous failures first,change,final
+313,78,0,2058966,,,,,Previous failures first,change,final
+314,82,0,2161171,,,,,Previous failures first,change,final
+315,82,0,2161171,,,,,Previous failures first,change,final
+316,82,1,2161171,120375,46,718324,33.23772158704702,Previous failures first,change,final
+317,79,1,2061321,115188,34,447116,21.690750737027372,Previous failures first,change,final
+318,73,0,1910427,,,,,Previous failures first,change,final
+319,81,1,2114227,120375,46,718324,33.975727298913505,Previous failures first,change,final
+320,72,0,1776336,,,,,Previous failures first,change,final
+321,1,0,29406,,,,,Previous failures first,change,final
+322,82,0,2161171,,,,,Previous failures first,change,final
+323,82,0,2161171,,,,,Previous failures first,change,final
+324,82,14,2161171,115911,7,166613,7.709385328601948,Previous failures first,change,final
+325,81,0,2131765,,,,,Previous failures first,change,final
+326,82,66,2161171,112180,17,476203,22.034489635480025,Previous failures first,change,final
+327,26,0,842346,,,,,Previous failures first,change,final
+328,56,0,1318825,,,,,Previous failures first,change,final
+329,1,0,29406,,,,,Previous failures first,change,final
+330,82,1,2161171,112489,68,1533463,70.95519049626337,Previous failures first,change,final
+331,78,0,2060941,,,,,Previous failures first,change,final
+332,82,0,2161171,,,,,Previous failures first,change,final
+333,80,0,2091390,,,,,Previous failures first,change,final
+334,3,1,169278,120375,2,56436,33.339240775529014,Previous failures first,change,final
+335,1,0,10485,,,,,Previous failures first,change,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Previous failures first,change,final
+337,82,0,2147826,,,,,Previous failures first,change,final
+338,82,0,2147826,,,,,Previous failures first,change,final
+339,82,1,2147826,120272,21,151432,7.0504780182379765,Previous failures first,change,final
+340,82,0,2147826,,,,,Previous failures first,change,final
+341,83,1,2274013,132912,82,2161171,95.0377592388434,Previous failures first,change,final
+342,76,0,1985626,,,,,Previous failures first,change,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,Previous failures first,change,final
+344,82,2,2147826,114759,38,436027,20.300853048617533,Previous failures first,change,final
+345,78,1,2051023,113352,48,743772,36.26346462228849,Previous failures first,change,final
+346,3,0,67397,,,,,Previous failures first,change,final
+347,1,0,78821,,,,,Previous failures first,change,final
+348,82,2,2197241,115204,46,674370,30.691671964977896,Previous failures first,change,final
+349,82,1,2197241,114747,56,1025709,46.68167943343493,Previous failures first,change,final
+350,1,0,41863,,,,,Previous failures first,change,final
+351,82,0,2197241,,,,,Previous failures first,change,final
+352,85,0,2333193,,,,,Previous failures first,change,final
+282,80,4,1984317,112478,77,1871097,94.29425842745891,FirstFail / change,any,final
+283,79,3,1954911,112478,77,1871097,95.71264369579997,FirstFail / change,any,final
+284,71,3,1683413,112478,69,1599599,95.02118612604275,FirstFail / change,any,final
+285,79,3,1954911,112478,77,1871097,95.71264369579997,FirstFail / change,any,final
+286,79,3,1954911,112180,1,1000,0.05115322385520364,FirstFail / change,any,final
+287,80,3,1984317,112478,78,1915975,96.5558930352358,FirstFail / change,any,final
+288,79,2,1954911,112478,78,1915975,98.0082980759738,FirstFail / change,any,final
+289,80,3,1984317,113352,49,758237,38.21148536246981,FirstFail / change,any,final
+290,80,3,1984317,120375,10,59227,2.984754955987375,FirstFail / change,any,final
+291,72,3,1705056,115911,4,10020,0.5876639828838466,FirstFail / change,any,final
+292,79,2,1954911,112478,77,1912408,97.82583452648228,FirstFail / change,any,final
+293,28,10,804460,112180,1,1000,0.12430698853889566,FirstFail / change,any,final
+294,80,3,2005578,112478,72,1673770,83.45574193574122,FirstFail / change,any,final
+295,80,3,2005578,132912,27,257995,12.863872659153621,FirstFail / change,any,final
+296,81,2,2034984,120375,79,1938559,95.26163350670079,FirstFail / change,any,final
+297,81,1,2034984,120375,80,1989226,97.75143195229053,FirstFail / change,any,final
+298,76,0,1905348,,,,,FirstFail / change,any,final
+299,80,0,2005578,,,,,FirstFail / change,any,final
+300,31,0,854023,,,,,FirstFail / change,any,final
+301,28,0,795816,,,,,FirstFail / change,any,final
+302,81,0,2034984,,,,,FirstFail / change,any,final
+303,80,0,1992961,,,,,FirstFail / change,any,final
+304,81,0,2034984,,,,,FirstFail / change,any,final
+305,80,0,2028422,,,,,FirstFail / change,any,final
+306,81,0,2034984,,,,,FirstFail / change,any,final
+307,81,0,2034984,,,,,FirstFail / change,any,final
+308,79,1,1974506,120375,44,573522,29.046353872816795,FirstFail / change,any,final
+309,81,1,2034984,120375,81,2034984,100.0,FirstFail / change,any,final
+310,81,0,2034984,,,,,FirstFail / change,any,final
+311,81,1,2119167,134113,81,2119167,100.0,FirstFail / change,any,final
+312,81,1,2145557,134113,81,2145557,100.0,FirstFail / change,any,final
+313,78,1,2058966,134113,78,2058966,100.0,FirstFail / change,any,final
+314,82,1,2161171,134113,82,2161171,100.0,FirstFail / change,any,final
+315,82,1,2161171,134113,82,2161171,100.0,FirstFail / change,any,final
+316,82,2,2161171,120375,45,592137,27.39889624652561,FirstFail / change,any,final
+317,79,3,2061321,115188,32,291523,14.14253287091142,FirstFail / change,any,final
+318,73,1,1910427,134113,73,1910427,100.0,FirstFail / change,any,final
+319,81,2,2114227,120375,19,139528,6.599480566656276,FirstFail / change,any,final
+320,72,0,1776336,,,,,FirstFail / change,any,final
+321,1,1,29406,120375,1,29406,100.0,FirstFail / change,any,final
+322,82,2,2161171,120375,81,2034984,94.16117465947859,FirstFail / change,any,final
+323,82,2,2161171,120375,81,2034984,94.16117465947859,FirstFail / change,any,final
+324,82,16,2161171,115911,5,11020,0.509908748544192,FirstFail / change,any,final
+325,81,15,2131765,115911,67,1689535,79.25521809392686,FirstFail / change,any,final
+326,82,82,2161171,112180,1,1000,0.046271211301650815,FirstFail / change,any,final
+327,26,2,842346,120375,4,41381,4.912589363515705,FirstFail / change,any,final
+328,56,14,1318825,115911,1,3567,0.2704680302542036,FirstFail / change,any,final
+329,1,1,29406,120375,1,29406,100.0,FirstFail / change,any,final
+330,82,3,2161171,112489,52,1058260,48.96697207208499,FirstFail / change,any,final
+331,78,2,2060941,120375,76,1892891,91.84595774454485,FirstFail / change,any,final
+332,82,1,2161171,134113,82,2161171,100.0,FirstFail / change,any,final
+333,80,0,2091390,,,,,FirstFail / change,any,final
+334,3,1,169278,120375,1,29406,17.371424520611065,FirstFail / change,any,final
+335,1,0,10485,,,,,FirstFail / change,any,final
+336,81,34,2118420,112486,5,11020,0.5201990162479584,FirstFail / change,any,final
+337,82,1,2147826,120375,59,1231608,57.34207519603543,FirstFail / change,any,final
+338,82,1,2147826,120375,82,2147826,100.0,FirstFail / change,any,final
+339,82,2,2147826,120272,13,65392,3.044566924881252,FirstFail / change,any,final
+340,82,1,2147826,120375,82,2147826,100.0,FirstFail / change,any,final
+341,83,3,2274013,132912,57,1167767,51.352696752393236,FirstFail / change,any,final
+342,76,0,1985626,,,,,FirstFail / change,any,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,FirstFail / change,any,final
+344,82,3,2147826,114759,35,347576,16.182688914278902,FirstFail / change,any,final
+345,78,1,2051023,113352,47,715504,34.88522556792391,FirstFail / change,any,final
+346,3,0,67397,,,,,FirstFail / change,any,final
+347,1,1,78821,137303,1,78821,100.0,FirstFail / change,any,final
+348,82,3,2197241,132912,34,356713,16.23458692059724,FirstFail / change,any,final
+349,82,3,2197241,114747,54,911379,41.47833578565119,FirstFail / change,any,final
+350,1,0,41863,,,,,FirstFail / change,any,final
+351,82,1,2197241,137303,81,2161239,98.36149061482104,FirstFail / change,any,final
+352,85,2,2333193,120375,82,2147826,92.05522217836244,FirstFail / change,any,final
+282,80,0,1984317,,,,,FirstFail / change,change,final
+283,79,0,1954911,,,,,FirstFail / change,change,final
+284,71,0,1683413,,,,,FirstFail / change,change,final
+285,79,0,1954911,,,,,FirstFail / change,change,final
+286,79,1,1954911,112180,1,1000,0.05115322385520364,FirstFail / change,change,final
+287,80,0,1984317,,,,,FirstFail / change,change,final
+288,79,0,1954911,,,,,FirstFail / change,change,final
+289,80,1,1984317,113352,49,758237,38.21148536246981,FirstFail / change,change,final
+290,80,1,1984317,120375,10,59227,2.984754955987375,FirstFail / change,change,final
+291,72,1,1705056,115911,4,10020,0.5876639828838466,FirstFail / change,change,final
+292,79,0,1954911,,,,,FirstFail / change,change,final
+293,28,7,804460,112180,1,1000,0.12430698853889566,FirstFail / change,change,final
+294,80,0,2005578,,,,,FirstFail / change,change,final
+295,80,1,2005578,132912,27,257995,12.863872659153621,FirstFail / change,change,final
+296,81,0,2034984,,,,,FirstFail / change,change,final
+297,81,0,2034984,,,,,FirstFail / change,change,final
+298,76,0,1905348,,,,,FirstFail / change,change,final
+299,80,0,2005578,,,,,FirstFail / change,change,final
+300,31,0,854023,,,,,FirstFail / change,change,final
+301,28,0,795816,,,,,FirstFail / change,change,final
+302,81,0,2034984,,,,,FirstFail / change,change,final
+303,80,0,1992961,,,,,FirstFail / change,change,final
+304,81,0,2034984,,,,,FirstFail / change,change,final
+305,80,0,2028422,,,,,FirstFail / change,change,final
+306,81,0,2034984,,,,,FirstFail / change,change,final
+307,81,0,2034984,,,,,FirstFail / change,change,final
+308,79,1,1974506,120375,44,573522,29.046353872816795,FirstFail / change,change,final
+309,81,0,2034984,,,,,FirstFail / change,change,final
+310,81,0,2034984,,,,,FirstFail / change,change,final
+311,81,0,2119167,,,,,FirstFail / change,change,final
+312,81,0,2145557,,,,,FirstFail / change,change,final
+313,78,0,2058966,,,,,FirstFail / change,change,final
+314,82,0,2161171,,,,,FirstFail / change,change,final
+315,82,0,2161171,,,,,FirstFail / change,change,final
+316,82,1,2161171,120375,45,592137,27.39889624652561,FirstFail / change,change,final
+317,79,1,2061321,115188,32,291523,14.14253287091142,FirstFail / change,change,final
+318,73,0,1910427,,,,,FirstFail / change,change,final
+319,81,1,2114227,120375,19,139528,6.599480566656276,FirstFail / change,change,final
+320,72,0,1776336,,,,,FirstFail / change,change,final
+321,1,0,29406,,,,,FirstFail / change,change,final
+322,82,0,2161171,,,,,FirstFail / change,change,final
+323,82,0,2161171,,,,,FirstFail / change,change,final
+324,82,14,2161171,115911,5,11020,0.509908748544192,FirstFail / change,change,final
+325,81,0,2131765,,,,,FirstFail / change,change,final
+326,82,66,2161171,112180,1,1000,0.046271211301650815,FirstFail / change,change,final
+327,26,0,842346,,,,,FirstFail / change,change,final
+328,56,0,1318825,,,,,FirstFail / change,change,final
+329,1,0,29406,,,,,FirstFail / change,change,final
+330,82,1,2161171,112489,52,1058260,48.96697207208499,FirstFail / change,change,final
+331,78,0,2060941,,,,,FirstFail / change,change,final
+332,82,0,2161171,,,,,FirstFail / change,change,final
+333,80,0,2091390,,,,,FirstFail / change,change,final
+334,3,1,169278,120375,1,29406,17.371424520611065,FirstFail / change,change,final
+335,1,0,10485,,,,,FirstFail / change,change,final
+336,81,34,2118420,112486,5,11020,0.5201990162479584,FirstFail / change,change,final
+337,82,0,2147826,,,,,FirstFail / change,change,final
+338,82,0,2147826,,,,,FirstFail / change,change,final
+339,82,1,2147826,120272,13,65392,3.044566924881252,FirstFail / change,change,final
+340,82,0,2147826,,,,,FirstFail / change,change,final
+341,83,1,2274013,132912,57,1167767,51.352696752393236,FirstFail / change,change,final
+342,76,0,1985626,,,,,FirstFail / change,change,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,FirstFail / change,change,final
+344,82,2,2147826,114759,35,347576,16.182688914278902,FirstFail / change,change,final
+345,78,1,2051023,113352,47,715504,34.88522556792391,FirstFail / change,change,final
+346,3,0,67397,,,,,FirstFail / change,change,final
+347,1,0,78821,,,,,FirstFail / change,change,final
+348,82,2,2197241,132912,34,356713,16.23458692059724,FirstFail / change,change,final
+349,82,1,2197241,114747,54,911379,41.47833578565119,FirstFail / change,change,final
+350,1,0,41863,,,,,FirstFail / change,change,final
+351,82,0,2197241,,,,,FirstFail / change,change,final
+352,85,0,2333193,,,,,FirstFail / change,change,final
+282,80,4,1984317,112478,77,1871097,94.29425842745891,Previous passes first,any,final
+283,79,3,1954911,112478,77,1871097,95.71264369579997,Previous passes first,any,final
+284,71,3,1683413,112478,69,1599599,95.02118612604275,Previous passes first,any,final
+285,79,3,1954911,112478,77,1871097,95.71264369579997,Previous passes first,any,final
+286,79,3,1954911,112180,1,1000,0.05115322385520364,Previous passes first,any,final
+287,80,3,1984317,112478,78,1915975,96.5558930352358,Previous passes first,any,final
+288,79,2,1954911,112478,78,1915975,98.0082980759738,Previous passes first,any,final
+289,80,3,1984317,113352,48,713359,35.949850754692925,Previous passes first,any,final
+290,80,3,1984317,120375,44,583517,29.406440603996238,Previous passes first,any,final
+291,72,3,1705056,115911,4,10020,0.5876639828838466,Previous passes first,any,final
+292,79,2,1954911,112478,78,1915975,98.0082980759738,Previous passes first,any,final
+293,28,10,804460,112180,1,1000,0.12430698853889566,Previous passes first,any,final
+294,80,3,2005578,112478,72,1673770,83.45574193574122,Previous passes first,any,final
+295,80,3,2005578,132912,77,1912264,95.34727644599212,Previous passes first,any,final
+296,81,2,2034984,120375,79,1938559,95.26163350670079,Previous passes first,any,final
+297,81,1,2034984,120375,80,1989226,97.75143195229053,Previous passes first,any,final
+298,76,0,1905348,,,,,Previous passes first,any,final
+299,80,0,2005578,,,,,Previous passes first,any,final
+300,31,0,854023,,,,,Previous passes first,any,final
+301,28,0,795816,,,,,Previous passes first,any,final
+302,81,0,2034984,,,,,Previous passes first,any,final
+303,80,0,1992961,,,,,Previous passes first,any,final
+304,81,0,2034984,,,,,Previous passes first,any,final
+305,80,0,2028422,,,,,Previous passes first,any,final
+306,81,0,2034984,,,,,Previous passes first,any,final
+307,81,0,2034984,,,,,Previous passes first,any,final
+308,79,1,1974506,120375,44,573522,29.046353872816795,Previous passes first,any,final
+309,81,1,2034984,120375,81,2034984,100.0,Previous passes first,any,final
+310,81,0,2034984,,,,,Previous passes first,any,final
+311,81,1,2119167,134113,81,2119167,100.0,Previous passes first,any,final
+312,81,1,2145557,134113,81,2145557,100.0,Previous passes first,any,final
+313,78,1,2058966,134113,78,2058966,100.0,Previous passes first,any,final
+314,82,1,2161171,134113,82,2161171,100.0,Previous passes first,any,final
+315,82,1,2161171,134113,82,2161171,100.0,Previous passes first,any,final
+316,82,2,2161171,120375,45,592137,27.39889624652561,Previous passes first,any,final
+317,79,3,2061321,115188,32,291523,14.14253287091142,Previous passes first,any,final
+318,73,1,1910427,134113,73,1910427,100.0,Previous passes first,any,final
+319,81,2,2114227,120375,45,592137,28.00725749884,Previous passes first,any,final
+320,72,0,1776336,,,,,Previous passes first,any,final
+321,1,1,29406,120375,1,29406,100.0,Previous passes first,any,final
+322,82,2,2161171,120375,81,2034984,94.16117465947859,Previous passes first,any,final
+323,82,2,2161171,120375,81,2034984,94.16117465947859,Previous passes first,any,final
+324,82,16,2161171,115911,5,11020,0.509908748544192,Previous passes first,any,final
+325,81,15,2131765,115911,67,1689535,79.25521809392686,Previous passes first,any,final
+326,82,82,2161171,112180,1,1000,0.046271211301650815,Previous passes first,any,final
+327,26,2,842346,120375,13,193450,22.965622202752787,Previous passes first,any,final
+328,56,14,1318825,115911,3,7665,0.58119917350672,Previous passes first,any,final
+329,1,1,29406,120375,1,29406,100.0,Previous passes first,any,final
+330,82,3,2161171,112489,52,1058260,48.96697207208499,Previous passes first,any,final
+331,78,2,2060941,120375,76,1892891,91.84595774454485,Previous passes first,any,final
+332,82,1,2161171,134113,82,2161171,100.0,Previous passes first,any,final
+333,80,0,2091390,,,,,Previous passes first,any,final
+334,3,1,169278,120375,2,56436,33.339240775529014,Previous passes first,any,final
+335,1,0,10485,,,,,Previous passes first,any,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Previous passes first,any,final
+337,82,1,2147826,120375,65,1351025,62.90197623084924,Previous passes first,any,final
+338,82,1,2147826,120375,82,2147826,100.0,Previous passes first,any,final
+339,82,2,2147826,120272,20,122026,5.681372699650717,Previous passes first,any,final
+340,82,1,2147826,120375,82,2147826,100.0,Previous passes first,any,final
+341,83,3,2274013,132912,80,2005578,88.1955380202312,Previous passes first,any,final
+342,76,0,1985626,,,,,Previous passes first,any,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,Previous passes first,any,final
+344,82,3,2147826,114759,35,347576,16.182688914278902,Previous passes first,any,final
+345,78,1,2051023,113352,46,671518,32.74063723322459,Previous passes first,any,final
+346,3,0,67397,,,,,Previous passes first,any,final
+347,1,1,78821,137303,1,78821,100.0,Previous passes first,any,final
+348,82,3,2197241,115204,44,562731,25.610800089748917,Previous passes first,any,final
+349,82,3,2197241,114747,53,867393,39.476461617091616,Previous passes first,any,final
+350,1,0,41863,,,,,Previous passes first,any,final
+351,82,1,2197241,137303,82,2197241,100.0,Previous passes first,any,final
+352,85,2,2333193,120375,82,2147826,92.05522217836244,Previous passes first,any,final
+282,80,0,1984317,,,,,Previous passes first,change,final
+283,79,0,1954911,,,,,Previous passes first,change,final
+284,71,0,1683413,,,,,Previous passes first,change,final
+285,79,0,1954911,,,,,Previous passes first,change,final
+286,79,1,1954911,112180,1,1000,0.05115322385520364,Previous passes first,change,final
+287,80,0,1984317,,,,,Previous passes first,change,final
+288,79,0,1954911,,,,,Previous passes first,change,final
+289,80,1,1984317,113352,48,713359,35.949850754692925,Previous passes first,change,final
+290,80,1,1984317,120375,44,583517,29.406440603996238,Previous passes first,change,final
+291,72,1,1705056,115911,4,10020,0.5876639828838466,Previous passes first,change,final
+292,79,0,1954911,,,,,Previous passes first,change,final
+293,28,7,804460,112180,1,1000,0.12430698853889566,Previous passes first,change,final
+294,80,0,2005578,,,,,Previous passes first,change,final
+295,80,1,2005578,132912,77,1912264,95.34727644599212,Previous passes first,change,final
+296,81,0,2034984,,,,,Previous passes first,change,final
+297,81,0,2034984,,,,,Previous passes first,change,final
+298,76,0,1905348,,,,,Previous passes first,change,final
+299,80,0,2005578,,,,,Previous passes first,change,final
+300,31,0,854023,,,,,Previous passes first,change,final
+301,28,0,795816,,,,,Previous passes first,change,final
+302,81,0,2034984,,,,,Previous passes first,change,final
+303,80,0,1992961,,,,,Previous passes first,change,final
+304,81,0,2034984,,,,,Previous passes first,change,final
+305,80,0,2028422,,,,,Previous passes first,change,final
+306,81,0,2034984,,,,,Previous passes first,change,final
+307,81,0,2034984,,,,,Previous passes first,change,final
+308,79,1,1974506,120375,44,573522,29.046353872816795,Previous passes first,change,final
+309,81,0,2034984,,,,,Previous passes first,change,final
+310,81,0,2034984,,,,,Previous passes first,change,final
+311,81,0,2119167,,,,,Previous passes first,change,final
+312,81,0,2145557,,,,,Previous passes first,change,final
+313,78,0,2058966,,,,,Previous passes first,change,final
+314,82,0,2161171,,,,,Previous passes first,change,final
+315,82,0,2161171,,,,,Previous passes first,change,final
+316,82,1,2161171,120375,45,592137,27.39889624652561,Previous passes first,change,final
+317,79,1,2061321,115188,32,291523,14.14253287091142,Previous passes first,change,final
+318,73,0,1910427,,,,,Previous passes first,change,final
+319,81,1,2114227,120375,45,592137,28.00725749884,Previous passes first,change,final
+320,72,0,1776336,,,,,Previous passes first,change,final
+321,1,0,29406,,,,,Previous passes first,change,final
+322,82,0,2161171,,,,,Previous passes first,change,final
+323,82,0,2161171,,,,,Previous passes first,change,final
+324,82,14,2161171,115911,5,11020,0.509908748544192,Previous passes first,change,final
+325,81,0,2131765,,,,,Previous passes first,change,final
+326,82,66,2161171,112180,1,1000,0.046271211301650815,Previous passes first,change,final
+327,26,0,842346,,,,,Previous passes first,change,final
+328,56,0,1318825,,,,,Previous passes first,change,final
+329,1,0,29406,,,,,Previous passes first,change,final
+330,82,1,2161171,112489,52,1058260,48.96697207208499,Previous passes first,change,final
+331,78,0,2060941,,,,,Previous passes first,change,final
+332,82,0,2161171,,,,,Previous passes first,change,final
+333,80,0,2091390,,,,,Previous passes first,change,final
+334,3,1,169278,120375,2,56436,33.339240775529014,Previous passes first,change,final
+335,1,0,10485,,,,,Previous passes first,change,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Previous passes first,change,final
+337,82,0,2147826,,,,,Previous passes first,change,final
+338,82,0,2147826,,,,,Previous passes first,change,final
+339,82,1,2147826,120272,20,122026,5.681372699650717,Previous passes first,change,final
+340,82,0,2147826,,,,,Previous passes first,change,final
+341,83,1,2274013,132912,80,2005578,88.1955380202312,Previous passes first,change,final
+342,76,0,1985626,,,,,Previous passes first,change,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,Previous passes first,change,final
+344,82,2,2147826,114759,35,347576,16.182688914278902,Previous passes first,change,final
+345,78,1,2051023,113352,46,671518,32.74063723322459,Previous passes first,change,final
+346,3,0,67397,,,,,Previous passes first,change,final
+347,1,0,78821,,,,,Previous passes first,change,final
+348,82,2,2197241,115204,44,562731,25.610800089748917,Previous passes first,change,final
+349,82,1,2197241,114747,53,867393,39.476461617091616,Previous passes first,change,final
+350,1,0,41863,,,,,Previous passes first,change,final
+351,82,0,2197241,,,,,Previous passes first,change,final
+352,85,0,2333193,,,,,Previous passes first,change,final
+282,80,4,1984317,112478,3,73823,3.7203229121153525,File order,any,final
+283,79,3,1954911,112478,3,73823,3.776284444662698,File order,any,final
+284,71,3,1683413,112478,3,73823,4.385317209739974,File order,any,final
+285,79,3,1954911,112478,11,345321,17.664282414902775,File order,any,final
+286,79,3,1954911,112478,3,73823,3.776284444662698,File order,any,final
+287,80,3,1984317,112478,4,95466,4.811025657694814,File order,any,final
+288,79,2,1954911,112478,4,95466,4.8833936685608705,File order,any,final
+289,80,3,1984317,112478,4,95466,4.811025657694814,File order,any,final
+290,80,3,1984317,112478,4,95466,4.811025657694814,File order,any,final
+291,72,3,1705056,112478,4,95466,5.5989949890208885,File order,any,final
+292,79,2,1954911,112478,11,345321,17.664282414902775,File order,any,final
+293,28,10,804460,112478,5,141166,17.547920344081746,File order,any,final
+294,80,3,2005578,112433,7,204977,10.22034545652176,File order,any,final
+295,80,3,2005578,112433,7,204977,10.22034545652176,File order,any,final
+296,81,2,2034984,120375,1,29406,1.4450236463775636,File order,any,final
+297,81,1,2034984,120375,81,2034984,100.0,File order,any,final
+298,76,0,1905348,,,,,File order,any,final
+299,80,0,2005578,,,,,File order,any,final
+300,31,0,854023,,,,,File order,any,final
+301,28,0,795816,,,,,File order,any,final
+302,81,0,2034984,,,,,File order,any,final
+303,80,0,1992961,,,,,File order,any,final
+304,81,0,2034984,,,,,File order,any,final
+305,80,0,2028422,,,,,File order,any,final
+306,81,0,2034984,,,,,File order,any,final
+307,81,0,2034984,,,,,File order,any,final
+308,79,1,1974506,120375,55,1287753,65.21899654901023,File order,any,final
+309,81,1,2034984,120375,57,1348231,66.25265849756067,File order,any,final
+310,81,0,2034984,,,,,File order,any,final
+311,81,1,2119167,134113,58,1474418,69.57535673214994,File order,any,final
+312,81,1,2145557,134113,59,1516422,70.67731129958328,File order,any,final
+313,78,1,2058966,134113,60,1532036,74.40802810731212,File order,any,final
+314,82,1,2161171,134113,64,1634241,75.61831062882113,File order,any,final
+315,82,1,2161171,134113,61,1534391,70.9981301803513,File order,any,final
+316,82,2,2161171,120375,60,1408204,65.15930483982989,File order,any,final
+317,79,3,2061321,115188,41,968212,46.97046214539123,File order,any,final
+318,73,1,1910427,134113,64,1634241,85.54323195809104,File order,any,final
+319,81,2,2114227,120375,72,1758798,83.18870206463166,File order,any,final
+320,72,0,1776336,,,,,File order,any,final
+321,1,1,29406,120375,1,29406,100.0,File order,any,final
+322,82,2,2161171,134113,1,126187,5.838825340521412,File order,any,final
+323,82,2,2161171,134113,1,126187,5.838825340521412,File order,any,final
+324,82,16,2161171,134113,1,126187,5.838825340521412,File order,any,final
+325,81,15,2131765,134113,1,126187,5.9193672848555074,File order,any,final
+326,82,82,2161171,120375,1,29406,1.360651239536344,File order,any,final
+327,26,2,842346,120375,1,29406,3.490964520517697,File order,any,final
+328,56,14,1318825,114402,15,429803,32.58984323166455,File order,any,final
+329,1,1,29406,120375,1,29406,100.0,File order,any,final
+330,82,3,2161171,120375,1,29406,1.360651239536344,File order,any,final
+331,78,2,2060941,120375,1,29406,1.4268239605112423,File order,any,final
+332,82,1,2161171,134113,7,297686,13.774291807543225,File order,any,final
+333,80,0,2091390,,,,,File order,any,final
+334,3,1,169278,120375,2,56436,33.339240775529014,File order,any,final
+335,1,0,10485,,,,,File order,any,final
+336,81,34,2118420,112464,8,265701,12.542413685671397,File order,any,final
+337,82,1,2147826,120375,81,2137341,99.51183196404178,File order,any,final
+338,82,1,2147826,120375,82,2147826,100.0,File order,any,final
+339,82,2,2147826,120272,35,992035,46.18786624242374,File order,any,final
+340,82,1,2147826,120375,1,29406,1.36910531858726,File order,any,final
+341,83,3,2274013,120375,1,29406,1.293132449110889,File order,any,final
+342,76,0,1985626,,,,,File order,any,final
+343,81,2,2118420,112481,22,644665,30.431406425543564,File order,any,final
+344,82,3,2147826,120375,5,129636,6.0356844548860105,File order,any,final
+345,78,1,2051023,113352,30,870240,42.429558322846695,File order,any,final
+346,3,0,67397,,,,,File order,any,final
+347,1,1,78821,137303,1,78821,100.0,File order,any,final
+348,82,3,2197241,137303,1,78821,3.5872714918390836,File order,any,final
+349,82,3,2197241,114747,33,953096,43.376944085787585,File order,any,final
+350,1,0,41863,,,,,File order,any,final
+351,82,1,2197241,137303,1,78821,3.5872714918390836,File order,any,final
+352,85,2,2333193,120375,2,40516,1.736504438338363,File order,any,final
+282,80,0,1984317,,,,,File order,change,final
+283,79,0,1954911,,,,,File order,change,final
+284,71,0,1683413,,,,,File order,change,final
+285,79,0,1954911,,,,,File order,change,final
+286,79,1,1954911,112180,18,421749,21.57382100770828,File order,change,final
+287,80,0,1984317,,,,,File order,change,final
+288,79,0,1954911,,,,,File order,change,final
+289,80,1,1984317,113352,20,548354,27.634395109249176,File order,change,final
+290,80,1,1984317,120375,70,1662431,83.77849910069813,File order,change,final
+291,72,1,1705056,115911,33,844683,49.539897809808004,File order,change,final
+292,79,0,1954911,,,,,File order,change,final
+293,28,7,804460,112175,20,527142,65.52743455237054,File order,change,final
+294,80,0,2005578,,,,,File order,change,final
+295,80,1,2005578,132912,38,1092615,54.47880860280677,File order,change,final
+296,81,0,2034984,,,,,File order,change,final
+297,81,0,2034984,,,,,File order,change,final
+298,76,0,1905348,,,,,File order,change,final
+299,80,0,2005578,,,,,File order,change,final
+300,31,0,854023,,,,,File order,change,final
+301,28,0,795816,,,,,File order,change,final
+302,81,0,2034984,,,,,File order,change,final
+303,80,0,1992961,,,,,File order,change,final
+304,81,0,2034984,,,,,File order,change,final
+305,80,0,2028422,,,,,File order,change,final
+306,81,0,2034984,,,,,File order,change,final
+307,81,0,2034984,,,,,File order,change,final
+308,79,1,1974506,120375,55,1287753,65.21899654901023,File order,change,final
+309,81,0,2034984,,,,,File order,change,final
+310,81,0,2034984,,,,,File order,change,final
+311,81,0,2119167,,,,,File order,change,final
+312,81,0,2145557,,,,,File order,change,final
+313,78,0,2058966,,,,,File order,change,final
+314,82,0,2161171,,,,,File order,change,final
+315,82,0,2161171,,,,,File order,change,final
+316,82,1,2161171,120375,60,1408204,65.15930483982989,File order,change,final
+317,79,1,2061321,115188,41,968212,46.97046214539123,File order,change,final
+318,73,0,1910427,,,,,File order,change,final
+319,81,1,2114227,120375,72,1758798,83.18870206463166,File order,change,final
+320,72,0,1776336,,,,,File order,change,final
+321,1,0,29406,,,,,File order,change,final
+322,82,0,2161171,,,,,File order,change,final
+323,82,0,2161171,,,,,File order,change,final
+324,82,14,2161171,114402,40,1242743,57.503223946647445,File order,change,final
+325,81,0,2131765,,,,,File order,change,final
+326,82,66,2161171,115815,3,166078,7.684630230555564,File order,change,final
+327,26,0,842346,,,,,File order,change,final
+328,56,0,1318825,,,,,File order,change,final
+329,1,0,29406,,,,,File order,change,final
+330,82,1,2161171,112489,2,71269,3.2977029582573523,File order,change,final
+331,78,0,2060941,,,,,File order,change,final
+332,82,0,2161171,,,,,File order,change,final
+333,80,0,2091390,,,,,File order,change,final
+334,3,1,169278,120375,2,56436,33.339240775529014,File order,change,final
+335,1,0,10485,,,,,File order,change,final
+336,81,34,2118420,112464,8,265701,12.542413685671397,File order,change,final
+337,82,0,2147826,,,,,File order,change,final
+338,82,0,2147826,,,,,File order,change,final
+339,82,1,2147826,120272,35,992035,46.18786624242374,File order,change,final
+340,82,0,2147826,,,,,File order,change,final
+341,83,1,2274013,132912,40,1248208,54.89009957286964,File order,change,final
+342,76,0,1985626,,,,,File order,change,final
+343,81,2,2118420,112481,22,644665,30.431406425543564,File order,change,final
+344,82,2,2147826,132912,43,1222251,56.90642538082694,File order,change,final
+345,78,1,2051023,113352,30,870240,42.429558322846695,File order,change,final
+346,3,0,67397,,,,,File order,change,final
+347,1,0,78821,,,,,File order,change,final
+348,82,2,2197241,115204,35,1060745,48.27622459256859,File order,change,final
+349,82,1,2197241,114747,33,953096,43.376944085787585,File order,change,final
+350,1,0,41863,,,,,File order,change,final
+351,82,0,2197241,,,,,File order,change,final
+352,85,0,2333193,,,,,File order,change,final
+282,80,4,1984317,112478,16,82206,4.142785653703516,Shortest first,any,final
+283,79,3,1954911,112478,16,82206,4.20510192024087,Shortest first,any,final
+284,71,3,1683413,112478,15,81206,4.8238905129044385,Shortest first,any,final
+285,79,3,1954911,112478,16,82206,4.20510192024087,Shortest first,any,final
+286,79,3,1954911,112180,1,1000,0.05115322385520364,Shortest first,any,final
+287,80,3,1984317,112478,16,82206,4.142785653703516,Shortest first,any,final
+288,79,2,1954911,112478,16,82206,4.20510192024087,Shortest first,any,final
+289,80,3,1984317,112478,16,82206,4.142785653703516,Shortest first,any,final
+290,80,3,1984317,112478,16,82206,4.142785653703516,Shortest first,any,final
+291,72,3,1705056,115911,4,10020,0.5876639828838466,Shortest first,any,final
+292,79,2,1954911,112478,16,82206,4.20510192024087,Shortest first,any,final
+293,28,10,804460,112180,1,1000,0.12430698853889566,Shortest first,any,final
+294,80,3,2005578,112478,16,82206,4.098868256432809,Shortest first,any,final
+295,80,3,2005578,112478,16,82206,4.098868256432809,Shortest first,any,final
+296,81,2,2034984,120375,45,592137,29.097870056963593,Shortest first,any,final
+297,81,1,2034984,120375,45,592137,29.097870056963593,Shortest first,any,final
+298,76,0,1905348,,,,,Shortest first,any,final
+299,80,0,2005578,,,,,Shortest first,any,final
+300,31,0,854023,,,,,Shortest first,any,final
+301,28,0,795816,,,,,Shortest first,any,final
+302,81,0,2034984,,,,,Shortest first,any,final
+303,80,0,1992961,,,,,Shortest first,any,final
+304,81,0,2034984,,,,,Shortest first,any,final
+305,80,0,2028422,,,,,Shortest first,any,final
+306,81,0,2034984,,,,,Shortest first,any,final
+307,81,0,2034984,,,,,Shortest first,any,final
+308,79,1,1974506,120375,44,573522,29.046353872816795,Shortest first,any,final
+309,81,1,2034984,120375,45,592137,29.097870056963593,Shortest first,any,final
+310,81,0,2034984,,,,,Shortest first,any,final
+311,81,1,2119167,134113,81,2119167,100.0,Shortest first,any,final
+312,81,1,2145557,134113,81,2145557,100.0,Shortest first,any,final
+313,78,1,2058966,134113,78,2058966,100.0,Shortest first,any,final
+314,82,1,2161171,134113,82,2161171,100.0,Shortest first,any,final
+315,82,1,2161171,134113,82,2161171,100.0,Shortest first,any,final
+316,82,2,2161171,120375,45,592137,27.39889624652561,Shortest first,any,final
+317,79,3,2061321,115188,32,291523,14.14253287091142,Shortest first,any,final
+318,73,1,1910427,134113,73,1910427,100.0,Shortest first,any,final
+319,81,2,2114227,120375,45,592137,28.00725749884,Shortest first,any,final
+320,72,0,1776336,,,,,Shortest first,any,final
+321,1,1,29406,120375,1,29406,100.0,Shortest first,any,final
+322,82,2,2161171,120375,45,592137,27.39889624652561,Shortest first,any,final
+323,82,2,2161171,120375,45,592137,27.39889624652561,Shortest first,any,final
+324,82,16,2161171,115911,5,11020,0.509908748544192,Shortest first,any,final
+325,81,15,2131765,115911,5,11020,0.5169425335344187,Shortest first,any,final
+326,82,82,2161171,112180,1,1000,0.046271211301650815,Shortest first,any,final
+327,26,2,842346,120375,13,193450,22.965622202752787,Shortest first,any,final
+328,56,14,1318825,115911,3,7665,0.58119917350672,Shortest first,any,final
+329,1,1,29406,120375,1,29406,100.0,Shortest first,any,final
+330,82,3,2161171,120375,45,592137,27.39889624652561,Shortest first,any,final
+331,78,2,2060941,120375,43,563263,27.3303796663757,Shortest first,any,final
+332,82,1,2161171,134113,82,2161171,100.0,Shortest first,any,final
+333,80,0,2091390,,,,,Shortest first,any,final
+334,3,1,169278,120375,2,56436,33.339240775529014,Shortest first,any,final
+335,1,0,10485,,,,,Shortest first,any,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Shortest first,any,final
+337,82,1,2147826,120375,45,592137,27.569132695106585,Shortest first,any,final
+338,82,1,2147826,120375,45,592137,27.569132695106585,Shortest first,any,final
+339,82,2,2147826,120272,20,122026,5.681372699650717,Shortest first,any,final
+340,82,1,2147826,120375,45,592137,27.569132695106585,Shortest first,any,final
+341,83,3,2274013,120375,45,592137,26.03929704887351,Shortest first,any,final
+342,76,0,1985626,,,,,Shortest first,any,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,Shortest first,any,final
+344,82,3,2147826,114759,36,362635,16.883816473029007,Shortest first,any,final
+345,78,1,2051023,113352,47,693105,33.7931364007132,Shortest first,any,final
+346,3,0,67397,,,,,Shortest first,any,final
+347,1,1,78821,137303,1,78821,100.0,Shortest first,any,final
+348,82,3,2197241,115204,44,562731,25.610800089748917,Shortest first,any,final
+349,82,3,2197241,114747,54,896221,40.78847063203354,Shortest first,any,final
+350,1,0,41863,,,,,Shortest first,any,final
+351,82,1,2197241,137303,81,2084399,94.86437764450963,Shortest first,any,final
+352,85,2,2333193,120375,45,592137,25.37882635512793,Shortest first,any,final
+282,80,0,1984317,,,,,Shortest first,change,final
+283,79,0,1954911,,,,,Shortest first,change,final
+284,71,0,1683413,,,,,Shortest first,change,final
+285,79,0,1954911,,,,,Shortest first,change,final
+286,79,1,1954911,112180,1,1000,0.05115322385520364,Shortest first,change,final
+287,80,0,1984317,,,,,Shortest first,change,final
+288,79,0,1954911,,,,,Shortest first,change,final
+289,80,1,1984317,113352,50,751385,37.86617763190055,Shortest first,change,final
+290,80,1,1984317,120375,45,592137,29.840847001764335,Shortest first,change,final
+291,72,1,1705056,115911,4,10020,0.5876639828838466,Shortest first,change,final
+292,79,0,1954911,,,,,Shortest first,change,final
+293,28,7,804460,112180,1,1000,0.12430698853889566,Shortest first,change,final
+294,80,0,2005578,,,,,Shortest first,change,final
+295,80,1,2005578,132912,80,2005578,100.0,Shortest first,change,final
+296,81,0,2034984,,,,,Shortest first,change,final
+297,81,0,2034984,,,,,Shortest first,change,final
+298,76,0,1905348,,,,,Shortest first,change,final
+299,80,0,2005578,,,,,Shortest first,change,final
+300,31,0,854023,,,,,Shortest first,change,final
+301,28,0,795816,,,,,Shortest first,change,final
+302,81,0,2034984,,,,,Shortest first,change,final
+303,80,0,1992961,,,,,Shortest first,change,final
+304,81,0,2034984,,,,,Shortest first,change,final
+305,80,0,2028422,,,,,Shortest first,change,final
+306,81,0,2034984,,,,,Shortest first,change,final
+307,81,0,2034984,,,,,Shortest first,change,final
+308,79,1,1974506,120375,44,573522,29.046353872816795,Shortest first,change,final
+309,81,0,2034984,,,,,Shortest first,change,final
+310,81,0,2034984,,,,,Shortest first,change,final
+311,81,0,2119167,,,,,Shortest first,change,final
+312,81,0,2145557,,,,,Shortest first,change,final
+313,78,0,2058966,,,,,Shortest first,change,final
+314,82,0,2161171,,,,,Shortest first,change,final
+315,82,0,2161171,,,,,Shortest first,change,final
+316,82,1,2161171,120375,45,592137,27.39889624652561,Shortest first,change,final
+317,79,1,2061321,115188,32,291523,14.14253287091142,Shortest first,change,final
+318,73,0,1910427,,,,,Shortest first,change,final
+319,81,1,2114227,120375,45,592137,28.00725749884,Shortest first,change,final
+320,72,0,1776336,,,,,Shortest first,change,final
+321,1,0,29406,,,,,Shortest first,change,final
+322,82,0,2161171,,,,,Shortest first,change,final
+323,82,0,2161171,,,,,Shortest first,change,final
+324,82,14,2161171,115911,5,11020,0.509908748544192,Shortest first,change,final
+325,81,0,2131765,,,,,Shortest first,change,final
+326,82,66,2161171,112180,1,1000,0.046271211301650815,Shortest first,change,final
+327,26,0,842346,,,,,Shortest first,change,final
+328,56,0,1318825,,,,,Shortest first,change,final
+329,1,0,29406,,,,,Shortest first,change,final
+330,82,1,2161171,112489,66,1365006,63.160481054021176,Shortest first,change,final
+331,78,0,2060941,,,,,Shortest first,change,final
+332,82,0,2161171,,,,,Shortest first,change,final
+333,80,0,2091390,,,,,Shortest first,change,final
+334,3,1,169278,120375,2,56436,33.339240775529014,Shortest first,change,final
+335,1,0,10485,,,,,Shortest first,change,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Shortest first,change,final
+337,82,0,2147826,,,,,Shortest first,change,final
+338,82,0,2147826,,,,,Shortest first,change,final
+339,82,1,2147826,120272,20,122026,5.681372699650717,Shortest first,change,final
+340,82,0,2147826,,,,,Shortest first,change,final
+341,83,1,2274013,132912,81,2034984,89.48867046934208,Shortest first,change,final
+342,76,0,1985626,,,,,Shortest first,change,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,Shortest first,change,final
+344,82,2,2147826,114759,36,362635,16.883816473029007,Shortest first,change,final
+345,78,1,2051023,113352,47,693105,33.7931364007132,Shortest first,change,final
+346,3,0,67397,,,,,Shortest first,change,final
+347,1,0,78821,,,,,Shortest first,change,final
+348,82,2,2197241,115204,44,562731,25.610800089748917,Shortest first,change,final
+349,82,1,2197241,114747,54,896221,40.78847063203354,Shortest first,change,final
+350,1,0,41863,,,,,Shortest first,change,final
+351,82,0,2197241,,,,,Shortest first,change,final
+352,85,0,2333193,,,,,Shortest first,change,final
+282,80,4,1984317,112478,1,8620,0.43440639776809853,Logistic regression / duration,any,final
+283,79,3,1954911,112478,1,8620,0.44094078963185535,Logistic regression / duration,any,final
+284,71,3,1683413,112478,1,8620,0.512054974031922,Logistic regression / duration,any,final
+285,79,3,1954911,112478,1,8620,0.44094078963185535,Logistic regression / duration,any,final
+286,79,3,1954911,112478,1,8620,0.44094078963185535,Logistic regression / duration,any,final
+287,80,3,1984317,112478,2,9620,0.4848015715230984,Logistic regression / duration,any,final
+288,79,2,1954911,112478,1,8620,0.44094078963185535,Logistic regression / duration,any,final
+289,80,3,1984317,112478,1,8620,0.43440639776809853,Logistic regression / duration,any,final
+290,80,3,1984317,112478,1,8620,0.43440639776809853,Logistic regression / duration,any,final
+291,72,3,1705056,112478,1,8620,0.5055552427603551,Logistic regression / duration,any,final
+292,79,2,1954911,112478,2,12187,0.6234043391233668,Logistic regression / duration,any,final
+293,28,10,804460,112478,1,8620,1.0715262412052806,Logistic regression / duration,any,final
+294,80,3,2005578,112478,2,9620,0.47966222206266723,Logistic regression / duration,any,final
+295,80,3,2005578,112478,1,8620,0.4298012842183151,Logistic regression / duration,any,final
+296,81,2,2034984,112433,10,79073,3.8856816564651124,Logistic regression / duration,any,final
+297,81,1,2034984,120375,18,158861,7.806498724314294,Logistic regression / duration,any,final
+298,76,0,1905348,,,,,Logistic regression / duration,any,final
+299,80,0,2005578,,,,,Logistic regression / duration,any,final
+300,31,0,854023,,,,,Logistic regression / duration,any,final
+301,28,0,795816,,,,,Logistic regression / duration,any,final
+302,81,0,2034984,,,,,Logistic regression / duration,any,final
+303,80,0,1992961,,,,,Logistic regression / duration,any,final
+304,81,0,2034984,,,,,Logistic regression / duration,any,final
+305,80,0,2028422,,,,,Logistic regression / duration,any,final
+306,81,0,2034984,,,,,Logistic regression / duration,any,final
+307,81,0,2034984,,,,,Logistic regression / duration,any,final
+308,79,1,1974506,120375,79,1974506,100.0,Logistic regression / duration,any,final
+309,81,1,2034984,120375,6,40426,1.986551245611759,Logistic regression / duration,any,final
+310,81,0,2034984,,,,,Logistic regression / duration,any,final
+311,81,1,2119167,134113,16,200417,9.457348099512686,Logistic regression / duration,any,final
+312,81,1,2145557,134113,81,2145557,100.0,Logistic regression / duration,any,final
+313,78,1,2058966,134113,78,2058966,100.0,Logistic regression / duration,any,final
+314,82,1,2161171,134113,73,1778704,82.30278862709152,Logistic regression / duration,any,final
+315,82,1,2161171,134113,55,1034044,47.84646841920422,Logistic regression / duration,any,final
+316,82,2,2161171,134113,46,721736,33.39559896000826,Logistic regression / duration,any,final
+317,79,3,2061321,120375,6,40426,1.9611695606846289,Logistic regression / duration,any,final
+318,73,1,1910427,134113,34,465972,24.390986936428348,Logistic regression / duration,any,final
+319,81,2,2114227,134113,34,429261,20.303448967400378,Logistic regression / duration,any,final
+320,72,0,1776336,,,,,Logistic regression / duration,any,final
+321,1,1,29406,120375,1,29406,100.0,Logistic regression / duration,any,final
+322,82,2,2161171,120375,6,40426,1.870559988080536,Logistic regression / duration,any,final
+323,82,2,2161171,120375,6,40426,1.870559988080536,Logistic regression / duration,any,final
+324,82,16,2161171,115911,5,11020,0.509908748544192,Logistic regression / duration,any,final
+325,81,15,2131765,115911,1,3567,0.16732613585456182,Logistic regression / duration,any,final
+326,82,82,2161171,115911,1,3567,0.16504941071298848,Logistic regression / duration,any,final
+327,26,2,842346,120375,19,439383,52.161819489853336,Logistic regression / duration,any,final
+328,56,14,1318825,115911,3,7665,0.58119917350672,Logistic regression / duration,any,final
+329,1,1,29406,120375,1,29406,100.0,Logistic regression / duration,any,final
+330,82,3,2161171,120375,16,231527,10.713034739037308,Logistic regression / duration,any,final
+331,78,2,2060941,120375,4,35015,1.6989811935421733,Logistic regression / duration,any,final
+332,82,1,2161171,134113,15,219152,10.14042849917938,Logistic regression / duration,any,final
+333,80,0,2091390,,,,,Logistic regression / duration,any,final
+334,3,1,169278,120375,3,169278,100.0,Logistic regression / duration,any,final
+335,1,0,10485,,,,,Logistic regression / duration,any,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Logistic regression / duration,any,final
+337,82,1,2147826,120375,44,974116,45.35358078354578,Logistic regression / duration,any,final
+338,82,1,2147826,120375,12,72508,3.3758786791853717,Logistic regression / duration,any,final
+339,82,2,2147826,120375,11,65946,3.070360448192731,Logistic regression / duration,any,final
+340,82,1,2147826,120375,10,64303,2.9938644936787244,Logistic regression / duration,any,final
+341,83,3,2274013,120375,11,65946,2.8999834213788573,Logistic regression / duration,any,final
+342,76,0,1985626,,,,,Logistic regression / duration,any,final
+343,81,2,2118420,112482,31,268845,12.690826181776984,Logistic regression / duration,any,final
+344,82,3,2147826,120375,11,113237,5.272168229642438,Logistic regression / duration,any,final
+345,78,1,2051023,113352,56,1037282,50.57388434941978,Logistic regression / duration,any,final
+346,3,0,67397,,,,,Logistic regression / duration,any,final
+347,1,1,78821,137303,1,78821,100.0,Logistic regression / duration,any,final
+348,82,3,2197241,115204,52,824450,37.52205606940704,Logistic regression / duration,any,final
+349,82,3,2197241,132912,15,137307,6.249064167289797,Logistic regression / duration,any,final
+350,1,0,41863,,,,,Logistic regression / duration,any,final
+351,82,1,2197241,137303,48,761166,34.641898635607106,Logistic regression / duration,any,final
+352,85,2,2333193,120375,9,54101,2.318753742189352,Logistic regression / duration,any,final
+282,80,0,1984317,,,,,Logistic regression / duration,change,final
+283,79,0,1954911,,,,,Logistic regression / duration,change,final
+284,71,0,1683413,,,,,Logistic regression / duration,change,final
+285,79,0,1954911,,,,,Logistic regression / duration,change,final
+286,79,1,1954911,112180,2,9620,0.492094013487059,Logistic regression / duration,change,final
+287,80,0,1984317,,,,,Logistic regression / duration,change,final
+288,79,0,1954911,,,,,Logistic regression / duration,change,final
+289,80,1,1984317,113352,47,663891,33.456902299380594,Logistic regression / duration,change,final
+290,80,1,1984317,120375,80,1984317,100.0,Logistic regression / duration,change,final
+291,72,1,1705056,115911,6,57576,3.376780586678678,Logistic regression / duration,change,final
+292,79,0,1954911,,,,,Logistic regression / duration,change,final
+293,28,7,804460,112180,2,9620,1.1958332297441763,Logistic regression / duration,change,final
+294,80,0,2005578,,,,,Logistic regression / duration,change,final
+295,80,1,2005578,132912,80,2005578,100.0,Logistic regression / duration,change,final
+296,81,0,2034984,,,,,Logistic regression / duration,change,final
+297,81,0,2034984,,,,,Logistic regression / duration,change,final
+298,76,0,1905348,,,,,Logistic regression / duration,change,final
+299,80,0,2005578,,,,,Logistic regression / duration,change,final
+300,31,0,854023,,,,,Logistic regression / duration,change,final
+301,28,0,795816,,,,,Logistic regression / duration,change,final
+302,81,0,2034984,,,,,Logistic regression / duration,change,final
+303,80,0,1992961,,,,,Logistic regression / duration,change,final
+304,81,0,2034984,,,,,Logistic regression / duration,change,final
+305,80,0,2028422,,,,,Logistic regression / duration,change,final
+306,81,0,2034984,,,,,Logistic regression / duration,change,final
+307,81,0,2034984,,,,,Logistic regression / duration,change,final
+308,79,1,1974506,120375,79,1974506,100.0,Logistic regression / duration,change,final
+309,81,0,2034984,,,,,Logistic regression / duration,change,final
+310,81,0,2034984,,,,,Logistic regression / duration,change,final
+311,81,0,2119167,,,,,Logistic regression / duration,change,final
+312,81,0,2145557,,,,,Logistic regression / duration,change,final
+313,78,0,2058966,,,,,Logistic regression / duration,change,final
+314,82,0,2161171,,,,,Logistic regression / duration,change,final
+315,82,0,2161171,,,,,Logistic regression / duration,change,final
+316,82,1,2161171,120375,70,1637718,75.77919563051698,Logistic regression / duration,change,final
+317,79,1,2061321,115188,35,359202,17.425815775417803,Logistic regression / duration,change,final
+318,73,0,1910427,,,,,Logistic regression / duration,change,final
+319,81,1,2114227,120375,81,2114227,100.0,Logistic regression / duration,change,final
+320,72,0,1776336,,,,,Logistic regression / duration,change,final
+321,1,0,29406,,,,,Logistic regression / duration,change,final
+322,82,0,2161171,,,,,Logistic regression / duration,change,final
+323,82,0,2161171,,,,,Logistic regression / duration,change,final
+324,82,14,2161171,115911,5,11020,0.509908748544192,Logistic regression / duration,change,final
+325,81,0,2131765,,,,,Logistic regression / duration,change,final
+326,82,66,2161171,112180,4,19647,0.9090904884435336,Logistic regression / duration,change,final
+327,26,0,842346,,,,,Logistic regression / duration,change,final
+328,56,0,1318825,,,,,Logistic regression / duration,change,final
+329,1,0,29406,,,,,Logistic regression / duration,change,final
+330,82,1,2161171,112489,67,1491857,69.03003047884688,Logistic regression / duration,change,final
+331,78,0,2060941,,,,,Logistic regression / duration,change,final
+332,82,0,2161171,,,,,Logistic regression / duration,change,final
+333,80,0,2091390,,,,,Logistic regression / duration,change,final
+334,3,1,169278,120375,3,169278,100.0,Logistic regression / duration,change,final
+335,1,0,10485,,,,,Logistic regression / duration,change,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Logistic regression / duration,change,final
+337,82,0,2147826,,,,,Logistic regression / duration,change,final
+338,82,0,2147826,,,,,Logistic regression / duration,change,final
+339,82,1,2147826,120272,21,151861,7.070451703257154,Logistic regression / duration,change,final
+340,82,0,2147826,,,,,Logistic regression / duration,change,final
+341,83,1,2274013,132912,82,2161171,95.0377592388434,Logistic regression / duration,change,final
+342,76,0,1985626,,,,,Logistic regression / duration,change,final
+343,81,2,2118420,112482,31,268845,12.690826181776984,Logistic regression / duration,change,final
+344,82,2,2147826,114759,36,397754,18.518911680927598,Logistic regression / duration,change,final
+345,78,1,2051023,113352,56,1037282,50.57388434941978,Logistic regression / duration,change,final
+346,3,0,67397,,,,,Logistic regression / duration,change,final
+347,1,0,78821,,,,,Logistic regression / duration,change,final
+348,82,2,2197241,115204,52,824450,37.52205606940704,Logistic regression / duration,change,final
+349,82,1,2197241,114747,51,808663,36.803564106076664,Logistic regression / duration,change,final
+350,1,0,41863,,,,,Logistic regression / duration,change,final
+351,82,0,2197241,,,,,Logistic regression / duration,change,final
+352,85,0,2333193,,,,,Logistic regression / duration,change,final
+282,80,4,1984317,112478,6,26558,1.3383950245852856,Decision tree / duration,any,final
+283,79,3,1954911,112478,6,26558,1.3585273191464982,Decision tree / duration,any,final
+284,71,3,1683413,112478,5,25558,1.5182251770658775,Decision tree / duration,any,final
+285,79,3,1954911,112478,6,26558,1.3585273191464982,Decision tree / duration,any,final
+286,79,3,1954911,112180,1,1000,0.05115322385520364,Decision tree / duration,any,final
+287,80,3,1984317,112478,6,26558,1.3383950245852856,Decision tree / duration,any,final
+288,79,2,1954911,112478,6,26558,1.3585273191464982,Decision tree / duration,any,final
+289,80,3,1984317,112478,7,55964,2.8203155040248107,Decision tree / duration,any,final
+290,80,3,1984317,112478,6,26558,1.3383950245852856,Decision tree / duration,any,final
+291,72,3,1705056,112478,5,25558,1.4989537000544264,Decision tree / duration,any,final
+292,79,2,1954911,112478,7,30125,1.5409908686380096,Decision tree / duration,any,final
+293,28,10,804460,112180,1,1000,0.12430698853889566,Decision tree / duration,any,final
+294,80,3,2005578,112478,6,26558,1.3242067872703032,Decision tree / duration,any,final
+295,80,3,2005578,112478,6,26558,1.3242067872703032,Decision tree / duration,any,final
+296,81,2,2034984,112433,34,380884,18.716805635818268,Decision tree / duration,any,final
+297,81,1,2034984,120375,18,122097,5.999899753511576,Decision tree / duration,any,final
+298,76,0,1905348,,,,,Decision tree / duration,any,final
+299,80,0,2005578,,,,,Decision tree / duration,any,final
+300,31,0,854023,,,,,Decision tree / duration,any,final
+301,28,0,795816,,,,,Decision tree / duration,any,final
+302,81,0,2034984,,,,,Decision tree / duration,any,final
+303,80,0,1992961,,,,,Decision tree / duration,any,final
+304,81,0,2034984,,,,,Decision tree / duration,any,final
+305,80,0,2028422,,,,,Decision tree / duration,any,final
+306,81,0,2034984,,,,,Decision tree / duration,any,final
+307,81,0,2034984,,,,,Decision tree / duration,any,final
+308,79,1,1974506,120375,78,1923839,97.43394043877304,Decision tree / duration,any,final
+309,81,1,2034984,120375,7,69840,3.4319680154733403,Decision tree / duration,any,final
+310,81,0,2034984,,,,,Decision tree / duration,any,final
+311,81,1,2119167,134113,20,265315,12.519777818359762,Decision tree / duration,any,final
+312,81,1,2145557,134113,60,1239523,57.77161827907625,Decision tree / duration,any,final
+313,78,1,2058966,134113,63,1406981,68.33434840594745,Decision tree / duration,any,final
+314,82,1,2161171,134113,65,1420588,65.73232752058954,Decision tree / duration,any,final
+315,82,1,2161171,134113,65,1420588,65.73232752058954,Decision tree / duration,any,final
+316,82,2,2161171,134113,65,1420588,65.73232752058954,Decision tree / duration,any,final
+317,79,3,2061321,115188,18,176898,8.58177838386161,Decision tree / duration,any,final
+318,73,1,1910427,134113,60,1334481,69.85249894395336,Decision tree / duration,any,final
+319,81,2,2114227,134113,65,1420588,67.19183890849942,Decision tree / duration,any,final
+320,72,0,1776336,,,,,Decision tree / duration,any,final
+321,1,1,29406,120375,1,29406,100.0,Decision tree / duration,any,final
+322,82,2,2161171,120375,21,236780,10.956097412004882,Decision tree / duration,any,final
+323,82,2,2161171,120375,21,236780,10.956097412004882,Decision tree / duration,any,final
+324,82,16,2161171,115868,5,22096,1.0224086849212766,Decision tree / duration,any,final
+325,81,15,2131765,115911,8,39212,1.8394147572551383,Decision tree / duration,any,final
+326,82,82,2161171,115001,1,1844,0.08532411364024411,Decision tree / duration,any,final
+327,26,2,842346,120375,12,170954,20.29498567097131,Decision tree / duration,any,final
+328,56,14,1318825,115911,43,1002782,76.03601690899096,Decision tree / duration,any,final
+329,1,1,29406,120375,1,29406,100.0,Decision tree / duration,any,final
+330,82,3,2161171,120375,14,92965,4.301603158657969,Decision tree / duration,any,final
+331,78,2,2060941,120375,16,109768,5.326110742617086,Decision tree / duration,any,final
+332,82,1,2161171,134113,62,1284543,59.437360579056445,Decision tree / duration,any,final
+333,80,0,2091390,,,,,Decision tree / duration,any,final
+334,3,1,169278,120375,2,56436,33.339240775529014,Decision tree / duration,any,final
+335,1,0,10485,,,,,Decision tree / duration,any,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Decision tree / duration,any,final
+337,82,1,2147826,120375,82,2147826,100.0,Decision tree / duration,any,final
+338,82,1,2147826,120375,17,111612,5.196510331842523,Decision tree / duration,any,final
+339,82,2,2147826,120375,17,111612,5.196510331842523,Decision tree / duration,any,final
+340,82,1,2147826,120375,18,121723,5.667265411630178,Decision tree / duration,any,final
+341,83,3,2274013,120375,17,111612,4.908151360612274,Decision tree / duration,any,final
+342,76,0,1985626,,,,,Decision tree / duration,any,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,Decision tree / duration,any,final
+344,82,3,2147826,114759,37,406621,18.931747730030274,Decision tree / duration,any,final
+345,78,1,2051023,113352,48,743772,36.26346462228849,Decision tree / duration,any,final
+346,3,0,67397,,,,,Decision tree / duration,any,final
+347,1,1,78821,137303,1,78821,100.0,Decision tree / duration,any,final
+348,82,3,2197241,137303,42,566619,25.787749272838074,Decision tree / duration,any,final
+349,82,3,2197241,132912,10,80488,3.6631393643209824,Decision tree / duration,any,final
+350,1,0,41863,,,,,Decision tree / duration,any,final
+351,82,1,2197241,137303,82,2197241,100.0,Decision tree / duration,any,final
+352,85,2,2333193,120375,5,36859,1.579766440238763,Decision tree / duration,any,final
+282,80,0,1984317,,,,,Decision tree / duration,change,final
+283,79,0,1954911,,,,,Decision tree / duration,change,final
+284,71,0,1683413,,,,,Decision tree / duration,change,final
+285,79,0,1954911,,,,,Decision tree / duration,change,final
+286,79,1,1954911,112180,1,1000,0.05115322385520364,Decision tree / duration,change,final
+287,80,0,1984317,,,,,Decision tree / duration,change,final
+288,79,0,1954911,,,,,Decision tree / duration,change,final
+289,80,1,1984317,113352,51,790321,39.82836411722522,Decision tree / duration,change,final
+290,80,1,1984317,120375,79,1939439,97.73836539222312,Decision tree / duration,change,final
+291,72,1,1705056,115911,6,29125,1.7081550400690653,Decision tree / duration,change,final
+292,79,0,1954911,,,,,Decision tree / duration,change,final
+293,28,7,804460,112180,1,1000,0.12430698853889566,Decision tree / duration,change,final
+294,80,0,2005578,,,,,Decision tree / duration,change,final
+295,80,1,2005578,132912,80,2005578,100.0,Decision tree / duration,change,final
+296,81,0,2034984,,,,,Decision tree / duration,change,final
+297,81,0,2034984,,,,,Decision tree / duration,change,final
+298,76,0,1905348,,,,,Decision tree / duration,change,final
+299,80,0,2005578,,,,,Decision tree / duration,change,final
+300,31,0,854023,,,,,Decision tree / duration,change,final
+301,28,0,795816,,,,,Decision tree / duration,change,final
+302,81,0,2034984,,,,,Decision tree / duration,change,final
+303,80,0,1992961,,,,,Decision tree / duration,change,final
+304,81,0,2034984,,,,,Decision tree / duration,change,final
+305,80,0,2028422,,,,,Decision tree / duration,change,final
+306,81,0,2034984,,,,,Decision tree / duration,change,final
+307,81,0,2034984,,,,,Decision tree / duration,change,final
+308,79,1,1974506,120375,78,1923839,97.43394043877304,Decision tree / duration,change,final
+309,81,0,2034984,,,,,Decision tree / duration,change,final
+310,81,0,2034984,,,,,Decision tree / duration,change,final
+311,81,0,2119167,,,,,Decision tree / duration,change,final
+312,81,0,2145557,,,,,Decision tree / duration,change,final
+313,78,0,2058966,,,,,Decision tree / duration,change,final
+314,82,0,2161171,,,,,Decision tree / duration,change,final
+315,82,0,2161171,,,,,Decision tree / duration,change,final
+316,82,1,2161171,120375,81,2110504,97.65557653697925,Decision tree / duration,change,final
+317,79,1,2061321,115188,18,176898,8.58177838386161,Decision tree / duration,change,final
+318,73,0,1910427,,,,,Decision tree / duration,change,final
+319,81,1,2114227,120375,80,2063560,97.60352128697627,Decision tree / duration,change,final
+320,72,0,1776336,,,,,Decision tree / duration,change,final
+321,1,0,29406,,,,,Decision tree / duration,change,final
+322,82,0,2161171,,,,,Decision tree / duration,change,final
+323,82,0,2161171,,,,,Decision tree / duration,change,final
+324,82,14,2161171,115868,5,22096,1.0224086849212766,Decision tree / duration,change,final
+325,81,0,2131765,,,,,Decision tree / duration,change,final
+326,82,66,2161171,115001,1,1844,0.08532411364024411,Decision tree / duration,change,final
+327,26,0,842346,,,,,Decision tree / duration,change,final
+328,56,0,1318825,,,,,Decision tree / duration,change,final
+329,1,0,29406,,,,,Decision tree / duration,change,final
+330,82,1,2161171,112489,56,1224524,56.66020874794267,Decision tree / duration,change,final
+331,78,0,2060941,,,,,Decision tree / duration,change,final
+332,82,0,2161171,,,,,Decision tree / duration,change,final
+333,80,0,2091390,,,,,Decision tree / duration,change,final
+334,3,1,169278,120375,2,56436,33.339240775529014,Decision tree / duration,change,final
+335,1,0,10485,,,,,Decision tree / duration,change,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Decision tree / duration,change,final
+337,82,0,2147826,,,,,Decision tree / duration,change,final
+338,82,0,2147826,,,,,Decision tree / duration,change,final
+339,82,1,2147826,120272,21,151432,7.0504780182379765,Decision tree / duration,change,final
+340,82,0,2147826,,,,,Decision tree / duration,change,final
+341,83,1,2274013,132912,82,2161171,95.0377592388434,Decision tree / duration,change,final
+342,76,0,1985626,,,,,Decision tree / duration,change,final
+343,81,2,2118420,112482,28,221249,10.444057363506765,Decision tree / duration,change,final
+344,82,2,2147826,114759,37,406621,18.931747730030274,Decision tree / duration,change,final
+345,78,1,2051023,113352,48,743772,36.26346462228849,Decision tree / duration,change,final
+346,3,0,67397,,,,,Decision tree / duration,change,final
+347,1,0,78821,,,,,Decision tree / duration,change,final
+348,82,2,2197241,115204,46,674370,30.691671964977896,Decision tree / duration,change,final
+349,82,1,2197241,114747,56,1025709,46.68167943343493,Decision tree / duration,change,final
+350,1,0,41863,,,,,Decision tree / duration,change,final
+351,82,0,2197241,,,,,Decision tree / duration,change,final
+352,85,0,2333193,,,,,Decision tree / duration,change,final
+282,80,4,1984317,112478,3,20105,1.0131949683442716,Random forest / duration,any,final
+283,79,3,1954911,112478,2,19105,0.9772823417536655,Random forest / duration,any,final
+284,71,3,1683413,112478,2,19105,1.1348967840927924,Random forest / duration,any,final
+285,79,3,1954911,112478,2,19105,0.9772823417536655,Random forest / duration,any,final
+286,79,3,1954911,112180,1,1000,0.05115322385520364,Random forest / duration,any,final
+287,80,3,1984317,112478,3,20105,1.0131949683442716,Random forest / duration,any,final
+288,79,2,1954911,112478,2,19105,0.9772823417536655,Random forest / duration,any,final
+289,80,3,1984317,112478,3,20105,1.0131949683442716,Random forest / duration,any,final
+290,80,3,1984317,112478,3,20105,1.0131949683442716,Random forest / duration,any,final
+291,72,3,1705056,112478,2,19105,1.1204910571852185,Random forest / duration,any,final
+292,79,2,1954911,112478,3,22672,1.1597458912451768,Random forest / duration,any,final
+293,28,10,804460,112180,1,1000,0.12430698853889566,Random forest / duration,any,final
+294,80,3,2005578,112478,3,20105,1.002454155360699,Random forest / duration,any,final
+295,80,3,2005578,112478,2,19105,0.952593217516347,Random forest / duration,any,final
+296,81,2,2034984,112433,19,189116,9.293242600433222,Random forest / duration,any,final
+297,81,1,2034984,120375,13,86530,4.252121884004985,Random forest / duration,any,final
+298,76,0,1905348,,,,,Random forest / duration,any,final
+299,80,0,2005578,,,,,Random forest / duration,any,final
+300,31,0,854023,,,,,Random forest / duration,any,final
+301,28,0,795816,,,,,Random forest / duration,any,final
+302,81,0,2034984,,,,,Random forest / duration,any,final
+303,80,0,1992961,,,,,Random forest / duration,any,final
+304,81,0,2034984,,,,,Random forest / duration,any,final
+305,80,0,2028422,,,,,Random forest / duration,any,final
+306,81,0,2034984,,,,,Random forest / duration,any,final
+307,81,0,2034984,,,,,Random forest / duration,any,final
+308,79,1,1974506,120375,78,1923839,97.43394043877304,Random forest / duration,any,final
+309,81,1,2034984,120375,14,105489,5.183775400691111,Random forest / duration,any,final
+310,81,0,2034984,,,,,Random forest / duration,any,final
+311,81,1,2119167,134113,25,306533,14.464787343328771,Random forest / duration,any,final
+312,81,1,2145557,134113,65,1493015,69.58635915988249,Random forest / duration,any,final
+313,78,1,2058966,134113,58,1221118,59.30734164624379,Random forest / duration,any,final
+314,82,1,2161171,134113,58,1181632,54.67554395279226,Random forest / duration,any,final
+315,82,1,2161171,134113,56,1129739,52.27439198471569,Random forest / duration,any,final
+316,82,2,2161171,134113,58,1181632,54.67554395279226,Random forest / duration,any,final
+317,79,3,2061321,115188,19,179253,8.696025509855088,Random forest / duration,any,final
+318,73,1,1910427,134113,54,1134461,59.38258829047119,Random forest / duration,any,final
+319,81,2,2114227,134113,64,1426294,67.46172478168144,Random forest / duration,any,final
+320,72,0,1776336,,,,,Random forest / duration,any,final
+321,1,1,29406,120375,1,29406,100.0,Random forest / duration,any,final
+322,82,2,2161171,120375,38,702868,32.52255374516871,Random forest / duration,any,final
+323,82,2,2161171,120375,42,834372,38.607403116181,Random forest / duration,any,final
+324,82,16,2161171,115868,5,22096,1.0224086849212766,Random forest / duration,any,final
+325,81,15,2131765,115911,4,11840,0.5554083118917892,Random forest / duration,any,final
+326,82,82,2161171,115001,1,1844,0.08532411364024411,Random forest / duration,any,final
+327,26,2,842346,120375,13,193450,22.965622202752787,Random forest / duration,any,final
+328,56,14,1318825,115911,11,55151,4.181828521600667,Random forest / duration,any,final
+329,1,1,29406,120375,1,29406,100.0,Random forest / duration,any,final
+330,82,3,2161171,120375,12,105282,4.871525668260402,Random forest / duration,any,final
+331,78,2,2060941,120375,4,35015,1.6989811935421733,Random forest / duration,any,final
+332,82,1,2161171,134113,20,259587,12.011404928161632,Random forest / duration,any,final
+333,80,0,2091390,,,,,Random forest / duration,any,final
+334,3,1,169278,120375,1,29406,17.371424520611065,Random forest / duration,any,final
+335,1,0,10485,,,,,Random forest / duration,any,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Random forest / duration,any,final
+337,82,1,2147826,120375,43,963631,44.86541274758756,Random forest / duration,any,final
+338,82,1,2147826,120375,6,41034,1.9104899558902817,Random forest / duration,any,final
+339,82,2,2147826,120375,6,41034,1.9104899558902817,Random forest / duration,any,final
+340,82,1,2147826,120375,7,50537,2.352937342224184,Random forest / duration,any,final
+341,83,3,2274013,120375,7,44601,1.961334433884063,Random forest / duration,any,final
+342,76,0,1985626,,,,,Random forest / duration,any,final
+343,81,2,2118420,112482,31,268845,12.690826181776984,Random forest / duration,any,final
+344,82,3,2147826,120375,11,74286,3.458660059055063,Random forest / duration,any,final
+345,78,1,2051023,113352,60,1212765,59.12976109970488,Random forest / duration,any,final
+346,3,0,67397,,,,,Random forest / duration,any,final
+347,1,1,78821,137303,1,78821,100.0,Random forest / duration,any,final
+348,82,3,2197241,137303,32,365425,16.631084164185904,Random forest / duration,any,final
+349,82,3,2197241,132912,14,131115,5.967256209036696,Random forest / duration,any,final
+350,1,0,41863,,,,,Random forest / duration,any,final
+351,82,1,2197241,137303,32,368609,16.775993165974967,Random forest / duration,any,final
+352,85,2,2333193,120375,7,44601,1.9115863968390099,Random forest / duration,any,final
+282,80,0,1984317,,,,,Random forest / duration,change,final
+283,79,0,1954911,,,,,Random forest / duration,change,final
+284,71,0,1683413,,,,,Random forest / duration,change,final
+285,79,0,1954911,,,,,Random forest / duration,change,final
+286,79,1,1954911,112180,1,1000,0.05115322385520364,Random forest / duration,change,final
+287,80,0,1984317,,,,,Random forest / duration,change,final
+288,79,0,1954911,,,,,Random forest / duration,change,final
+289,80,1,1984317,113352,69,1504568,75.82296578621259,Random forest / duration,change,final
+290,80,1,1984317,120375,78,1900389,95.77043385709037,Random forest / duration,change,final
+291,72,1,1705056,115911,6,29125,1.7081550400690653,Random forest / duration,change,final
+292,79,0,1954911,,,,,Random forest / duration,change,final
+293,28,7,804460,112180,1,1000,0.12430698853889566,Random forest / duration,change,final
+294,80,0,2005578,,,,,Random forest / duration,change,final
+295,80,1,2005578,132912,73,1731435,86.33097291653579,Random forest / duration,change,final
+296,81,0,2034984,,,,,Random forest / duration,change,final
+297,81,0,2034984,,,,,Random forest / duration,change,final
+298,76,0,1905348,,,,,Random forest / duration,change,final
+299,80,0,2005578,,,,,Random forest / duration,change,final
+300,31,0,854023,,,,,Random forest / duration,change,final
+301,28,0,795816,,,,,Random forest / duration,change,final
+302,81,0,2034984,,,,,Random forest / duration,change,final
+303,80,0,1992961,,,,,Random forest / duration,change,final
+304,81,0,2034984,,,,,Random forest / duration,change,final
+305,80,0,2028422,,,,,Random forest / duration,change,final
+306,81,0,2034984,,,,,Random forest / duration,change,final
+307,81,0,2034984,,,,,Random forest / duration,change,final
+308,79,1,1974506,120375,78,1923839,97.43394043877304,Random forest / duration,change,final
+309,81,0,2034984,,,,,Random forest / duration,change,final
+310,81,0,2034984,,,,,Random forest / duration,change,final
+311,81,0,2119167,,,,,Random forest / duration,change,final
+312,81,0,2145557,,,,,Random forest / duration,change,final
+313,78,0,2058966,,,,,Random forest / duration,change,final
+314,82,0,2161171,,,,,Random forest / duration,change,final
+315,82,0,2161171,,,,,Random forest / duration,change,final
+316,82,1,2161171,120375,81,2110504,97.65557653697925,Random forest / duration,change,final
+317,79,1,2061321,115188,19,179253,8.696025509855088,Random forest / duration,change,final
+318,73,0,1910427,,,,,Random forest / duration,change,final
+319,81,1,2114227,120375,80,2063560,97.60352128697627,Random forest / duration,change,final
+320,72,0,1776336,,,,,Random forest / duration,change,final
+321,1,0,29406,,,,,Random forest / duration,change,final
+322,82,0,2161171,,,,,Random forest / duration,change,final
+323,82,0,2161171,,,,,Random forest / duration,change,final
+324,82,14,2161171,115868,5,22096,1.0224086849212766,Random forest / duration,change,final
+325,81,0,2131765,,,,,Random forest / duration,change,final
+326,82,66,2161171,115001,1,1844,0.08532411364024411,Random forest / duration,change,final
+327,26,0,842346,,,,,Random forest / duration,change,final
+328,56,0,1318825,,,,,Random forest / duration,change,final
+329,1,0,29406,,,,,Random forest / duration,change,final
+330,82,1,2161171,112489,70,1629008,75.37617338007959,Random forest / duration,change,final
+331,78,0,2060941,,,,,Random forest / duration,change,final
+332,82,0,2161171,,,,,Random forest / duration,change,final
+333,80,0,2091390,,,,,Random forest / duration,change,final
+334,3,1,169278,120375,1,29406,17.371424520611065,Random forest / duration,change,final
+335,1,0,10485,,,,,Random forest / duration,change,final
+336,81,34,2118420,112486,4,7453,0.35181880835717183,Random forest / duration,change,final
+337,82,0,2147826,,,,,Random forest / duration,change,final
+338,82,0,2147826,,,,,Random forest / duration,change,final
+339,82,1,2147826,120272,21,151861,7.070451703257154,Random forest / duration,change,final
+340,82,0,2147826,,,,,Random forest / duration,change,final
+341,83,1,2274013,132912,73,1763982,77.5713243503885,Random forest / duration,change,final
+342,76,0,1985626,,,,,Random forest / duration,change,final
+343,81,2,2118420,112482,31,268845,12.690826181776984,Random forest / duration,change,final
+344,82,2,2147826,114759,37,416369,19.385601999417084,Random forest / duration,change,final
+345,78,1,2051023,113352,60,1212765,59.12976109970488,Random forest / duration,change,final
+346,3,0,67397,,,,,Random forest / duration,change,final
+347,1,0,78821,,,,,Random forest / duration,change,final
+348,82,2,2197241,115204,53,952333,43.342218718838765,Random forest / duration,change,final
+349,82,1,2197241,114747,66,1439978,65.53573322179952,Random forest / duration,change,final
+350,1,0,41863,,,,,Random forest / duration,change,final
+351,82,0,2197241,,,,,Random forest / duration,change,final
+352,85,0,2333193,,,,,Random forest / duration,change,final

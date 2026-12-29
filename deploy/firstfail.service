@@ -1,0 +1,19 @@
+[Unit]
+Description=FirstFail web, API and repository monitor
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/firstfail
+EnvironmentFile=%h/.config/firstfail/service.env
+ExecStart=%h/firstfail/.venv/bin/python launch.py
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+TimeoutStopSec=240
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

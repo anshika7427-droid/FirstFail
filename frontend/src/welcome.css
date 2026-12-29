@@ -1,0 +1,60 @@
+.welcome{min-height:100vh;background:radial-gradient(ellipse at 80% 35%,#ddf6ee,transparent 45%),#fafcf9;padding:0 max(6vw,calc((100vw - 1190px)/2)) 56px}
+.siteNav,.hero,.features,.goals,.testLine,.wordmark{display:flex;align-items:center}
+.siteNav{padding:23px 0;gap:12px;border-bottom:1px solid #163d391a}
+.welcome .wordmark,.welcome .plain{border:none;background:none}
+.welcome .wordmark{font-size:23px;font-weight:780;letter-spacing:-1px;margin-right:auto;padding:0}
+.welcome .plain:hover{color:#00745e;text-decoration:underline}
+.welcome .dark{background:#102c39;color:white;padding-inline:22px}
+.welcome .dark:hover{background:#225367}
+.hero{justify-content:space-between;gap:6%;padding:clamp(50px,7vw,100px) 0}
+.pitch{max-width:560px;flex:1}
+.kicker,.preview small{font:500 12px Plex,monospace;letter-spacing:1.35px}
+.kicker{color:#00745e;display:flex;align-items:center;gap:11px}
+.kicker i{width:9px;height:9px;background:#12a880;box-shadow:0 0 0 5px #d9f3ea;border-radius:50%}
+.pitch h1{font-size:clamp(54px,6.5vw,96px);letter-spacing:-.073em;line-height:1.01;margin:24px 0}
+.pitch em{color:#007960;font-style:normal}
+.welcome p{line-height:1.7;color:#536a71}
+.pitch p{font-size:18px;max-width:490px;margin-bottom:32px}
+.welcome .primary{padding:15px 23px;font-size:15px}
+.welcome button svg,.testLine svg{width:18px;height:18px}
+.welcome .wordmark svg{width:34px;height:34px}
+.preview{position:relative;width:min(44%,490px);padding:30px 34px 22px;border-radius:23px;background:linear-gradient(130deg,#143a47,#0a2330);box-shadow:0 22px 50px -18px #102c3959,0 0 0 8px #fff9;color:white}
+.preview strong{font-size:20px;letter-spacing:-.7px}
+.preview small,.testLine span,.readout span{color:#a2bfc8}
+.goals{padding:4px;background:#081e29;border-radius:10px;margin:22px 0;gap:4px}
+.goals button{flex:1;border:0;background:none;color:#bcd4d9}
+.goals button[aria-pressed=true]{color:white;background:#295363}
+.readout{font-size:42px;letter-spacing:-2px;font-weight:650}
+.readout span{font-size:14px;letter-spacing:0;font-weight:450}
+.meter{display:flex;gap:4px;height:13px;margin:8px 0 22px}
+.meter i{border-radius:3px}
+.testLine{padding:10px 0;border-top:1px solid #ffffff17;gap:14px;font:500 13px Plex,monospace}
+.testLine span:last-child{margin-left:auto}
+.features{border-top:1px solid #d6e3df;gap:6%;align-items:start;padding-top:34px}
+.features>div{flex:1}
+.features svg{color:#00745e}
+.features h2{margin:12px 0 6px;font-size:18px}
+.account{flex:1;max-width:420px;display:grid;gap:16px}
+.account h1{font-size:35px;line-height:1.1;letter-spacing:-1.6px}
+.account label{display:grid;gap:6px;font-weight:600}
+.account input{width:100%;height:46px;border:1px solid #bacfcd;border-radius:8px;padding:10px 44px 10px 12px;font-weight:400}
+.passField{position:relative}
+.passField button{position:absolute;right:4px;top:4px;border:none}
+.account [role=alert],.runnerError{color:#af372a}
+.account small{color:#536a71}
+.railEnd .signout{background:transparent;color:white;border-color:#ffffff30;width:100%;overflow-wrap:anywhere}
+.runbox{padding:16px;margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.runbox p{flex:1;min-width:180px}
+.suiteTools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.suiteTools select{min-width:0;max-width:100%}
+@media(max-width:800px){
+.hero,.features{display:grid;grid-template-columns:1fr;gap:38px}
+.preview,.account{width:100%;max-width:530px}
+.hero{padding:44px 0}
+.preview{padding:22px}
+.siteNav{gap:2px}
+.welcome .wordmark{font-size:19px}
+.welcome .dark,.welcome .plain{padding:9px 11px}
+.pitch p{font-size:16px}
+.account+.preview{display:none}
+}

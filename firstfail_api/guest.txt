@@ -1,0 +1,56 @@
+import sys, os, json, unittest, time, contextlib, importlib, traceback, inspect
+order = json.loads(sys.argv[1])
+sys.path[:0] = ['/work', '/work/src']
+cases = {}
+
+def register(suite):
+    for case in suite:
+        if isinstance(case, unittest.TestSuite):
+            register(case)
+        else:
+            cases[case.id()] = case
+
+class Timed(unittest.TestResult):
+    def startTest(self, case):
+        super().startTest(case)
+        self.start = time.perf_counter()
+    def stopTest(self, case):
+        elapsed = time.perf_counter() - self.start
+        errors = [msg for obj,msg in self.errors+self.failures if getattr(obj,'test_case',obj) is case]
+        rows.append(dict(name=lookup[case], verdict=int(bool(errors)),
+                         duration_ms=max(1,round(elapsed*1000)), message=''.join(errors)[-900:]))
+        super().stopTest(case)
+
+def main():
+    for root, dirs, files in os.walk('/work'):
+        if root != "/work":
+            sys.path.append(root)
+        for file in sorted(files):
+            if not file.endswith('.py') or not (file.startswith('test') or file.endswith('_test.py')):
+                continue
+            name = (root[6:]+'/'+file[:-3]).strip('/').replace('/', '.')
+            module = importlib.import_module(name)
+            register(unittest.defaultTestLoader.loadTestsFromModule(module))
+            for key, fn in vars(module).items():
+                if key.startswith('test_') and inspect.isfunction(fn) and fn.__module__ == name:
+                    if inspect.iscoroutinefunction(fn) or inspect.isgeneratorfunction(fn):
+                        raise ValueError('Async and generator functions are unsupported.')
+                    cases[name+'.'+key] = unittest.FunctionTestCase(fn)
+    if not cases:
+        raise ValueError('No tests found. Include test_*.py with unittest cases or plain test functions.')
+    if order is None:
+        return sorted(cases)
+    lookup.update({case:name for name,case in cases.items()})
+    result = Timed()
+    unittest.TestSuite(cases[k] for k in order).run(result)
+    if result.skipped or result.unexpectedSuccesses or len(rows)!=len(order):
+        raise ValueError('Skipped tests or fixture errors. '+str(result.errors)[-500:])
+    return rows
+
+rows, lookup = [], {}
+try:
+    with contextlib.redirect_stdout(None), contextlib.redirect_stderr(None):
+        value = main()
+except BaseException:
+    value = {'error':traceback.format_exc()[-900:]}
+print('FFRESULT:'+json.dumps(value))

@@ -4,3 +4,11 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+.vercel/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+FirstFail-release.zip

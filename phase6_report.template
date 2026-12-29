@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FirstFail · Final evaluation</title>
+<style>
+:root{--ink:#102b39;--sub:#455f70;--line:#d9e4e8;--teal:#006b59;--blue:#3557aa;--soft:#eef4ff}
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:var(--ink);font:15px/1.54 system-ui,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:#fff}header>div,main,footer{max-width:1030px;margin:auto;padding:0 22px}
+header>div,.row,.logo,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div,.row{justify-content:space-between}header>div{min-height:62px;padding-block:11px}.logo{font-size:21px;font-weight:bold;letter-spacing:-.6px}header small{color:#bcd8dc}
+main{padding-top:27px}.eyebrow{font:700 11.5px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.3vw,36px);line-height:1.18;letter-spacing:-1.3px;margin:8px 0 10px}h2{font-size:20px;line-height:1.3;letter-spacing:-.5px}h3{font-size:15px}
+p,footer{color:var(--sub)}p{margin-top:6px}section{padding:24px 26px;margin:20px 0;background:white;border-radius:14px;border:1px solid var(--line)}
+.small,small,footer{font-size:13px}.small{color:var(--sub)}.controls{margin:17px 0 22px;font-size:14px}
+button,select{padding:8px 12px;font:600 13px system-ui;color:var(--ink);border:1px solid #bccbd2;border-radius:6px;background:white;cursor:pointer}
+:focus-visible{outline:3px solid #db8031;outline-offset:3px}
+footer{padding-bottom:35px}a{color:var(--teal)}
+button:hover,select:hover{color:var(--teal);border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.options{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.toolbar{margin:20px 0}.options button{min-height:36px}
+.cards{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:14px;margin:17px 0 11px}
+.metric{background:#f2f6f8;border-radius:10px;padding:16px 18px}.metric:first-child{background:#e2f5ee;color:var(--teal)}
+.metric small{font-weight:640}.metric strong{font-size:31px;letter-spacing:-1.3px;display:block;line-height:1.5}
+.metric p{font-size:13px;margin:0}
+.note{padding:12px 15px;background:#eef4ff;border-left:3px solid var(--blue);color:#203c6b;font-size:14px;margin-top:16px;border-radius:0 7px 7px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:10px 0}th,td{padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--sub)}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:580}
+tr.plan{background:#e6f6ef;color:#005247}tr.base{background:#eef3fb;color:#264277}
+summary{cursor:pointer;font-weight:610}details{margin:16px 0 0}.small{margin-top:7px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:15px 0;font-size:13px}
+.legend span{display:flex;gap:6px;align-items:center}.dot{display:inline-block;width:12px;height:12px;border-radius:3px}
+.early{background:#08745e;color:#fff}.late{background:#af431d;color:white}.same{background:#dbe7eb;color:#1c4050}.missing{background:white;color:#58717b;border:1px dashed #aac0cb}
+#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:14px 0 18px}
+#grid button{height:32px;padding:0;font-size:12px}#grid button:not(.missing){border:0}
+#grid button:hover{box-shadow:0 0 0 2px var(--blue);color:inherit}#grid button.early:hover,#grid button.late:hover{color:white}
+#grid button.active{outline:2px solid var(--ink);outline-offset:2px}
+#detail{border-top:1px solid var(--line);padding-top:16px}#insight{font-size:14px;margin-top:8px}
+.hint{font-size:13px;margin:12px 0 0;color:var(--sub)}
+@media(max-width:710px){
+main,footer,header>div{padding-inline:12px}header small{font-size:11px}section{padding:17px 14px;margin:14px 0}
+.cards{grid-template-columns:1fr 1fr;gap:9px}.metric{padding:11px}.metric strong{font-size:24px}.metric small,.metric p{font-size:12px}.metric:last-child{grid-column:1/-1}
+#grid{grid-template-columns:repeat(8,1fr);gap:5px}#grid button{font-size:11px}
+td,th{padding:7px 4px;font-size:12px}th{font-size:11px;line-height:1.3}#ranks td:first-child{width:36%}
+.note{padding:11px;font-size:13px}.options button,.options select{padding:7px 9px}h2{font-size:18px}
+#detail table{font-size:12px}#detail td,#detail th{font-size:11px}
+}
+</style></head><body>
+<header><div><div class="logo"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#81dfc2" stroke-width="4" stroke-linecap="round"><path d="M3 7h22M3 16h10M3 25h17"/></g><circle cx="23" cy="16" r="3.2" fill="#ff977f"/></svg>FirstFail</div><small>Phase 06 &nbsp; / &nbsp; ABB Paint Control</small></div></header>
+<main>
+<div class="eyebrow">Final evaluation &nbsp; / &nbsp; ABB Paint Control</div>
+<h1>Did FirstFail find failures sooner?</h1>
+<p>The test order was fixed by a five-run rule chosen on validation data. The last 71 cycles show how the rule performed on later runs.</p>
+<noscript>Open this file in a browser with JavaScript enabled or use the comparison CSV in the ZIP.</noscript>
+<div class="row toolbar">
+<div class="options" role="group" aria-label="Failure target"><button id="any">Any failure</button><button id="change">Pass → fail</button></div>
+<div class="options"><label class="small" for="period">Period</label><select id="period"><option value="final">Final · 282–352</option><option value="validation">Validation · 212–281</option></select></div></div>
+<section aria-live="polite">
+<div class="row"><h2 id="title"></h2><span id="n" class="small"></span></div>
+<p id="goal" class="small"></p>
+<div class="cards">
+<div class="metric"><small>FirstFail mean</small><strong id="planner"></strong><p id="med"></p></div>
+<div class="metric"><small>Baseline mean</small><strong id="rule"></strong><p id="baseline"></p></div>
+<div class="metric"><small>Mean difference</small><strong id="gain"></strong><p id="record"></p></div>
+</div>
+<p class="small">Wait is the share of a cycle’s total test time through the first matching failure. A smaller share means earlier feedback. The difference is baseline minus FirstFail in percentage points.</p>
+<div class="note" id="insight"></div>
+</section>
+<section>
+<div class="row"><h2>What happened in each cycle?</h2><div class="options"><button id="best">Largest gain</button><button id="worst">Largest delay</button></div></div>
+<p class="small">Select a cycle to compare the first matching tests. Each tile represents one cycle in time order.</p>
+<div class="legend"><span><i class="dot early"></i><b id="earlier"></b> earlier</span><span><i class="dot same"></i><b id="tied"></b> tied</span><span><i class="dot late"></i><b id="later"></b> later</span><span><i class="dot missing"></i><b id="excluded"></b> no match</span></div>
+<div id="grid" role="group" aria-label="Choose a cycle"></div>
+<div id="detail" aria-live="polite"><div class="row"><h3 id="cycle"></h3><span class="small" id="tests"></span></div>
+<div id="detailTable"><table><thead><tr><th>Order</th><th>Test ID</th><th>Rank</th><th>Elapsed</th><th>Share</th></tr></thead><tbody id="matched"></tbody></table></div>
+<p id="explanation" class="small"></p></div>
+</section>
+<section>
+<h2>Validation and final results</h2>
+<p class="small" id="contrast"></p>
+<table><thead><tr><th>Period</th><th>Cycles¹</th><th>Baseline</th><th>FirstFail</th><th>Gap (pp)</th></tr></thead><tbody id="windows"></tbody></table>
+<p class="hint">¹ Only cycles with a matching failure contribute to the mean. Cycles without one still update the next run’s history.</p>
+<p class="note" id="prevalence"></p>
+</section>
+<section>
+<div class="row"><h2>All nine test orders</h2><span class="small" id="tablePeriod"></span></div>
+<table id="ranks"><thead><tr><th>Run order</th><th>Mean</th><th>Median</th><th>Earlier</th><th>Later</th></tr></thead><tbody id="ranking"></tbody></table>
+<p id="notes" class="hint"></p>
+<details><summary>How well did the three classifiers predict failures?</summary>
+<p class="small" id="threshold"></p>
+<table><thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="models"></tbody></table>
+<p class="small">The threshold only affects these classification scores. A low predicted probability never skips a test. For scheduling, each model’s estimated failure probability is divided by its estimated duration.</p></details>
+<details><summary>Study design and limits</summary>
+<p>Models were fitted on cycles 1–211. Cycles 212–281 informed the choice of scheduling rule. That rule and the comparisons were fixed before evaluating cycles 282–352. All strategies include the same first execution of every test per cycle and run them in sequence.</p>
+<p>Any failure prioritizes tests that failed on their most recent run. Pass → fail prioritizes those that passed. Within each group, the baseline tries shorter tests first. FirstFail divides a smoothed recent failure rate by the last known duration. Both put tests with no history last.</p>
+<p>One project and one final period cannot establish production savings. The final cycles have now been used. Future changes need new evidence. See the evaluation plan and audit tables in the ZIP for the exact method.</p>
+</details></section>
+</main><footer>FirstFail &nbsp; / &nbsp; <a href="https://github.com/yourkevin/atcs-data">ABB Paint Control data</a> &nbsp; / &nbsp; Historical replay</footer>
+<script>
+const d=/*DATA*/null;
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+const pct=v=>v==null?'—':v.toFixed(2)+'%',num=v=>v==null?'—':v.toLocaleString('en-US');
+const signed=v=>(v>0?'+':'')+v.toFixed(3);
+const names={final:'Final',validation:'Validation'};
+let goal='any',period='final',pairs=[],best,worst;
+const tableFor=p=>d.comparison.filter(r=>r.period===p&&r.target===goal);
+const get=(p,label)=>tableFor(p).find(r=>r.policy===label);
+const style=r=>r.gain_points===null?'missing':r.gain_points>0?'early':r.gain_points<0?'late':'same';
+const labels={missing:'no match',early:'earlier',late:'later',same:'tied'};
+function choose(c){
+ const here=pairs.find(r=>r.Cycle===c);
+ for(const button of el('grid').children){
+  const active=Number(button.textContent)===c;
+  button.classList.toggle('active',active);button.setAttribute('aria-current',String(active));
+ }
+ const rows=d.cycles.filter(r=>r.Cycle===c&&r.target===goal&&r.period===period);
+ const pick=rows.find(r=>r.policy===d.pick[goal]),base=rows.find(r=>r.policy===d.base[goal]);
+ put('cycle','Cycle '+c+' · '+labels[style(here)]);
+ put('tests',pick.tests+' tests · '+pick.qualifying_failures+' matching failures');
+ el('detailTable').hidden=here.gain_points===null;
+ el('matched').innerHTML=[pick,base].map((r,i)=>'<tr class="'+(i?'base':'plan')+'"><td>'+(i?'Baseline':'FirstFail')+'</td><td>'+(r.first_test??'—')+'</td><td>'+num(r.first_position)+'</td><td>'+num(r.first_cost)+'</td><td>'+pct(r.first_pct)+'</td></tr>').join('');
+ put('explanation',here.gain_points===null?'No matching failure. This cycle contributes neither a win nor a zero time.':'Elapsed time includes the full matching test. Total cycle time was '+num(pick.total_cost)+' units. Leaving this cycle out of the mean gives a gap of '+signed(here.gain_without_points)+' percentage points.');
+}
+function draw(mode){
+ goal=mode;period=el('period').value;
+ for(const id of ['any','change'])el(id).setAttribute('aria-pressed',String(id===goal));
+ const a=get(period,d.pick[goal]),b=get(period,d.base[goal]);
+ pairs=d.paired.filter(r=>r.period===period&&r.target===goal);
+ const eligible=pairs.filter(r=>r.gain_points!==null).sort((x,y)=>y.gain_points-x.gain_points);
+ best=eligible[0].Cycle;worst=eligible[eligible.length-1].Cycle;
+ put('title',names[period]+' · '+(goal==='any'?'First failure':'First failure after a pass'));
+ put('n',a.eligible+' of '+pairs.length+' cycles qualified');
+ put('goal',goal==='any'?'Every failure counts, including repeats. This is the primary evaluation.':'The test must have passed on its most recent appearance. A change alone cannot establish its cause.');
+ put('planner',pct(a.mean_pct));put('med','Median '+pct(a.median_pct));put('rule',pct(b.mean_pct));put('baseline',b.policy);
+ put('gain',signed(a.gain_points)+' pp');put('record',a.earlier+' earlier · '+a.tied+' tied · '+a.later+' later');
+ for(const k of ['earlier','tied','later','excluded'])put(k,a[k]);
+ const min=Math.min(...eligible.map(r=>r.gain_without_points)),max=Math.max(...eligible.map(r=>r.gain_without_points));
+ const delta=eligible.slice(0,2).reduce((s,r)=>s+r.gain_points,0);
+ const focus=period==='final'&&goal==='any'?'Cycles '+eligible[0].Cycle+' and '+eligible[1].Cycle+' account for '+(100*delta/(a.gain_points*a.eligible)).toFixed(1)+'% of the net gain. ':'';
+ put('insight',focus+'Leaving out one qualifying cycle at a time gives a mean gap of '+signed(min)+' to '+signed(max)+' percentage points. The queues and their histories stay fixed.');
+ el('grid').replaceChildren();
+ for(const r of pairs){
+  const button=document.createElement('button');button.className=style(r);button.textContent=r.Cycle;
+  button.title='Cycle '+r.Cycle+', '+labels[style(r)];button.setAttribute('aria-label',button.title);
+  button.onclick=()=>choose(r.Cycle);el('grid').append(button);
+ }
+ choose(best);
+ put('contrast','The same five-run rule and the same baseline apply in both periods. Each qualifying cycle carries equal weight.');
+ el('windows').innerHTML=['validation','final'].map(p=>{
+  const m=get(p,d.pick[goal]),n=get(p,d.base[goal]);
+  return '<tr class="'+(period===p?'plan':'')+'"><td>'+names[p]+'</td><td>'+m.eligible+'</td><td>'+pct(n.mean_pct)+'</td><td>'+pct(m.mean_pct)+'</td><td>'+signed(m.gain_points)+'</td></tr>';
+ }).join('');
+ const counts=p=>d.counts.find(r=>r.period===p);
+ const rate=p=>{const r=counts(p);return num(r.failures)+' of '+num(r.rows)+' tests ('+pct(100*r.failures/r.rows)+')'};
+ put('prevalence','Failures were less frequent in the final period. Validation had '+rate('validation')+' failing. The final period had '+rate('final')+' failing. This difference matters when comparing wait times across periods.');
+ put('tablePeriod',el('period').selectedOptions[0].text);
+ el('ranking').innerHTML=tableFor(period).sort((x,y)=>x.mean_pct-y.mean_pct).map(r=>'<tr class="'+(r.policy===a.policy?'plan':r.policy===b.policy?'base':'')+'"><td>'+r.policy+'</td><td>'+pct(r.mean_pct)+'</td><td>'+pct(r.median_pct)+'</td><td>'+r.earlier+'</td><td>'+r.later+'</td></tr>').join('');
+ put('notes','Earlier and later count cycles compared with “'+b.policy+'”. All remaining qualifying cycles tied.');
+ put('threshold','All '+num(counts(period).rows)+' rows in the selected period, with failure as the positive class. The threshold is 0.50 for both views.');
+ el('models').innerHTML=d.classification.filter(r=>r.period===period).map(r=>'<tr><td>'+r.model+'</td><td>'+pct(r.precision*100)+'</td><td>'+pct(r.recall*100)+'</td><td>'+r.f1.toFixed(3)+'</td></tr>').join('');
+}
+el('period').onchange=()=>draw(goal);el('any').onclick=()=>draw('any');el('change').onclick=()=>draw('change');
+el('best').onclick=()=>choose(best);el('worst').onclick=()=>choose(worst);draw('any');
+</script></body></html>
