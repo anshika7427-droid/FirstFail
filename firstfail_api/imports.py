@@ -19,7 +19,7 @@ from pydantic import SecretStr, BaseModel, Field, ValidationError
 from sqlalchemy import ForeignKey, JSON, select
 from sqlalchemy.orm import Mapped, mapped_column
 
-from . import service, credentials, toolchain, limits, hooks, uploads
+from . import service, credentials, toolchain, limits, hooks, uploads, github_app
 from .accounts import Owner, throttle
 from .database import Base, Project, Cycle, transaction
 from .schemas import Slug, PlanIn, ResultsIn, Mode
@@ -44,6 +44,9 @@ class Source(Base):
 class ImportBody(BaseModel):
     slug: Slug
     token: SecretStr = SecretStr("")
+    installation: str = Field(default='',pattern=r'^[1-9][0-9]{0,19}$')
+    repo_id: str = Field(default='',pattern=r'^[1-9][0-9]{0,19}$')
+    page: int = Field(default=1, ge=1, le=10000)
     ticket: str = Field(default="", max_length=64)
     archive: str = Field(default='', max_length=6700000)
     repo: str = Field(default='', max_length=190)
@@ -163,7 +166,7 @@ def guest(root, order=None):
     return value
 
 
-def run(engine, slug, body=None, scheduled=False, creator=None, delivery=None, staged=None):
+def run(engine, slug, body=None, scheduled=False, creator=None, delivery=None, staged=None, app_user=None):
     if not lock.acquire(timeout=25 if delivery else 0):
         raise HTTPException(409,'Import runner busy. Try again shortly.')
     try:
@@ -178,6 +181,7 @@ def run(engine, slug, body=None, scheduled=False, creator=None, delivery=None, s
                     return
             if scheduled and not delivery and db.get(hooks.Hook,slug):
                 return
+            binding = db.get(github_app.Binding,slug)
             saved = db.get(credentials.Credential,slug)
             if body:
                 token=body.token.get_secret_value().strip()
@@ -197,6 +201,13 @@ def run(engine, slug, body=None, scheduled=False, creator=None, delivery=None, s
                 token=credentials.read(saved,source.repo)
                 repo, raw, mode, auto = source.repo, source.archive, source.mode, source.auto
             previous = source.revision if source else ''
+        if body and body.installation:
+            if not app_user or not body.repo_id or not repo or token:
+                reject('Choose a repository from GitHub.')
+            token = github_app.resolve(engine,app_user,body)
+            auto = True
+        elif not body and binding:
+            token = github_app.token_for(engine,binding,repo)
         if not scheduled:
             limits.reserve(engine,slug,creator)
         revision = job.revision if delivery else latest(repo,token) if token else latest(repo) if repo else ''
@@ -259,6 +270,10 @@ def run(engine, slug, body=None, scheduled=False, creator=None, delivery=None, s
             source = db.get(Source,slug)
             if body:
                 hooks.invalidate(db, slug)
+                old = db.get(github_app.Binding,slug)
+                if old:
+                    db.delete(old)
+                    db.flush()
             if source is None:
                 source = Source(slug=slug)
                 db.add(source)
@@ -270,7 +285,11 @@ def run(engine, slug, body=None, scheduled=False, creator=None, delivery=None, s
             source.failures = {r.name:m for r,m in zip(batch.results,messages) if r.verdict}
             if body:
                 source.auto = auto
-                if token:
+                if body.installation:
+                    github_app.bind(db,slug,app_user,body)
+                    if saved:
+                        db.delete(db.get(credentials.Credential,slug))
+                elif token:
                     db.merge(credentials.Credential(slug=slug,ciphertext=credentials.seal(slug,repo,token)))
                 elif saved:
                     db.delete(db.get(credentials.Credential,slug))
@@ -307,6 +326,7 @@ def monitor(engine):
 
 
 def install(app, engine, current):
+    github_app.install(app,engine,current,Source)
     uploads.install(app,engine,current,Source)
     hooks.install(app,engine,current,Source)
     path = '/projects/{slug}/source'
@@ -338,7 +358,7 @@ def install(app, engine, current):
     def info(slug: Slug, user=Depends(current)):
         with transaction(engine) as db:
             s = db.get(Source,slug)
-            return None if not s else dict(webhook=hooks.status(db,slug),authenticated=bool(db.get(credentials.Credential,slug)),repo=s.repo, revision=s.revision, auto=s.auto,
+            return None if not s else dict(managed=bool(db.get(github_app.Binding,slug)),webhook=hooks.status(db,slug),authenticated=bool(db.get(credentials.Credential,slug)),repo=s.repo, revision=s.revision, auto=s.auto,
                 cycle=s.last, failures=s.failures,error=s.error)
 
     @app.post('/imports')
@@ -353,14 +373,14 @@ def install(app, engine, current):
             else:
                 limits.project_slot(db,user)
         staged = uploads.consume(engine,user,body.ticket) if body.ticket else None
-        return run(engine,body.slug,body,creator=creator,staged=staged)
+        return run(engine,body.slug,body,creator=creator,staged=staged,app_user=user)
 
     @app.post(path+'/disconnect')
     def disconnect(slug: Slug, user=Depends(current)):
         with lock, transaction(engine,write=True) as db:
             db.get(Project,slug,with_for_update=True)
             hooks.invalidate(db,slug)
-            for model in (credentials.Credential,Source):
+            for model in (github_app.Binding,credentials.Credential,Source):
                 row=db.get(model,slug)
                 if row:
                     db.delete(row)
@@ -382,6 +402,6 @@ def install(app, engine, current):
             if not s or not s.repo:
                 reject('Connect GitHub first.')
             s.auto = body.auto
-            if not body.auto:
+            if not body.auto and not db.get(github_app.Binding,slug):
                 hooks.invalidate(db,slug)
         return {'auto':body.auto}

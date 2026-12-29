@@ -3,7 +3,10 @@ import { Github, FolderUp, Play, LoaderCircle, Archive, Plus } from 'lucide-reac
 import { api, url, type Project } from './api'
 import { Modal, type Reload } from './forms'
 
+type Repo = {repo:string;id:string;installation:string;page:number;private:boolean}
+type GithubAccess = {linked:boolean;login:string;install:string;installations:{id:string;name:string}[]}
 type Source = {
+  managed?:boolean
   webhook?:{confirmed:boolean;state:string;revision:string;cycle:number}|null
   authenticated:boolean; repo:string; revision:string; cycle:number; auto:boolean; failures:Record<string,string>; error:string
 }
@@ -31,6 +34,11 @@ async function upload(file:File){
 export function ImportPanel({slug,projects,reload,pending,cycle}:{
   slug:string; projects:Project[]; reload:Reload; pending:boolean; cycle?:number
 }) {
+  const [access,setAccess]=useState<GithubAccess|null>(null)
+  const [manual,setManual]=useState(!cloud)
+  const [repos,setRepos]=useState<Repo[]>([])
+  const [selected,choose]=useState<Repo>()
+  const [loading,load]=useState(false)
   const [secret,setSecret]=useState('')
   const [verified,verify] = useState('')
   const [checking,check] = useState(false)
@@ -64,7 +72,36 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
     },source?.webhook?60000:300000)
     return ()=>{active=false;clearInterval(timer)}
   },[path,cycle,nonce,source?.auto,!!source?.webhook])
+  useEffect(()=>{
+    if(!open||!git||manual)return
+    let active=true
+    async function fetchRepos(){
+      load(true);setRepos([]);choose(undefined);fail('')
+      try{
+        const a=await api<GithubAccess>('/github/repos')
+        if(active)setAccess(a)
+        for(const install of a.installations||[]){
+          for(let page=1;active;page++){
+            const result=await api<{repos:Repo[]}>('/github/repos?installation='+install.id+'&page='+page)
+            if(active)setRepos(rows=>[...rows,...result.repos])
+            if(result.repos.length<100)break
+          }
+        }
+      }catch(e){if(active)fail((e as Error).message)}
+      finally{if(active)load(false)}
+    }
+    void fetchRepos()
+    return ()=>{active=false}
+  },[open,git,manual])
+  useEffect(()=>{
+    const state=new URLSearchParams(location.search).get('github')
+    if(state==='installed'||state==='connected'){
+      window.history.replaceState(null,'',location.pathname)
+      start(true)
+    }
+  },[])
   function start(github:boolean){
+    setManual(!cloud);choose(undefined);setAccess(null)
     verify('');selectGit(github);setName('');fail('');show(true)
   }
   async function run(task:()=>Promise<void>){
@@ -102,7 +139,11 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
         onChange={e=>{const auto=e.target.checked;void run(async()=>{
           await api(path+'/watch',{auto});setSecret('');setSource({...source,auto})
         })}}/>{source.webhook?'Run on GitHub pushes':'Check for new commits every 5 minutes while open'}</label>}
-      {cloud&&source?.repo&&<div className="pushSetup">
+      {source?.managed&&<div className="pushSetup">
+        <strong>{source.auto?'GitHub push tests enabled':'GitHub push tests paused'}</strong>
+        <p>{source.webhook?.state?'Latest push '+source.webhook.revision.slice(0,8)+' / '+source.webhook.state:'GitHub App connected. No manual webhook required.'}</p>
+      </div>}
+      {cloud&&source?.repo&&!source.managed&&<div className="pushSetup">
         <strong>Run on every branch push</strong>
         <p>{source.webhook?.confirmed?'Webhook connected. Tests run even when FirstFail is closed.':
           'Configure a GitHub webhook once to run tests even when FirstFail is closed.'}</p>
@@ -133,7 +174,11 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
         const values=new FormData(e.currentTarget)
         void run(async()=>{
           const uploaded=git?{}:await upload(values.get('file') as File)
-          const result=await api<{cycle:number}>('/imports',{slug:name,...uploaded,repo:git?String(values.get('repo')).trim():'',
+          const managed=git&&!manual
+          if(managed&&!selected)throw Error('Select a repository.')
+          const result=await api<{cycle:number}>('/imports',{slug:name,...uploaded,
+            ...(managed&&selected?{installation:selected.installation,repo_id:selected.id,page:selected.page}:{}),
+            repo:managed?selected?.repo:git?String(values.get('repo')).trim():'',
             token:git?String(values.get('token')||'').trim():'',
           auto:values.has('auto'),mode:values.get('mode')})
           await reload(name,result.cycle)
@@ -144,16 +189,34 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
             <button type="button" disabled={busy} aria-pressed={!git} onClick={()=>{verify('');selectGit(false)}}><FolderUp/>ZIP file</button>
             <button type="button" disabled={busy} aria-pressed={git} onClick={()=>selectGit(true)}><Github/>GitHub</button>
           </div>
-          {git?<label>GitHub repository<input name="repo" placeholder="owner/repository" required disabled={busy}
+          {git&&cloud&&<button type="button" className="link" disabled={busy} onClick={()=>{setManual(!manual);setName('');fail('')}}>
+            {manual?'Choose from GitHub':'Use a repository URL instead'}</button>}
+          {git&&!manual?<div className="pushSetup">
+            {loading&&<p>Loading repositories...</p>}
+            {access?.linked?<><strong>Signed in as @{access.login}</strong>
+              <p>Choose which repositories FirstFail can read. GitHub sends push events automatically.</p>
+              <button type="button" disabled={busy} onClick={()=>location.assign(access.install)}>
+                {repos.length?'Manage repository access':'Grant repository access'}</button>
+              {!!repos.length&&<label>Repository<select required disabled={busy} value={selected?.id||''}
+                onChange={e=>{
+                  const row=repos.find(r=>r.id===e.target.value)
+                  choose(row)
+                  setName(row?(row.repo.split('/')[1].toLowerCase().replace(/[^a-z0-9_-]/g,'-').slice(0,54).replace(/^[-_]+/,'')+'-'+crypto.randomUUID().slice(0,6)):'')
+                }}>
+                <option value="">Choose a repository</option>
+                {repos.map(r=><option key={r.id} value={r.id}>{r.repo} ({r.private?'private':'public'})</option>)}
+              </select></label>}
+            </>:!loading&&<button type="button" onClick={()=>location.assign('/api/github/link')}>Connect GitHub account</button>}
+          </div>:git?<label>GitHub repository<input name="repo" placeholder="owner/repository" required disabled={busy}
             onBlur={e=>{if(!name)setName(e.target.value.trim().replace(/\/$/,'').split('/').pop()?.toLowerCase().replace(/\.git$/,'').replace(/[^a-z0-9_-]/g,'-').slice(0,64)||'')}}/></label>:
             <label>Project ZIP · up to 15 MB<input type="file" name="file" accept=".zip" required disabled={busy} onChange={e=>{
               if(!name)setName((e.target.files?.[0]?.name||'').toLowerCase().replace(/\.zip$/,'').replace(/[^a-z0-9_-]/g,'-').slice(0,64))
             }}/></label>}
-          {git&&<label>Access token for private repositories
+          {git&&manual&&<label>Access token for private repositories
             <input name="token" type="password" autoComplete="off" disabled={busy} placeholder="Leave blank for public repositories"/>
             <small>Use a fine-grained token with read-only Contents access to this repository. FirstFail encrypts it for future syncs.</small>
           </label>}
-          {git&&<>
+          {git&&manual&&<>
             <button type="button" disabled={busy} onClick={async e=>{
               const values=new FormData(e.currentTarget.form!)
               verify('');wait(true);check(true);fail('')
@@ -170,13 +233,13 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
           <label>Project name<input value={name} required disabled={busy} placeholder="my-project" pattern="[a-z0-9][a-z0-9_\-]{0,63}" onChange={e=>setName(e.target.value)}/></label>
           {exists&&<label className="agree"><input type="checkbox" required key={name}/>Replace this project's source and keep its cycle history</label>}
           <label>Run order<select name="mode" disabled={busy}><option value="any">Any failure</option><option value="change">Pass to fail</option></select></label>
-          {git&&<label className="agree"><input type="checkbox" name="auto" defaultChecked disabled={busy}/>Check the default branch while open. Set up push tests after import for background runs.</label>}
+          {git&&manual&&<label className="agree"><input type="checkbox" name="auto" defaultChecked disabled={busy}/>Check the default branch while open. Set up push tests after import for background runs.</label>}
           <p>Use test_*.py, *.test.js or *.test.ts files. FirstFail installs Python wheels from requirements.txt and test or dev requirements files, plus npm packages from package.json before running tests offline. Dependency and Node projects report one result per test file.</p>
           {!git&&<p>Remove secrets before uploading. FirstFail stores your ZIP for reruns.</p>}
           {warning}
         </div>
         <footer><button type="button" disabled={busy} onClick={()=>{show(false);fail('')}}>Cancel</button>
-          <button className="primary" disabled={busy}>{busy?<LoaderCircle className="spin"/>:<Play/>}{busy&&!checking?'Discovering and running...':'Import and run'}</button>
+          <button className="primary" disabled={busy||(git&&!manual&&!selected)}>{busy?<LoaderCircle className="spin"/>:<Play/>}{busy&&!checking?'Discovering and running...':'Import and run'}</button>
         </footer>
       </form>
     </Modal>}

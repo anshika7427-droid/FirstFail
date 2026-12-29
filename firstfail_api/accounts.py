@@ -126,15 +126,20 @@ def install(app, engine):
                 db.flush()
             elif not account or not secrets.compare_digest(account.digest, digest):
                 raise HTTPException(401, 'Invalid username or password.')
-            previous = list(db.scalars(select(Login.digest).where(Login.username==user)
-                                   .order_by(Login.expires.desc()).offset(4)))
-            if previous:
-                db.execute(delete(Login).where(Login.digest.in_(previous)))
-            token = secrets.token_urlsafe(32)
-            db.execute(delete(Login).where((Login.expires <= now) | (Login.digest == token_id(request))))
-            db.add(Login(username=user, digest=hashlib.sha256(token.encode()).hexdigest(),
-                         expires=now + 86400))
-        response.set_cookie('ff_session', token, max_age=86400, httponly=True, secure=bool(os.getenv('FIRSTFAIL_ORIGIN')), samesite='strict')
+            start_session(db,user,request,response)
         return {'username': user}
 
     return current
+
+
+def start_session(db,user,request,response):
+    now = int(time.time())
+    previous = list(db.scalars(select(Login.digest).where(Login.username==user)
+                           .order_by(Login.expires.desc()).offset(4)))
+    if previous:
+        db.execute(delete(Login).where(Login.digest.in_(previous)))
+    token = secrets.token_urlsafe(32)
+    db.execute(delete(Login).where((Login.expires <= now) | (Login.digest == token_id(request))))
+    db.add(Login(username=user, digest=hashlib.sha256(token.encode()).hexdigest(),
+                 expires=now + 86400))
+    response.set_cookie('ff_session', token, max_age=86400, httponly=True, secure=bool(os.getenv('FIRSTFAIL_ORIGIN')), samesite='strict')

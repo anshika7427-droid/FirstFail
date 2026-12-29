@@ -49,16 +49,24 @@ def status(db, slug):
                 revision=last.revision if last else '', cycle=last.cycle if last else 0)
 
 
-def receive(engine, source, slug, raw, signature, event):
+def receive(engine, source, slug, raw, signature, event, app_binding=None):
     with transaction(engine, write=True) as db:
         hook = db.get(Hook, slug, with_for_update=True)
         src = db.get(source, slug)
         if not hook or not src or not src.auto:
             raise HTTPException(404, 'Inactive webhook.')
-        key = credentials.vault().decrypt(hook.key)
-        expected = 'sha256=' + hmac.digest(key, raw, 'sha256').hex()
-        if not hmac.compare_digest(expected.encode(), signature.encode()):
-            raise HTTPException(403, 'Invalid signature.')
+        if app_binding:
+            from .github_app import Binding
+            linked = db.get(Binding,slug)
+            if hook.key or not linked or (linked.installation,linked.repo_id)!=app_binding:
+                raise HTTPException(404)
+        else:
+            if not hook.key:
+                raise HTTPException(403)
+            key = credentials.vault().decrypt(hook.key)
+            expected = 'sha256=' + hmac.digest(key, raw, 'sha256').hex()
+            if not hmac.compare_digest(expected.encode(), signature.encode()):
+                raise HTTPException(403, 'Invalid signature.')
         try:
             payload = json.loads(raw)
             if payload['repository']['full_name'].lower() != src.repo.lower():
@@ -98,6 +106,9 @@ def install(app, engine, current, source):
         with transaction(engine, write=True) as db:
             db.get(Project, slug, with_for_update=True)
             src = db.get(source, slug)
+            from .github_app import Binding
+            if db.get(Binding,slug):
+                raise HTTPException(409,'GitHub App manages this webhook.')
             if not src or not src.repo:
                 raise HTTPException(409, 'Connect GitHub first.')
             invalidate(db, slug)
@@ -114,11 +125,7 @@ def install(app, engine, current, source):
                                     request.headers.get('x-hub-signature-256',''),
                                     request.headers.get('x-github-event',''))
         if uid:
-            with transaction(engine, write=True) as db:
-                row = db.get(Delivery, uid, with_for_update=True)
-                if row and row.state == 'pending':
-                    row.state = 'queued'
-                    background.add_task(process, engine, uid)
+            dispatch(engine,uid,background)
         return {'accepted': True}
 
 
@@ -139,3 +146,11 @@ def process(engine, uid):
             if row and src and not row.cycle:
                 row.state = 'failed'
                 src.error = 'Push '+job.revision[:8]+': '+str(detail)[:240]
+
+
+def dispatch(engine,uid,background):
+    with transaction(engine, write=True) as db:
+        row = db.get(Delivery, uid, with_for_update=True)
+        if row and row.state == 'pending':
+            row.state = 'queued'
+            background.add_task(process, engine, uid)
