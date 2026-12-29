@@ -1,0 +1,15 @@
+import base64
+import hmac
+import os
+from fastapi import FastAPI
+
+url = os.environ.get('DATABASE_URL') or os.environ['POSTGRES_URL']
+os.environ['FIRSTFAIL_ORIGIN'] = 'https://firstfail.vercel.app'
+os.environ['FIRSTFAIL_VERCEL'] = '1'
+os.environ.setdefault('FIRSTFAIL_TOKEN_KEY', base64.urlsafe_b64encode(
+    hmac.digest(url.encode(), b'FirstFail GitHub vault v1', 'sha256')).decode())
+
+from firstfail_api.main import create_app
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app.mount('/api', create_app(url.replace('postgres://', 'postgresql://', 1)))

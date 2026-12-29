@@ -8,7 +8,7 @@ type Source = {
 }
 
 async function encode(file:File) {
-  if(file.size>5000000) throw Error('Choose a ZIP up to 5 MB.')
+  if(file.size>3000000) throw Error('Choose a ZIP up to 3 MB.')
   const bytes = new Uint8Array(await file.arrayBuffer())
   let raw=''
   for(let i=0;i<bytes.length;i+=16384) raw+=String.fromCharCode(...bytes.subarray(i,i+16384))
@@ -38,9 +38,18 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
       }catch(e){if(active)fail((e as Error).message)}
     }
     void check()
-    const timer=setInterval(check,60000)
+    const timer=setInterval(async()=>{
+      if(document.hidden)return
+      try{
+        if(import.meta.env.MODE==='vercel' && source?.auto){
+          const r=await api<{cycle:number}|null>(path+'/sync',{})
+          if(active && r)await reload(slug,r.cycle)
+        }
+        if(active)await check()
+      }catch(e){if(active)fail((e as Error).message)}
+    },300000)
     return ()=>{active=false;clearInterval(timer)}
-  },[path,cycle,nonce])
+  },[path,cycle,nonce,source?.auto])
   function start(github:boolean){
     verify('');selectGit(github);setName('');fail('');show(true)
   }
@@ -78,7 +87,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
       {source?.repo&&<label className="agree"><input type="checkbox" checked={source.auto} disabled={busy}
         onChange={e=>{const auto=e.target.checked;void run(async()=>{
           await api(path+'/watch',{auto});setSource({...source,auto})
-        })}}/>Check for new commits every 5 minutes</label>}
+        })}}/>Check for new commits every 5 minutes while this project is open</label>}
       {source&&source.cycle!==cycle&&<button className="link" onClick={()=>reload(slug,source.cycle)}>View latest imported run</button>}
       {source&&cycle===source.cycle&&Object.entries(source.failures).map(([id,message])=>
         <details key={id}><summary>{id} · Failure details</summary><pre>{message||'Test failed'}</pre></details>)}
@@ -104,7 +113,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
           </div>
           {git?<label>GitHub repository<input name="repo" placeholder="owner/repository" required disabled={busy}
             onBlur={e=>{if(!name)setName(e.target.value.trim().replace(/\/$/,'').split('/').pop()?.toLowerCase().replace(/\.git$/,'').replace(/[^a-z0-9_-]/g,'-').slice(0,64)||'')}}/></label>:
-            <label>Project ZIP · up to 5 MB<input type="file" name="file" accept=".zip" required disabled={busy} onChange={e=>{
+            <label>Project ZIP · up to 3 MB<input type="file" name="file" accept=".zip" required disabled={busy} onChange={e=>{
               if(!name)setName((e.target.files?.[0]?.name||'').toLowerCase().replace(/\.zip$/,'').replace(/[^a-z0-9_-]/g,'-').slice(0,64))
             }}/></label>}
           {git&&<label>Access token for private repositories
@@ -128,7 +137,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
           <label>Project name<input value={name} required disabled={busy} placeholder="my-project" pattern="[a-z0-9][a-z0-9_\-]{0,63}" onChange={e=>setName(e.target.value)}/></label>
           {exists&&<label className="agree"><input type="checkbox" required key={name}/>Replace this project's source and keep its cycle history</label>}
           <label>Run order<select name="mode" disabled={busy}><option value="any">Any failure</option><option value="change">Pass to fail</option></select></label>
-          {git&&<label className="agree"><input type="checkbox" name="auto" defaultChecked disabled={busy}/>Run automatically when the default branch changes</label>}
+          {git&&<label className="agree"><input type="checkbox" name="auto" defaultChecked disabled={busy}/>Run automatically on default branch changes while this project is open</label>}
           <p>Use test_*.py, *.test.js or *.test.ts files. FirstFail installs Python wheels from requirements.txt and npm packages from package.json before running tests offline. Dependency and Node projects report one result per test file.</p>
           {!git&&<p>Remove secrets before uploading. FirstFail stores your ZIP for reruns.</p>}
           {warning}

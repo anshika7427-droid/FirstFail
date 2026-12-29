@@ -343,6 +343,10 @@ def install(app, engine, current):
     def rerun(slug: Slug, user=Depends(current)):
         return run(engine,slug)
 
+    @app.post(path+'/sync')
+    def sync(slug: Slug, user=Depends(current)):
+        return run(engine,slug,scheduled=True)
+
     @app.post(path+'/watch')
     def watch(slug: Slug, body: Watch, user=Depends(current)):
         with transaction(engine,write=True) as db:

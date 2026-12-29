@@ -49,7 +49,8 @@ def cycle_slot(db, slug):
 def reserve(engine, slug, creator):
     if not hosted():
         return
-    runner_target()
+    if not os.getenv('FIRSTFAIL_VERCEL'):
+        runner_target()
     with transaction(engine,write=True) as db:
         user=creator or db.get(Owner,slug).username
         db.execute(select(Account).where(Account.username==user).with_for_update())

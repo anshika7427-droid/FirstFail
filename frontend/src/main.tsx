@@ -100,7 +100,7 @@ function App({user,logout}:{user:string;logout:()=>void}) {
     }
   }
   useEffect(() => {
-    if(!browserMode) fetch('/config')
+    if(!browserMode && import.meta.env.MODE!=='vercel') fetch('/config')
       .then((r) => r.json())
       .then((c) => link(c.docs))
       .catch(() => {})

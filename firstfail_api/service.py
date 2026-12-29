@@ -1,9 +1,8 @@
 """Project-scoped cycle lifecycle and a thin adapter to the original planner."""
 from fastapi import HTTPException
-import pandas as pd
+import os
 from sqlalchemy import select, func
 
-import prioritize
 from .limits import cycle_slot
 from .database import Project, Cycle, Result
 
@@ -55,6 +54,25 @@ def build_queue(db, slug, request):
             Result.name.in_(request.tests)).subquery()
     rows = db.execute(select(past.c.cycle, past.c.name, past.c.duration_ms, past.c.verdict)
                       .where(past.c.row_num <= 10)).all()
+    if os.getenv('FIRSTFAIL_VERCEL'):
+        by_name = {name: [] for name in request.tests}
+        for row in sorted(rows, key=lambda r: -r.cycle):
+            by_name[row.name].append(row)
+        queue = []
+        for name, history in by_name.items():
+            recent = history[:5]
+            n = len(recent)
+            failures = sum(r.verdict for r in recent)
+            ms = recent[0].duration_ms if n else None
+            queue.append(dict(name=name, runs=n, failures=failures, estimated_ms=ms,
+                previous=('fail' if recent[0].verdict else 'pass') if n else 'unknown',
+                priority=(failures+1)/(n+2)/ms if n else None))
+        preferred = 'fail' if request.mode == 'any' else 'pass'
+        queue.sort(key=lambda t: (t['previous']=='unknown', t['previous']!=preferred,
+                                  -(t['priority'] or 0), t['estimated_ms'] or 0, t['name']))
+        return [dict(item,position=i) for i,item in enumerate(queue,1)]
+    import pandas as pd
+    import prioritize
     history = pd.DataFrame(rows, columns=['Cycle', 'Name', 'Duration', 'Verdict'])
     names = pd.DataFrame({'Name': request.tests})
     inputs = prioritize.make_inputs(history, names, request.cycle)

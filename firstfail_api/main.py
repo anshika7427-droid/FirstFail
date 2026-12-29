@@ -1,4 +1,5 @@
 """FastAPI endpoints. Keep this development service on the local machine."""
+import os
 from contextlib import asynccontextmanager
 from typing import Annotated
 
@@ -23,6 +24,12 @@ Offset = Annotated[int, Query(ge=0, le=2147483647)]
 def create_app(database_url=None):
     engine = engine_for(database_url)
 
+    cloud = bool(os.getenv('FIRSTFAIL_VERCEL'))
+    if cloud:
+        with engine.begin() as conn:
+            conn.execute(text('SELECT pg_advisory_xact_lock(1683007)'))
+            Base.metadata.create_all(conn)
+
     @asynccontextmanager
     async def lifespan(_app):
         try:
@@ -42,7 +49,7 @@ def create_app(database_url=None):
                               'Durations are positive whole milliseconds.',
                   swagger_ui_parameters={'defaultModelsExpandDepth': -1})
 
-    app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
+    app.add_middleware(TrustedHostMiddleware,allowed_hosts=['firstfail.vercel.app'] if cloud else ['127.0.0.1','localhost','testserver'])
 
     @app.exception_handler(RequestValidationError)
     async def invalid(_request, exc):
@@ -71,11 +78,12 @@ def create_app(database_url=None):
 
     @app.middleware('http')
     async def browser_origin(request: Request, call_next):
-        if limits.hosted() and (request.url.path in ('/runner/tests','/docs','/openapi.json','/redoc')
+        path = request.url.path.removeprefix('/api') if cloud else request.url.path
+        if limits.hosted() and (path in ('/runner/tests','/docs','/openapi.json','/redoc')
                                 or request.url.path.rstrip('/').endswith('/run') and '/cycles/' in request.url.path):
             return JSONResponse({'detail':'Development endpoints disabled.'},status_code=403)
         origin = request.headers.get('origin')
-        if origin and origin != 'http://' + request.headers['host']:
+        if origin and origin != (os.environ['FIRSTFAIL_ORIGIN'] if cloud else 'http://' + request.headers['host']):
             return JSONResponse({'detail': 'Invalid origin.'}, status_code=403)
         response = await call_next(request)
         response.headers['Cache-Control'] = 'no-store'
@@ -86,6 +94,8 @@ def create_app(database_url=None):
 
     @app.get('/runner/tests')
     def available(user=Depends(current)):
+        if limits.hosted():
+            raise HTTPException(403)
         return runner.execute()
 
     @app.post('/projects', status_code=201, response_model=ProjectIn, tags=['Projects'])
@@ -155,6 +165,8 @@ def create_app(database_url=None):
     @app.post(path + '/cycles/{cycle}/run', response_model=Detail)
     def run(slug: ProjectKey, cycle: Number, mode: Literal['any', 'change'] = 'any',
             user=Depends(current)):
+        if limits.hosted():
+            raise HTTPException(403)
         with transaction(engine) as db:
             row = svc.cycle_record(db, slug, cycle)
             if row.status != 'planned' or mode not in row.plans:

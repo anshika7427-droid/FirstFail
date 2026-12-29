@@ -50,6 +50,9 @@ def remote(payload):
 
 
 def execute(root,order):
+    if os.getenv('FIRSTFAIL_VERCEL'):
+        from .cloud_runner import execute_cloud
+        return execute_cloud(root,order)
     files = {p.relative_to(root).as_posix():base64.b64encode(p.read_bytes()).decode()
              for p in root.rglob('*') if p.is_file()}
     cmd = [sys.executable,'-I','firstfail_api/linux_worker.py']

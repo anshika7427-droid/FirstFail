@@ -3,12 +3,13 @@
 **/.local
 **/node_modules
 **/__pycache__
-firstfail_api
+firstfail_api/.local
 reports
 data
 deploy
 tests
 *.zip
-*.py
+requirements*.txt
+!api/requirements.txt
 frontend/dist
 frontend/vercel-dist
