@@ -1,0 +1,14 @@
+.venv
+.env*
+**/.local
+**/node_modules
+**/__pycache__
+firstfail_api
+reports
+data
+deploy
+tests
+*.zip
+*.py
+frontend/dist
+frontend/vercel-dist

@@ -1,4 +1,5 @@
-﻿import {useEffect, useState, type ReactNode} from 'react'
+import { browserMode } from './browser'
+import {useEffect, useState, type ReactNode} from 'react'
 import {ArrowRight, CheckCircle2, CircleX, Layers, Play, ChartNoAxesCombined, ArrowLeft, Eye, EyeOff} from 'lucide-react'
 import {api} from './api'
 import './welcome.css'
@@ -36,6 +37,7 @@ export function Welcome({children}:{children:(user:string,logout:()=>void)=>Reac
     setError(''); reveal(false); setPage(next)
   }
   useEffect(()=>{
+    if(browserMode){setBusy(false);return}
     api<User>('/auth/me').then(u=>setUser(u.username)).catch(()=>{}).finally(()=>setBusy(false))
     function expire(){setUser(''); navigate('login'); setError('Session expired. Please log in again.')}
     function sync(){location.reload()}
@@ -49,6 +51,7 @@ export function Welcome({children}:{children:(user:string,logout:()=>void)=>Reac
     localStorage.setItem('ff-session-change',crypto.randomUUID())
   }
   if(user) return children(user,async()=>{
+    if(browserMode){setUser('');return}
     try{await api('/auth/logout',{});session('')}
     catch{alert('Logout failed. Check the connection and retry.')}
   })
@@ -61,7 +64,7 @@ export function Welcome({children}:{children:(user:string,logout:()=>void)=>Reac
           <circle cx="24" cy="17" r="3" fill="#ff947f"/>
         </svg>FirstFail
       </button>
-      {page==='home'?<><button className="plain" onClick={()=>navigate('login')}>Log in</button>
+      {browserMode?<button className="dark" onClick={()=>setUser('browser')}>Open workspace</button>:page==='home'?<><button className="plain" onClick={()=>navigate('login')}>Log in</button>
         <button className="dark" onClick={()=>navigate('signup')}>Sign up</button></>:
         <button className="plain" onClick={()=>navigate('home')}><ArrowLeft/> Home</button>}
     </div>
@@ -70,8 +73,8 @@ export function Welcome({children}:{children:(user:string,logout:()=>void)=>Reac
         <div className="kicker"><i/> TEST PRIORITIZATION</div>
         <h1>Find failures<br/><em>sooner.</em></h1>
         <p>Run the tests most likely to fail first. FirstFail uses your recent results to order each queue and shows exactly when the first failure appears.</p>
-        <div className="row"><button className="primary" onClick={()=>navigate('signup')}>Create account <ArrowRight/></button>
-        <button className="plain" onClick={()=>navigate('login')}>Log in</button></div>
+        {browserMode?<><button className="primary" onClick={()=>setUser('browser')}>Launch planner <ArrowRight/></button><p style={{fontSize:14,marginTop:14}}>No login required. Projects are saved in this browser only.</p></>:<div className="row"><button className="primary" onClick={()=>navigate('signup')}>Create account <ArrowRight/></button>
+        <button className="plain" onClick={()=>navigate('login')}>Log in</button></div>}
       </div>:<form key={page} className="account" onSubmit={async e=>{
         e.preventDefault()
         const data = Object.fromEntries(new FormData(e.currentTarget))
@@ -94,7 +97,7 @@ export function Welcome({children}:{children:(user:string,logout:()=>void)=>Reac
     </div>
     {page==='home'&&<div className="features">
       <div><Layers/><h2>Plan the queue</h2><p>Prioritize any failure or focus on tests that went from passing to failing.</p></div>
-      <div><Play/><h2>Run from the browser</h2><p>Upload a ZIP or connect GitHub. Run Python, JavaScript and TypeScript tests on each new revision.</p></div>
+      {browserMode?<div><Play/><h2>Bring your results</h2><p>Record a run manually or fill your queue from JSON. Try a sample to see both scheduling goals.</p></div>:<div><Play/><h2>Run from the browser</h2><p>Upload a ZIP or connect GitHub. Run Python, JavaScript and TypeScript tests on each new revision.</p></div>}
       <div><ChartNoAxesCombined/><h2>Compare cycles</h2><p>Explore failure rates, individual test times and the order of each run.</p></div>
     </div>}
   </div>

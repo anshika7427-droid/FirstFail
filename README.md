@@ -1,5 +1,11 @@
 # FirstFail dashboard
 
+**Vercel browser edition**
+
+The root vercel.json builds a standalone planner for static hosting. It stores projects and cycles in this browser on this origin. Use JSON exports to keep copies. It does not collect account credentials or GitHub tokens, upload source archives or execute user code. The full API-backed build is separate and requires a database and isolated runner. For the hosted service see deploy/README.md.
+
+
+
 On this Windows installation, double-click **Start-FirstFail.cmd** and open [FirstFail](http://127.0.0.1:5173). If it is already running, just open the link. [API documentation](http://127.0.0.1:8000/docs) and [health](http://127.0.0.1:5173/api/health) are available locally. Keep both ports private. Sign up with a unique username and a password of at least 12 characters. Each local account has a private workspace. Sessions expire after 24 hours. Log out from the sidebar on shared computers.
 
 ## Import a project

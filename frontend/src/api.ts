@@ -1,3 +1,4 @@
+import { browserMode, browserRequest } from './browser'
 export type Goal = 'any' | 'change'
 export const goals: Goal[] = ['any', 'change']
 export const goalLabel = (mode: Goal) => (mode === 'any' ? 'Any failure' : 'Pass → fail')
@@ -36,6 +37,7 @@ export const byCycle = (slug: string, c: number) => url(slug) + '/cycles/' + c
 export const max = 2147483647
 
 export async function api<T>(path: string, body?: unknown, method = 'POST'): Promise<T> {
+  if(browserMode) return browserRequest(path,body) as T
   let response: Response
   try {
     response = await fetch(

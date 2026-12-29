@@ -1,3 +1,4 @@
+import { browserMode } from './browser'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -99,7 +100,7 @@ function App({user,logout}:{user:string;logout:()=>void}) {
     }
   }
   useEffect(() => {
-    fetch('/config')
+    if(!browserMode) fetch('/config')
       .then((r) => r.json())
       .then((c) => link(c.docs))
       .catch(() => {})
@@ -229,7 +230,7 @@ function App({user,logout}:{user:string;logout:()=>void}) {
           {!cycles.length && <small>{busy ? 'Loading…' : 'No cycles yet'}</small>}
         </nav>
         <div className="railEnd">
-          <button className="signout" onClick={logout}><LogOut size={16}/> Log out ({user})</button>
+          <button className="signout" onClick={logout}><LogOut size={16}/> {browserMode?'Back to home':'Log out ('+user+')'}</button>
           {docs && <a target="_blank" rel="noreferrer" href={docs}>
             <BookOpen />
             API docs
@@ -242,12 +243,12 @@ function App({user,logout}:{user:string;logout:()=>void}) {
                 {health
                   ? health.database === 'postgresql'
                     ? 'PostgreSQL'
-                    : 'SQLite'
+                    : browserMode?'Browser storage':'SQLite'
                   : 'API connection'}
               </b>
               <small>
                 <i className={health ? 'online' : ''} />
-                {health ? 'Connected' : busy ? 'Connecting' : 'Unavailable'}
+                {health ? browserMode?'This device only':'Connected' : busy ? 'Connecting' : 'Unavailable'}
               </small>
             </div>
           </div>
@@ -278,7 +279,8 @@ function App({user,logout}:{user:string;logout:()=>void}) {
           </div>
         </header>
         <div className="page">
-          {health && <ImportPanel key={slug} slug={slug} projects={projects} reload={refresh} pending={pending} cycle={detail?.cycle}/> }
+          {browserMode && <div className="card runbox"><p>Browser workspace ? Data stays in this browser. Run tests externally and enter or import results. Export important cycles before leaving this site.</p></div>}
+          {health && !browserMode && <ImportPanel key={slug} slug={slug} projects={projects} reload={refresh} pending={pending} cycle={detail?.cycle}/> }
           {error ? (
             <div className="empty card">
               <TriangleAlert />
