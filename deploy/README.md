@@ -46,10 +46,8 @@ install -m 600 deploy/firstfail.service ~/.config/systemd/user/
 
 ### Optional Google sign-in and recovery emails
 
-Use a dedicated Firebase Spark project with no billing account. Enable Google, Email/Password and Email link in Authentication, add firstfail.vercel.app to Authorized domains and register a web app. Leave the Firebase action URL at its default. Recovery uses a built-in email sign-in link. Spark limits these messages to five per day across the project, including setup. Keep recovery codes available.
+Create a Google OAuth web client with the exact production JavaScript origin. Set FIRSTFAIL_GOOGLE_CLIENT_ID in production. Google Identity Services supplies a signed ID token. The API verifies the Google subject and reuses the existing PostgreSQL account key. Matching addresses never merge workspaces.
 
-Set FIRSTFAIL_FIREBASE_PROJECT to the project ID and FIRSTFAIL_FIREBASE_WEB_KEY to the public web app API key in production. Redeploy. These values are returned to the browser. Never put an admin credential or service account key into those fields. With either value missing, both options remain disabled. Use an API key restricted to the Firebase APIs required for authentication, with support for both browser and server requests.
+For transactional email configure FIRSTFAIL_BREVO_KEY as a server-only secret and FIRSTFAIL_MAIL_FROM as a verified Brevo sender. Disable link tracking for recovery messages. Redeploy after changing settings. Google and email operate independently.
 
-Google opens a separate workspace keyed by the verified Google subject. No account is linked based on a matching address. Password users enable email recovery under Account recovery by opening the emailed link and confirming their current password. Firebase verifies a one-use email link against the address re-entered by the user. The server checks the address against the pending request. FirstFail keeps the actual password hash in its own database. Recovery links expire after 30 minutes. The recovery code still works without Firebase.
-
-After setup test Google sign-in and repeat login. Verify an address on a test password account, then request a reset while signed out. Confirm the old password and session no longer work and a used link cannot be used again. Check spam and Firebase Spark quotas if mail does not arrive.
+Existing password hashes, verified addresses, sessions and backup codes stay in PostgreSQL. Request a fresh link after migration. Each new link expires after 30 minutes and works once. To verify delivery, enable recovery using a test account and its current password, sign out, then reset by email. Check that the previous password, prior sessions and used link stop working.

@@ -15,7 +15,7 @@ export function EnableMail(){
   }}>
     <div className="formBody helpText">
       <h3>Recover by email</h3>
-      {sent?<p role="status">Open the FirstFail sign-in link within 30 minutes and confirm your current password on FirstFail to finish setup.</p>:<>
+      {sent?<p role="status">Open the FirstFail verification link within 30 minutes and confirm your current password on FirstFail to finish setup.</p>:<>
         <p>Verify your address now so you can reset your password if you forget it. If you registered by email, use that address.</p>
         <label>Email address<input type="email" name="email" autoComplete="email" required maxLength={254}/></label>
         <button disabled={busy}>{busy?'Sending…':'Send verification email'}</button>
@@ -26,6 +26,17 @@ export function EnableMail(){
 }
 
 export function readLink(){
+  const params=new URLSearchParams(location.hash.slice(1))
+  const mode=params.get('mail')
+  if(!mode)return previousLink()
+  const ticket=params.get('ticket')||''
+  if((mode==='enable'||mode==='reset')&&/^[\w-]{43}$/.test(ticket)){
+    return {code:"",ticket,setup:mode==='enable'}
+  }
+  return {code:'',ticket:'',setup:false}
+}
+
+function previousLink(){
   const outer=new URLSearchParams(location.search)
   if(outer.get('mode')!=='signIn'&&!outer.has('mail'))return null
   try{

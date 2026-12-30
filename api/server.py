@@ -11,6 +11,9 @@ for name in ('httpx', 'httpx2', 'httpcore', 'httpcore2'):
 url = os.environ.get('DATABASE_URL') or os.environ['POSTGRES_URL']
 os.environ['FIRSTFAIL_ORIGIN'] = 'https://firstfail.vercel.app'
 os.environ['FIRSTFAIL_VERCEL'] = '1'
+# Public web client ID, restricted to the production origin in Google Cloud.
+os.environ.setdefault('FIRSTFAIL_GOOGLE_CLIENT_ID',
+    '819675645183-loumuqnhrtut9s3ttsavvtif6n65i7ek.apps.googleusercontent.com')
 os.environ.setdefault('FIRSTFAIL_TOKEN_KEY', base64.urlsafe_b64encode(
     hmac.digest(url.encode(), b'FirstFail GitHub vault v1', 'sha256')).decode())
 
