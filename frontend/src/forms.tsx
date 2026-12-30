@@ -52,20 +52,20 @@ export function Modal({
   )
 }
 const title: Record<Action, string> = {
-  project: 'New project',
-  plan: 'New cycle',
+  project: 'Create a manual project',
+  plan: 'Plan a test run',
   complete: 'Record results',
-  cancel: 'Cancel this cycle?',
-  sample: 'Load sample project',
-  alternate: 'Add a second queue',
+  cancel: 'Cancel this run?',
+  sample: 'Explore an example shop',
+  alternate: 'Compare test orders',
 }
 const submit: Record<Action, string> = {
   project: 'Create project',
-  plan: 'Generate queue',
+  plan: 'Create test order',
   complete: 'Save results',
-  cancel: 'Cancel cycle',
-  sample: 'Create sample',
-  alternate: 'Generate queue',
+  cancel: 'Cancel run',
+  sample: 'Open sample project',
+  alternate: 'Create test order',
 }
 
 export function Form({
@@ -201,6 +201,7 @@ export function Form({
         <div className="formBody">
           {kind === 'project' && (
             <>
+              <p>Use this option to plan tests you run yourself. To have FirstFail run your code, use Upload ZIP or Connect GitHub in the online workspace.</p>
               <label>
                 Project name
                 <input
@@ -221,18 +222,18 @@ export function Form({
             <>
               <div className="sample">
                 <FlaskConical size={25} />
-                <b>Checkout test suite</b>
+                <b>Online shop example</b>
               </div>
               <p>
-                Create a separate sample project in the connected database. This saves five example
-                cycles and one completed cycle with both queue types. All results are fictional.
+                Explore six fictional runs in a separate project. Open run 6 and switch between the two test orders to see how quickly each reveals a problem. No code is uploaded.
               </p>
             </>
           )}
           {kind === 'plan' && (
             <>
+              <p>List one test per line. FirstFail will suggest an order. This step does not run your code.</p>
               <label>
-                Cycle number
+                Run number
                 <input
                   type="number"
                   min={latest + 1}
@@ -243,7 +244,7 @@ export function Form({
                 />
               </label>
               <fieldset>
-                <legend>Scheduling goal</legend>
+                <legend>What do you want to catch first?</legend>
                 {goals.map((g) => (
                   <label className={'radio ' + (g === goal ? 'chosen' : '')} key={g}>
                     <input
@@ -256,8 +257,8 @@ export function Form({
                       <b>{goalLabel(g)}</b>
                       <small>
                         {g === 'any'
-                          ? 'Tests that failed last time go first.'
-                          : 'Tests that passed last time go first.'}
+                          ? 'Check previous failures first. A good starting point if you’re unsure.'
+                          : 'Start with tests that passed last time to spot something that just broke.'}
                       </small>
                     </span>
                   </label>
@@ -272,7 +273,7 @@ export function Form({
                     onClick={() => setNames(priorNames.join('\n'))}
                   >
                     <ListOrdered size={15} />
-                    Use cycle {detail?.cycle} tests
+                    Reuse run {detail?.cycle} tests
                   </button>
                 )}
               </div>
@@ -313,23 +314,22 @@ export function Form({
           )}
           {kind === 'alternate' && (
             <p>
-              Add a <b>{goalLabel(alternate)}</b> queue to cycle {detail?.cycle} for the same{' '}
-              {queue.length} tests. Both schedules will use the same results for comparison.
+              Add a <b>{goalLabel(alternate)}</b> order to run {detail?.cycle} for the same{' '}
+              {queue.length} tests. Both orders will use the same results for comparison.
             </p>
           )}
           {kind === 'cancel' && (
             <p>
-              Cycle {detail?.cycle} will close without results. Its saved queues remain visible. You
-              cannot reopen this cycle or reuse its number.
+              Run {detail?.cycle} will close without results. Its saved test orders remain visible. You
+              cannot reopen this run or reuse its number.
             </p>
           )}
           {kind === 'complete' && (
             <>
               <p>
-                Enter each test’s first recorded outcome. One complete batch will score all saved
-                queues for cycle {detail?.cycle}.
+                For each test in run {detail?.cycle}, choose Pass or Fail and enter how long it took. Use whole milliseconds (1 second = 1,000 ms).
               </p>
-              <label className="importFile">Fill from JSON
+              <label className="importFile">Alternatively, import a results file (.json)
                 <input type="file" accept=".json,application/json" disabled={busy}
                   onChange={e => {
                     const file = e.target.files?.[0]
@@ -375,7 +375,7 @@ export function Form({
                   checked={confirmed}
                   onChange={(e) => confirm(e.target.checked)}
                 />
-                I’ve checked the results. Saving closes this cycle permanently.
+                I’ve checked the results. I won’t be able to edit this run after saving.
               </label>
             </>
           )}
@@ -388,7 +388,7 @@ export function Form({
         )}
         <footer className="row">
           <button type="button" onClick={close} disabled={busy}>
-            {kind === 'cancel' ? 'Keep cycle' : 'Back'}
+            {kind === 'cancel' ? 'Keep run' : 'Back'}
           </button>
           <button
             className={kind === 'cancel' ? 'danger' : 'primary'}
@@ -400,7 +400,7 @@ export function Form({
             }
           >
             {kind === 'project' ? <Plus /> : kind === 'complete' ? <Check /> : <ArrowRight />}
-            {discovering ? 'Loading...' : busy ? 'Saving…' : submit[kind]}
+            {discovering ? 'Loading...' : busy ? (kind==='sample'?'Preparing six runs…':'Saving…') : submit[kind]}
           </button>
         </footer>
       </form>

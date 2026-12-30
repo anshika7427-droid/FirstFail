@@ -37,18 +37,19 @@ import {
   type Detail,
   type Health,
 } from './api'
-import { Form, type Action, type Reload } from './forms'
+import { Modal, Form, type Action, type Reload } from './forms'
 import { Overview } from './overview'
 import './style.css'
 import { ImportPanel } from './imports'
 import { Welcome } from './welcome'
-import { Play, LogOut } from 'lucide-react'
+import { Play, LogOut, CircleHelp } from 'lucide-react'
 
 const statusIcon = { completed: CheckCircle2, planned: CircleDashed, cancelled: Ban }
 
 type Trend = { cycle: number; tests: number; failed: number; runtime: number }
 
 function App({user,logout}:{user:string;logout:()=>void}) {
+  const [help, setHelp] = useState(false)
   const [running, setRunning] = useState(false)
   const [runError, setRunError] = useState('')
   const [trends, showTrends] = useState<Trend[]>([])
@@ -120,7 +121,7 @@ function App({user,logout}:{user:string;logout:()=>void}) {
     !slug ? (
       <button className="primary" onClick={() => edit('project')}>
         <Plus />
-        New project
+        New manual project
       </button>
     ) : pending ? (
       <button
@@ -130,12 +131,12 @@ function App({user,logout}:{user:string;logout:()=>void}) {
         }
       >
         <ClipboardList />
-        {detail?.status === 'planned' ? 'Record results' : 'View open cycle'}
+        {detail?.status === 'planned' ? 'Record results' : 'View open run'}
       </button>
     ) : (
       <button className="primary" onClick={() => edit('plan')}>
         <Plus />
-        New cycle
+        Plan a run
       </button>
     )
   function action(k: Action) {
@@ -199,38 +200,38 @@ function App({user,logout}:{user:string;logout:()=>void}) {
               </div>
               <button onClick={() => action('project')}>
                 <Plus />
-                New project
+                New manual project
               </button>
               <button onClick={() => action('sample')}>
                 <FlaskConical />
-                Load sample
+                Try a sample
               </button>
             </div>
           )}
         </div>
         <div className="railHead upper">
-          Cycle history<span>{cycles.length}</span>
+          Test runs<span>{cycles.length}</span>
         </div>
-        <nav aria-label="Cycle history">
+        <nav aria-label="Test runs">
           {cycles.map((c) => {
             const Symbol = statusIcon[c.status]
             return (
               <button
                 key={c.cycle}
                 aria-current={c.cycle === detail?.cycle ? 'page' : undefined}
-                title={'Cycle ' + c.cycle + ' · ' + c.status}
+                title={'Run ' + c.cycle + ' · ' + c.status}
                 onClick={() => refresh(slug, c.cycle, mode)}
               >
                 <Symbol className={c.status} />
-                Cycle {c.cycle}
+                Run {c.cycle}
                 {c.cycle === detail?.cycle && <ChevronRight />}
               </button>
             )
           })}
-          {!cycles.length && <small>{busy ? 'Loading…' : 'No cycles yet'}</small>}
+          {!cycles.length && <small>{busy ? 'Loading…' : 'No runs yet'}</small>}
         </nav>
         <div className="railEnd">
-          <button className="signout" onClick={logout}><LogOut size={16}/> {browserMode?'Back to home':'Log out ('+user+')'}</button>
+          <button className="signout" onClick={logout}><LogOut size={16}/> {browserMode?'Back to home':<span>Log out<small title={user}>{user}</small></span>}</button>
           {docs && <a target="_blank" rel="noreferrer" href={docs}>
             <BookOpen />
             API docs
@@ -242,9 +243,9 @@ function App({user,logout}:{user:string;logout:()=>void}) {
               <b>
                 {health
                   ? health.database === 'postgresql'
-                    ? 'PostgreSQL'
-                    : browserMode?'Browser storage':'SQLite'
-                  : 'API connection'}
+                    ? 'Online storage'
+                    : browserMode?'Browser storage':'Local storage'
+                  : 'Workspace'}
               </b>
               <small>
                 <i className={health ? 'online' : ''} />
@@ -275,12 +276,13 @@ function App({user,logout}:{user:string;logout:()=>void}) {
             >
               <RefreshCw className={busy ? 'spin' : ''} />
             </button>
-            {health && <MainButton />}
+            <button className="helpBtn" aria-label="How to use FirstFail" onClick={()=>setHelp(true)}><CircleHelp/><span>Help</span></button>
+            {health && (slug||browserMode) && <MainButton />}
           </div>
         </header>
         <div className="page">
-          {browserMode && <div className="card runbox"><p>Browser workspace ? Data stays in this browser. Run tests externally and enter or import results. Export important cycles before leaving this site.</p></div>}
-          {health && !browserMode && <ImportPanel key={slug} slug={slug} projects={projects} reload={refresh} pending={pending} cycle={detail?.cycle}/> }
+          {browserMode && <div className="card runbox"><p>Your data stays in this browser. Run tests on your computer, then enter the results here. Download a copy before clearing browser data.</p></div>}
+          {health && !browserMode && <ImportPanel sample={()=>edit('sample')} manualProject={()=>edit('project')} key={slug} slug={slug} projects={projects} reload={refresh} pending={pending} cycle={detail?.cycle}/> }
           {error ? (
             <div className="empty card">
               <TriangleAlert />
@@ -296,22 +298,22 @@ function App({user,logout}:{user:string;logout:()=>void}) {
               <RefreshCw className="spin" />
               Connecting to FirstFail…
             </div>
-          ) : !detail ? (
+          ) : !detail && !slug && !browserMode ? null : !detail ? (
             <div className="empty card">
               <div className="emptyArt">
                 <Activity />
               </div>
-              <h1>{slug ? 'Plan your first cycle' : 'Your test workspace'}</h1>
+              <h1>{slug ? 'Plan your first run' : 'Your test workspace'}</h1>
               <p>
                 {slug
-                  ? 'Add the names of your tests. The planner will use results from completed cycles to order future runs.'
-                  : 'Create a project for your test suite, or try both scheduling modes with a separate sample project.'}
+                  ? 'Enter your test names to get a suggested order. After you run them, record which passed or failed.'
+                  : 'Try a sample shop with ready-made results or create a project to plan tests yourself.'}
               </p>
               <div className="row">
                 <MainButton />
                 <button onClick={() => edit('sample')}>
                   <FlaskConical />
-                  Load sample
+                  Try a sample
                 </button>
               </div>
             </div>
@@ -320,7 +322,7 @@ function App({user,logout}:{user:string;logout:()=>void}) {
               <div className="row spread title">
                 <div>
                   <div className="row headline">
-                    <h1>Cycle {detail.cycle}</h1>
+                    <h1>Run {detail.cycle}</h1>
                     <span className={'badge ' + detail.status}>
                       <Icon />
                       {detail.status}
@@ -328,17 +330,17 @@ function App({user,logout}:{user:string;logout:()=>void}) {
                   </div>
                   <p>
                     {detail.status === 'planned'
-                      ? 'Test order based on earlier cycles'
+                      ? 'This is a suggested order. Add results when you finish testing.'
                       : detail.status === 'cancelled'
-                        ? 'Saved queue without execution results'
+                        ? 'This run was cancelled before results were recorded.'
                         : detail.modes.length
-                          ? 'Replay of the saved test order'
+                          ? detail.modes.length>1?'Switch between orders to compare the same test results.':'See which checks passed and what needs attention.'
                           : 'Historical test results'}
                   </p>
                 </div>
                 <div className="row compact">
                   {detail.modes.length > 0 && (
-                    <div className="switch" role="group" aria-label="Scheduling goal">
+                    <div className="switch" role="group" aria-label="Which failure to find first">
                       {goals
                         .filter((g) => detail.plans[g])
                         .map((g) => (
@@ -351,14 +353,14 @@ function App({user,logout}:{user:string;logout:()=>void}) {
                   {detail.status === 'planned' && detail.modes.length < 2 && (
                     <button onClick={() => edit('alternate')}>
                       <Plus />
-                      Add queue
+                      Compare another order
                     </button>
                   )}
                 </div>
               </div>
               {docs && detail.status === 'planned' && (
                 <div className="card runbox">
-                  <p>Run the selected FirstFail queue locally and save its results permanently. For external tests, use Record results.</p>
+                  <p>Use Run tests for built-in checks. If you ran these tests elsewhere, choose Record results to add the outcomes.</p>
                   <button className="primary" disabled={running || busy} onClick={async()=>{
                     setRunning(true); setRunError('')
                     try {
@@ -370,16 +372,21 @@ function App({user,logout}:{user:string;logout:()=>void}) {
                   {runError && <div className="runnerError" role="alert">{runError}</div>}
                 </div>
               )}
-              {trends.length > 0 && (
+              <Overview
+                key={slug + '-' + detail.cycle + '-' + detail.status + mode}
+                data={detail}
+                mode={mode}
+              />
+              {trends.length > 1 && (
                 <section className="trends" aria-label="Recent completed cycles">
                   <div>
-                    <h3>Failure rate</h3>
-                    <small>Last {trends.length} completed {trends.length === 1 ? 'cycle' : 'cycles'}</small>
+                    <h3>How often tests failed</h3>
+                    <small>Choose a bar to open a run.</small><br/><small>Last {trends.length} completed {trends.length === 1 ? 'run' : 'runs'}</small>
                   </div>
                   <div className="bars">
                     {trends.map(t => {
                       const rate = Math.round(100 * t.failed / t.tests)
-                      const label = 'Cycle ' + t.cycle + ', ' + t.failed + ' of ' + t.tests + ' failed, ' + t.runtime + ' ms'
+                      const label = 'Run ' + t.cycle + ', ' + t.failed + ' of ' + t.tests + ' failed, ' + t.runtime + ' ms'
                       return <button key={t.cycle} title={label} aria-label={label}
                         aria-current={detail.cycle === t.cycle}
                         onClick={() => refresh(slug, t.cycle, mode)}>
@@ -391,26 +398,21 @@ function App({user,logout}:{user:string;logout:()=>void}) {
                   </div>
                 </section>
               )}
-              <Overview
-                key={slug + '-' + detail.cycle + '-' + detail.status + mode}
-                data={detail}
-                mode={mode}
-              />
               <div className="row spread foot">
                 <span>
                   <FolderOpen />
-                  {slug} · {detail.modes.length ? 'Five-run planner' : 'History import'}
+                  {slug} · {detail.modes.length ? 'Based on up to 5 past runs' : 'Recorded results'}
                 </span>
                 {detail.status === 'planned' && (
                   <button className="link cancel" onClick={() => edit('cancel')}>
                     <Ban />
-                    Cancel cycle
+                    Cancel run
                   </button>
                 )}
                 {detail.status !== 'planned' && (
                   <button className="link" onClick={() => edit('project')}>
                     <FolderPlus />
-                    New project
+                    New manual project
                   </button>
                 )}
               </div>
@@ -418,6 +420,19 @@ function App({user,logout}:{user:string;logout:()=>void}) {
           )}
         </div>
       </main>
+      {help&&<Modal title="How to use FirstFail" close={()=>setHelp(false)}>
+        <div className="formBody helpText">
+          <h3>1. Choose a project</h3>
+          <p>{browserMode?'Try a sample or start a manual project.':'Upload a ZIP or connect GitHub to run tests that are already in your code. Choose Try a sample in the project menu to practice without your own files.'}</p>
+          <h3>2. Start a run</h3>
+          <p>One run is one round of tests. {browserMode?'':'An import starts a run automatically. '}If you test elsewhere, choose Plan a run, list your tests, then use Record results to save what happened.</p>
+          <h3>3. Understand the order</h3>
+          <p>Choose Any failure to look at previous failures first. Choose New failures to start with tests that passed last time. FirstFail favors quick tests that often fail within each group.</p>
+          <h3>4. Investigate and repeat</h3>
+          <p>A failure means a check did not finish as expected. Select a test to review its history. Fix the problem in your code and test again. Use the list of runs to compare results.</p>
+        </div>
+        <footer><button className="primary" onClick={()=>setHelp(false)}>Got it</button></footer>
+      </Modal>}
       {modal && (
         <Form
           builtin={!!docs}

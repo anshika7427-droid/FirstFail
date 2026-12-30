@@ -1,39 +1,76 @@
-.welcome{min-height:100vh;background:radial-gradient(ellipse at 80% 35%,#ddf6ee,transparent 45%),#fafcf9;padding:0 max(6vw,calc((100vw - 1190px)/2)) 56px}
-.siteNav,.hero,.features,.goals,.testLine,.wordmark{display:flex;align-items:center}
-.siteNav{padding:23px 0;gap:12px;border-bottom:1px solid #163d391a}
-.welcome .wordmark,.welcome .plain{border:none;background:none}
-.welcome .wordmark{font-size:23px;font-weight:780;letter-spacing:-1px;margin-right:auto;padding:0}
-.welcome .plain:hover{color:#00745e;text-decoration:underline}
-.welcome .dark{background:#102c39;color:white;padding-inline:22px}
+/* Public pages */
+.welcome{min-height:100vh;background:linear-gradient(180deg,#fafbf7 0%,#f8fbf8 57%,#fff);padding:0 max(5vw,calc((100% - 1192px)/2));color:#102e36}
+.welcome p{font-size:15px;line-height:1.68;color:#50646a}
+.welcome button,.welcome a{font-size:14px;font-weight:620}
+.welcome a{color:inherit;text-decoration:none}
+.welcome a:hover{text-decoration:underline;text-underline-offset:5px}
+.welcome button{border-radius:11px;min-height:44px;padding:10px 20px}
+.welcome button svg{width:18px;height:18px}
+.welcome .primary,.heroActions .dark,.account .dark{min-height:52px;font-size:15px}
+.welcome .dark{background:#102c39;color:white;border:1px solid #102c39}
 .welcome .dark:hover{background:#225367}
-.hero{justify-content:space-between;gap:6%;padding:clamp(50px,7vw,100px) 0}
-.pitch{max-width:560px;flex:1}
-.kicker,.preview small{font:500 12px Plex,monospace;letter-spacing:1.35px}
-.kicker{color:#00745e;display:flex;align-items:center;gap:11px}
-.kicker i{width:9px;height:9px;background:#12a880;box-shadow:0 0 0 5px #d9f3ea;border-radius:50%}
-.pitch h1{font-size:clamp(54px,6.5vw,96px);letter-spacing:-.073em;line-height:1.01;margin:24px 0}
-.pitch em{color:#007960;font-style:normal}
-.welcome p{line-height:1.7;color:#536a71}
-.pitch p{font-size:18px;max-width:490px;margin-bottom:32px}
-.welcome .primary{padding:15px 23px;font-size:15px}
-.welcome button svg,.testLine svg{width:18px;height:18px}
-.welcome .wordmark svg{width:34px;height:34px}
-.preview{position:relative;width:min(44%,490px);padding:30px 34px 22px;border-radius:23px;background:linear-gradient(130deg,#143a47,#0a2330);box-shadow:0 22px 50px -18px #102c3959,0 0 0 8px #fff9;color:white}
-.preview strong{font-size:20px;letter-spacing:-.7px}
-.preview small,.testLine span,.readout span{color:#a2bfc8}
-.goals{padding:4px;background:#081e29;border-radius:10px;margin:22px 0;gap:4px}
-.goals button{flex:1;border:0;background:none;color:#bcd4d9}
-.goals button[aria-pressed=true]{color:white;background:#295363}
-.readout{font-size:42px;letter-spacing:-2px;font-weight:650}
-.readout span{font-size:14px;letter-spacing:0;font-weight:450}
-.meter{display:flex;gap:4px;height:13px;margin:8px 0 22px}
-.meter i{border-radius:3px}
-.testLine{padding:10px 0;border-top:1px solid #ffffff17;gap:14px;font:500 13px Plex,monospace}
-.testLine span:last-child{margin-left:auto}
-.features{border-top:1px solid #d6e3df;gap:6%;align-items:start;padding-top:34px}
-.features>div{flex:1}
-.features svg{color:#00745e}
-.features h2{margin:12px 0 6px;font-size:18px}
+.siteNav,.navLearn,.heroActions,.demoHeader,.demoInsight span,.guideGrid article>div,.siteEnd,.eyebrow{display:flex;align-items:center}
+.siteNav{gap:8px;min-height:86px;border-bottom:1px solid #dce6e1}
+.welcome .wordmark,.welcome .plain{border:none;background:none}
+.welcome .wordmark{font-size:23px;font-weight:790;letter-spacing:-1px;margin-right:auto;padding:0}
+.welcome .wordmark svg{width:35px;height:35px}
+.navLearn{gap:30px;padding:0 34px 0 0;border-right:1px solid #d7e3de}
+.welcome .plain:hover,.navLearn a:hover{color:#00745e}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:clamp(58px,6vw,95px) 0}
+.eyebrow{font:500 12px/1.4 Plex,monospace;letter-spacing:1.35px;text-transform:uppercase;color:#076a58;gap:12px}
+.eyebrow span{display:inline-block;width:9px;height:9px;background:#109975;border-radius:50%;box-shadow:0 0 0 5px #d9f3ea;margin-left:5px}
+.pitch h1{font-size:clamp(46px,5.93vw,80px);line-height:1.04;letter-spacing:-.069em;font-weight:750;margin:23px 0 27px}
+.pitch em{color:#00795f;font-style:normal;position:relative;white-space:nowrap}
+.pitch em svg{position:absolute;bottom:-6px;left:0;width:98%;height:auto;color:#6dd9af}
+.pitch p{font-size:clamp(16px,1.4vw,19px);max-width:500px;margin-bottom:28px;line-height:1.6}
+.heroActions{gap:12px;flex-wrap:wrap}
+.welcome .tryGuide{background:none;border:0;min-height:30px;padding:0;color:#006854;display:inline-flex;margin-top:18px;gap:6px;align-items:center}
+.pitch small{display:block;margin-top:5px;font-size:13px;color:#50646a}
+.demoStage{position:relative;isolation:isolate;scroll-margin-top:40px;padding:27px clamp(12px,2vw,28px);border-radius:34px;background:radial-gradient(#33896f30 1px,transparent 1px) 0 0/16px 16px,linear-gradient(140deg,#e2f6eb,#bbe6d9);min-width:0}
+.shopDemo{background:white;border:1px solid #c7e0d9;border-radius:21px;box-shadow:0 23px 38px -18px #12433f42,0 3px 8px #15362e0b;padding:clamp(16px,1.9vw,26px)}
+.demoHeader{gap:13px}
+.storeMark{height:44px;width:44px;display:grid;place-items:center;background:#e5f6ed;color:#00765c;border-radius:13px}
+.storeMark svg{width:23px;height:23px}
+.demoHeader strong{font-size:18px;letter-spacing:-.6px}
+.demoHeader small{display:block;font-size:13px}
+.demoTag{margin-left:auto;font:500 11px Plex,monospace;letter-spacing:1px;color:#48686c;text-transform:uppercase}
+.demoSwitch{display:flex;background:#eff3f3;border-radius:12px;margin:20px 0 14px;padding:4px;gap:3px}
+.demoSwitch button{background:none;border:0;flex:1;min-height:37px;padding:6px;color:#526b72;font-size:13px;border-radius:9px}
+.demoSwitch button[aria-pressed=true]{color:#00634e;background:white;box-shadow:0 1px 5px #14374120}
+.demoRows{padding:0;margin:0;list-style:none}
+.demoRows li{display:flex;align-items:center;gap:11px;min-height:49px;padding:8px 11px;margin:2px 0;border-radius:10px;font-size:14px}
+.demoRows li>svg,.seq,.demoTime{color:#60757b}
+.demoRows b{font-weight:580;letter-spacing:-.15px}
+.demoRows .problem{background:#fff1ec}
+.demoRows .problem>svg,.problem .demoResult{color:#b5412a}
+.seq,.demoTime{font:500 12px Plex,monospace}
+.demoTime{margin-left:auto}
+.demoResult{display:flex;align-items:center;gap:5px;color:#006e54;font-size:12px;min-width:65px;font-weight:620}
+.demoInsight{padding:18px 20px;background:#102f39;color:white;border-radius:14px;margin-top:14px}
+.demoInsight span{gap:7px;font-size:13px;color:#e2f4f0}
+.demoInsight strong{font-size:20px;letter-spacing:-.6px;color:#8ceac7}
+.demoMeter{margin:11px 0;background:#39565e;height:6px;border-radius:6px}
+.demoMeter i{display:block;height:100%;background:#89eac7;transition:width .45s ease;border-radius:6px}
+.demoInsight p{font-size:13px;line-height:1.55;color:#cee2e3;min-height:3.1em}
+.learnBlock,.learnFaq{padding:56px 0 68px;border-top:1px solid #dce6e1}
+.welcome h2{font-size:clamp(27px,3vw,40px);line-height:1.18;letter-spacing:-.05em;margin:11px 0 29px}
+.guideGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.guideGrid article{border:1px solid #dce6e1;border-radius:20px;background:white;padding:26px}
+.guideGrid article>div,.siteEnd{justify-content:space-between}
+.guideGrid article span{font:500 14px Plex,monospace;color:#65817d}
+.guideGrid svg{width:44px;height:44px;padding:10px;border-radius:13px;background:#e0f5ee;color:#00745e}
+.guideGrid article:nth-child(2) svg{background:#edf0ff;color:#5055a1}
+.guideGrid article:nth-child(3) svg{background:#ffefdf;color:#a5532d}
+.guideGrid h3{font-size:20px;letter-spacing:-.65px;margin:21px 0 9px;font-weight:680}
+.learnFaq{display:grid;grid-template-columns:2fr 3fr;gap:30px}
+.learnFaq details{border-bottom:1px solid #dce6e1}
+.learnFaq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:620;padding:17px 0;gap:15px}
+.learnFaq summary::after{content:'+';font-size:21px;color:#00745e}
+.learnFaq details[open] summary::after{content:'−'}
+.learnFaq p{padding-bottom:20px;max-width:62ch}
+.siteEnd{padding:25px 0;border-top:1px solid #dce6e1}
+.authHero{min-height:calc(100vh - 90px)}
+.account{background:white;border-radius:22px;padding:clamp(18px,3vw,40px);border:1px solid #dce6e1;box-shadow:0 15px 40px #0e463909;justify-self:center;width:100%}
 .account{flex:1;max-width:420px;display:grid;gap:16px}
 .account h1{font-size:35px;line-height:1.1;letter-spacing:-1.6px}
 .account label{display:grid;gap:6px;font-weight:600}
@@ -47,14 +84,43 @@
 .runbox p{flex:1;min-width:180px}
 .suiteTools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .suiteTools select{min-width:0;max-width:100%}
-@media(max-width:800px){
-.hero,.features{display:grid;grid-template-columns:1fr;gap:38px}
-.preview,.account{width:100%;max-width:530px}
-.hero{padding:44px 0}
-.preview{padding:22px}
-.siteNav{gap:2px}
-.welcome .wordmark{font-size:19px}
-.welcome .dark,.welcome .plain{padding:9px 11px}
-.pitch p{font-size:16px}
-.account+.preview{display:none}
+
+@media(max-width:1040px){
+  .hero{gap:3%;grid-template-columns:46fr 54fr}
+  .heroActions button{padding-inline:14px;font-size:14px}
+  .demoRows li{gap:7px;padding-inline:6px}
+  .guideGrid article{padding:19px}
+}
+@media(max-width:850px){
+  .hero,.learnFaq,.guideGrid{grid-template-columns:minmax(0,1fr);gap:27px}
+  .hero{padding:44px 0}
+  .pitch,.demoStage{width:100%;max-width:560px;margin:auto}
+  .pitch h1{font-size:clamp(40px,10vw,68px)}
+  .authHero{min-height:auto}
+  .account+.demoStage,.navLearn{display:none}
+  .siteNav{min-height:72px;gap:4px}
+  .welcome .wordmark{font-size:20px}
+  .welcome .wordmark svg{width:30px;height:30px}
+  .siteNav button:not(.wordmark){padding:9px 12px;font-size:13px}
+  .learnBlock,.learnFaq{padding:40px 0}
+  .learnFaq h2{margin-bottom:0}
+  .guideGrid{gap:12px}
+}
+@media(max-width:490px){
+  .heroActions button{width:100%}
+  .tryGuide svg{transform:rotate(90deg)}
+  .demoStage{padding:9px;border-radius:23px}
+  .shopDemo{padding:13px;border-radius:17px}
+  .demoRows li{gap:7px;font-size:13px}
+  .demoRows li>svg{display:none}
+  .demoResult{min-width:56px;font-size:11px;gap:3px}
+  .demoResult svg{width:14px;height:14px}
+  .demoInsight{padding:14px}
+  .demoInsight strong{font-size:16px}
+  .demoInsight span{font-size:12px}
+  .demoHeader strong{font-size:16px}
+  .demoTag{font-size:10px}
+  .demoSwitch button{font-size:12px}
+  .demoTime,.seq{font-size:11px}
+  .welcome .siteNav button:not(.wordmark){padding-inline:8px}
 }

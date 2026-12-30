@@ -23,7 +23,7 @@ PROJECT = r'projects/[a-z0-9][a-z0-9_-]{0,63}'
 CYCLE = PROJECT + r'/cycles/[1-9][0-9]{0,9}'
 ROUTES = {
     'GET': (PROJECT + '/source', 'auth/me', 'runner/tests', 'health', 'projects', PROJECT + '/cycles', PROJECT + '/trends', CYCLE),
-    'POST': ('github/verify', 'imports', PROJECT + '/source/disconnect', PROJECT + '/source/run', PROJECT + '/source/watch', 'auth/signup', 'auth/login', 'auth/logout', CYCLE + '/run', 'projects', PROJECT + '/plans', CYCLE + '/cancel'),
+    'POST': ('github/verify', 'uploads', 'imports', PROJECT + '/source/disconnect', PROJECT + '/source/run', PROJECT + '/source/watch', 'auth/signup', 'auth/login', 'auth/logout', CYCLE + '/run', 'projects', PROJECT + '/plans', CYCLE + '/cancel'),
     'PUT': (CYCLE + '/results',),
 }
 
@@ -79,7 +79,7 @@ def create_app(api_port=8000, transport=None):
         body = bytearray()
         async for chunk in request.stream():
             body.extend(chunk)
-            if len(body) > (6_800_000 if path == 'imports' else 8192 if path.startswith(('auth/','github/')) else 1_000_000):
+            if len(body) > (6_800_000 if path == 'imports' else 4_100_000 if path == 'uploads' else 8192 if path.startswith(('auth/','github/')) else 1_000_000):
                 raise HTTPException(413, 'Request too large.')
         try:
             # A shared client cookie jar would mix users across browser sessions.

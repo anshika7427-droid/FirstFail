@@ -44,11 +44,11 @@ function Summary({ data, mode, rows }: { data: Detail; mode: Goal; rows: Row[] }
           <ListOrdered />
         </span>
         <div>
-          <h3>{data.status === 'cancelled' ? 'Cycle cancelled' : 'Queue ready for execution'}</h3>
+          <h3>{data.status === 'cancelled' ? 'Run cancelled' : 'Your suggested test order is ready'}</h3>
           <p>
             {data.status === 'cancelled'
-              ? 'The saved order is read-only. This cycle added no results to the history.'
-              : 'Record your results to compare this queue with previous cycles.'}
+              ? 'The saved order is read-only. This run added no results to your history.'
+              : 'Run the tests in the order below, then choose Record results to save what passed or failed.'}
           </p>
         </div>
         <div className="queueCount">
@@ -67,9 +67,9 @@ function Summary({ data, mode, rows }: { data: Detail; mode: Goal; rows: Row[] }
               ? 'Total test time'
               : mode === 'any'
                 ? 'Time to first failure'
-                : 'Time to first pass → fail'}
+                : 'Time to first new failure'}
           </h3>
-          {wait && <span className="replay">Serial replay</span>}
+          {wait && <span className="replay">In this order</span>}
         </div>
         <div className="statLine">
           {wait && at == null ? (
@@ -120,20 +120,20 @@ function Summary({ data, mode, rows }: { data: Detail; mode: Goal; rows: Row[] }
                   <span>at position {wait.position}</span>
                 </>
               ) : (
-                <>No qualifying failure. The wait is undefined.</>
+                <>{mode==='any'?'No test failed in this run.':'No previously passing test failed in this run.'}</>
               )}
             </div>
           </>
         ) : (
           <p className="historyNote">
-            Imported results have no saved queue. These tests contribute to future plans.
+            These results help FirstFail choose the order next time. No order was saved for this run.
           </p>
         )}
       </section>
       <section className="card outcomes">
         <h3>
           <ChartNoAxesColumn />
-          Test outcomes
+          Results
         </h3>
         <div className="outcomeBody">
           <div
@@ -178,19 +178,20 @@ function RowInfo({ row, mode, close }: { row: Row; mode: Goal; close: () => void
         {t && (
           <>
             <p>
-              Position <b>#{t.position}</b> in this queue.{' '}
+              Position <b>#{t.position}</b> in this order.{' '}
               {mode === 'any' ? 'Previous failures' : 'Previous passes'} come first. Within each
               group, higher scores go first.
             </p>
             {t.runs > 0 ? (
               <>
+                <p>This test failed {t.failures} out of the last {t.runs} times. It took {ms(t.estimated_ms)} last time.</p>
+                <details><summary>How is the score calculated?</summary>
                 <div className="formula">
                   ({t.failures} + 1) ÷ ({t.runs} + 2) ÷ {t.estimated_ms} ms
                 </div>
                 <p>
-                  Priority score <b>{t.priority?.toPrecision(5)}</b>. The planner smooths the recent
-                  failure rate and divides it by the previous duration. This is a ranking score.
-                </p>
+                  Priority score <b>{t.priority?.toPrecision(5)}</b>. Shorter tests that fail more often get a higher score. This is based on the last five runs of this test.
+                </p></details>
               </>
             ) : (
               <p>No history yet. New tests follow known tests in name order.</p>
@@ -216,7 +217,9 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
   const rows: Row[] = queue
     ? queue.map((t) => ({ name: t.name, item: t, outcome: results.get(t.name) }))
     : data.results.map((r) => ({ name: r.name, outcome: r }))
-  const filtered = rows.filter((r) => r.name.toLowerCase().includes(query.trim().toLowerCase()))
+  const [onlyFailed,filterFailed] = useState(false)
+  const failures=rows.filter(r=>r.outcome?.verdict===1)
+  const filtered = (onlyFailed?failures:rows).filter((r) => r.name.toLowerCase().includes(query.trim().toLowerCase()))
   const match = data.replay[mode]?.first_test
   function download() {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
@@ -226,15 +229,24 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 5000)
   }
+  const focus=rows.find(r=>r.name===match)??failures[0]
   return (
     <>
+      {data.status==='completed'&&<section className={'plainSummary '+(failures.length?'attention':'clearRun')} aria-live="polite">
+        {failures.length?<XCircle/>:<CheckCircle2/>}
+        <div><h2>{failures.length?failures.length+' of '+rows.length+' tests failed':rows.length===1?'The test passed':'All '+rows.length+' tests passed'}</h2>
+          <p>{failures.length?<>Start with <b>{focus.name}</b>. Select the test to review its history, check the cause and test again after making a fix.</>:'Every check in this run finished successfully. Run the tests again after your next change.'}</p>
+          {queue&&<p>{mode==='change'?'This view looks for a test that passed last time and now fails.':'This view looks for the first failure, even if that test failed before.'} Times below add up the tests in the order shown. 1,000 ms equals one second.</p>}
+        </div>
+      </section>}
       <Summary {...{ data, mode, rows }} />
       <section className="card order">
         <div className="row spread tableHead">
           <h2>
-            {queue ? 'Execution queue' : 'Recorded results'} <span>{rows.length}</span>
+            {queue ? 'Test order' : 'Recorded results'} <span>{rows.length}</span>
           </h2>
           <div className="row tools">
+            {!!failures.length&&<button aria-pressed={onlyFailed} onClick={()=>{filterFailed(!onlyFailed);search('')}}>{onlyFailed?'Show all tests':'Show failures only'}</button>}
             <label className="search">
               <Search />
               <input
@@ -245,7 +257,7 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
                 onChange={(e) => search(e.target.value)}
               />
             </label>
-            <button onClick={download} title="Download cycle as JSON">
+            <button onClick={download} title="Download run as JSON">
               <Download />
               Export
             </button>
@@ -260,7 +272,7 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
                 {queue && (
                   <>
                     <th>Last run</th>
-                    <th title="Number of failures among the last five appearances">Recent fails</th>
+                    <th title="Number of failures among the last five appearances">Past failures</th>
                     <th>Estimate</th>
                   </>
                 )}
@@ -337,7 +349,7 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
             {filtered.length} of {rows.length} tests
           </span>
           <span>
-            {queue ? 'Select a test to see its ranking details.' : 'Results listed by name.'}
+            {queue ? 'Select a test to see why it appears here.' : 'Results listed by name.'}
           </span>
         </div>
       </section>

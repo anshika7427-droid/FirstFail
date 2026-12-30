@@ -1,7 +1,7 @@
 import { browserMode, browserRequest } from './browser'
 export type Goal = 'any' | 'change'
 export const goals: Goal[] = ['any', 'change']
-export const goalLabel = (mode: Goal) => (mode === 'any' ? 'Any failure' : 'Pass → fail')
+export const goalLabel = (mode: Goal) => (mode === 'any' ? 'Any failure' : 'New failures')
 export type Health = { database: string; strategy: string; status: string }
 export type Summary = {
   cycle: number

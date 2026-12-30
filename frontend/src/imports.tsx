@@ -1,5 +1,5 @@
-﻿import { useEffect, useState } from 'react'
-import { Github, FolderUp, Play, LoaderCircle, Archive, Plus } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowRight, FlaskConical, ClipboardList, Github, FolderUp, Play, LoaderCircle, Archive, Plus } from 'lucide-react'
 import { api, url, type Project } from './api'
 import { Modal, type Reload } from './forms'
 
@@ -31,7 +31,8 @@ async function upload(file:File){
   return {ticket}
 }
 
-export function ImportPanel({slug,projects,reload,pending,cycle}:{
+export function ImportPanel({slug,projects,reload,pending,cycle,sample,manualProject}:{
+  sample:()=>void; manualProject:()=>void
   slug:string; projects:Project[]; reload:Reload; pending:boolean; cycle?:number
 }) {
   const [access,setAccess]=useState<GithubAccess|null>(null)
@@ -95,7 +96,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
   },[open,git,manual])
   useEffect(()=>{
     const state=new URLSearchParams(location.search).get('github')
-    if(state==='installed'||state==='connected'){
+    if(cloud && (state==='installed'||state==='connected')){
       window.history.replaceState(null,'',location.pathname)
       start(true)
     }
@@ -111,14 +112,35 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
     finally{wait(false)}
   }
   const exists=projects.some(p=>p.slug===name)
-  const warning=error&&<div className="importWarning" role="alert">{error}</div>
+  const warning=error&&<div className="importWarning" role="alert">{error}
+    {error.includes('No test files')&&<p>Include a test file such as test_login.py or cart.test.js and try again.</p>}
+    {error.includes('GitHub')&&git&&!manual&&<button type="button" onClick={()=>location.assign('/api/github/link')}>Reconnect GitHub</button>}
+  </div>
   return <>
-    <section className="sourcePanel card">
+    {!slug?<section className="startHere">
+      <div className="eyebrow">Getting started</div>
+      <h1>What would you like to test?</h1>
+      <p>FirstFail runs checks already written in your project. It shows what passed, what failed and where to look first.</p>
+      <div className="startPaths">
+        <button onClick={sample}><FlaskConical/><strong>Try a sample</strong>
+          <span>Explore a shop with six example runs. No files or coding needed.</span>
+          <b>See example results <ArrowRight/></b></button>
+        <button onClick={()=>start(false)}><FolderUp/><strong>Upload a ZIP</strong>
+          <span>Choose a compressed project folder from your computer. We’ll find its tests and run them.</span>
+          <b>Choose files <ArrowRight/></b></button>
+        <button onClick={()=>start(true)}><Github/><strong>Connect GitHub</strong>
+          <span>{cloud?'Pick a project stored on GitHub. Each time you push a change, FirstFail checks it again.':'Enter a GitHub project address to run its tests here.'}</span>
+          <b>Choose a repository <ArrowRight/></b></button>
+      </div>
+      <div className="manualStart"><ClipboardList/><div><strong>Already running tests yourself?</strong>
+        <p>Type in test names and results to work out which checks to run first next time.</p></div>
+        <button onClick={manualProject}>Create a manual project</button></div>
+    </section>:<section className="sourcePanel card">
       <div className="sourceBar">
         <div className="sourceTitle">
           {source?.repo?<Github/>:source?<Archive/>:<FolderUp/>}
-          <div><b>{source?.repo || (source?'Uploaded project':'Bring your own project')}</b>
-            <p>{source? ('Last run · Cycle '+source.cycle+(source.repo?' · '+source.revision.slice(0,7):'')):'Run Python, JavaScript and TypeScript tests automatically.'}</p>
+          <div><b>{source?.repo || (source?'Uploaded project':'Want FirstFail to run your tests?')}</b>
+            <p>{source? ('Last run · #'+source.cycle+(source.repo?' · '+source.revision.slice(0,7):'')):'Connect code with Python, JavaScript or TypeScript tests.'}</p>
           </div>
         </div>
         {source && <button className="primary" disabled={busy||pending} onClick={()=>run(async()=>{
@@ -131,8 +153,9 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
         </>}
       </div>
       {source?.authenticated&&<small>Connected with an encrypted GitHub token</small>}
+      {pending&&source&&<p>Finish or cancel the open run before starting another one.</p>}
       {source&&<button className="link" disabled={busy} onClick={()=>{
-        if(window.confirm('Remove the saved source and any GitHub token? Completed cycles will stay available.'))
+        if(window.confirm('Remove the saved source and any GitHub token? Past results will stay available.'))
           void run(async()=>{await api(path+'/disconnect',{});setSecret('');setSource(null)})
       }}>Disconnect source</button>}
       {source?.repo&&<label className="agree"><input type="checkbox" checked={source.auto} disabled={busy}
@@ -143,7 +166,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
         <strong>{source.auto?'GitHub push tests enabled':'GitHub push tests paused'}</strong>
         <p>{source.webhook?.state?'Latest push '+source.webhook.revision.slice(0,8)+' / '+source.webhook.state:'GitHub App connected. No manual webhook required.'}</p>
       </div>}
-      {cloud&&source?.repo&&!source.managed&&<div className="pushSetup">
+      {cloud&&source?.repo&&!source.managed&&<details className="pushSetup"><summary>Set up automatic tests when this page is closed</summary>
         <strong>Run on every branch push</strong>
         <p>{source.webhook?.confirmed?'Webhook connected. Tests run even when FirstFail is closed.':
           'Configure a GitHub webhook once to run tests even when FirstFail is closed.'}</p>
@@ -161,14 +184,16 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
         </div>}
         {source.webhook?.state==='failed'&&<p>Open GitHub webhook settings and redeliver the failed push to retry.</p>}
         {source.webhook&&<small>Disabling runs or replacing the source invalidates this webhook. Remove it in GitHub too.</small>}
-      </div>}
+      </details>}
       {source&&source.cycle!==cycle&&<button className="link" onClick={()=>reload(slug,source.cycle)}>View latest imported run</button>}
+      {source&&cycle===source.cycle&&Object.keys(source.failures).length>0&&<p>Open a failed test below to read the error from your code or test setup.</p>}
       {source&&cycle===source.cycle&&Object.entries(source.failures).map(([id,message])=>
         <details key={id}><summary>{id} · Failure details</summary><pre>{message||'Test failed'}</pre></details>)}
       {source?.error&&<div className="importWarning">{source.error}</div>}
+      {!open&&busy&&<p role="status">Updating your project. Keep this page open while FirstFail works.</p>}
       {!open&&warning}
-    </section>
-    {open&&<Modal title="Import and run" busy={busy} close={()=>{show(false);fail('')}}>
+    </section>}
+    {open&&<Modal title="Add a project and run its tests"  busy={busy} close={()=>{show(false);fail('')}}>
       <form onInput={()=>verify('')} onSubmit={e=>{
         e.preventDefault()
         const values=new FormData(e.currentTarget)
@@ -185,6 +210,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
         })
       }}>
         <div className="formBody importBody">
+          <p>{git?'A repository is a project stored on GitHub. Choose the one you want to test.':'Choose a ZIP containing your code and tests. FirstFail will look for test files, install supported packages and run the checks in isolation.'}</p>
           <div className="switch">
             <button type="button" disabled={busy} aria-pressed={!git} onClick={()=>{verify('');selectGit(false)}}><FolderUp/>ZIP file</button>
             <button type="button" disabled={busy} aria-pressed={git} onClick={()=>selectGit(true)}><Github/>GitHub</button>
@@ -194,7 +220,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
           {git&&!manual?<div className="pushSetup">
             {loading&&<p>Loading repositories...</p>}
             {access?.linked?<><strong>Signed in as @{access.login}</strong>
-              <p>Choose which repositories FirstFail can read. GitHub sends push events automatically.</p>
+              <p>Give FirstFail read access only to the projects you want to test. Saving changes to GitHub will start another run automatically.</p>
               <button type="button" disabled={busy} onClick={()=>location.assign(access.install)}>
                 {repos.length?'Manage repository access':'Grant repository access'}</button>
               {!!repos.length&&<label>Repository<select required disabled={busy} value={selected?.id||''}
@@ -232,10 +258,13 @@ export function ImportPanel({slug,projects,reload,pending,cycle}:{
           </>}
           <label>Project name<input value={name} required disabled={busy} placeholder="my-project" pattern="[a-z0-9][a-z0-9_\-]{0,63}" onChange={e=>setName(e.target.value)}/></label>
           {exists&&<label className="agree"><input type="checkbox" required key={name}/>Replace this project's source and keep its cycle history</label>}
-          <label>Run order<select name="mode" disabled={busy}><option value="any">Any failure</option><option value="change">Pass to fail</option></select></label>
+          <small>Choose a short name with lowercase letters, numbers, hyphens or underscores. Start with a letter or number.</small>
+          <label>Check first<select name="mode" disabled={busy}><option value="any">Any failure</option><option value="change">New failures</option></select></label>
           {git&&manual&&<label className="agree"><input type="checkbox" name="auto" defaultChecked disabled={busy}/>Check the default branch while open. Set up push tests after import for background runs.</label>}
-          <p>Use test_*.py, *.test.js or *.test.ts files. FirstFail installs Python wheels from requirements.txt and test or dev requirements files, plus npm packages from package.json before running tests offline. Dependency and Node projects report one result per test file.</p>
+          <small>Any failure checks previous failures first. Choose New failures to check tests that used to pass. The first run starts in name order.</small>
+          <details className="fileAdvice"><summary>Which files can FirstFail run?</summary><p>Include Python tests such as test_login.py or JavaScript and TypeScript tests such as cart.test.js and cart.test.ts. A project with no tests cannot run.</p><p>FirstFail installs supported packages from requirements.txt and package.json. Online results group checks by file. Tests run without internet access.</p></details>
           {!git&&<p>Remove secrets before uploading. FirstFail stores your ZIP for reruns.</p>}
+          {busy&&!checking&&<div className="runNotice" role="status"><LoaderCircle className="spin"/>Checking your project and running tests. Keep this window open until the results appear.</div>}
           {warning}
         </div>
         <footer><button type="button" disabled={busy} onClick={()=>{show(false);fail('')}}>Cancel</button>
