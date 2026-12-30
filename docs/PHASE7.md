@@ -4,18 +4,18 @@ FirstFail can now store a project’s test history, generate a queue before a cy
 
 ## 1. Install from PowerShell
 
-Extract the contents of the Phase 7 ZIP into your existing FirstFail folder. Place phase7.py, requirements-phase7.txt and the firstfail_api folder beside prioritize.py. Merge the tests folder. Keep the phase5_example folder from Phase 5. No earlier files are replaced.
+Run these commands from the repository root with the frontend built.
 
 Run these commands with your virtual environment active.
 
 ```powershell
 Set-Location D:\FirstFail
-Get-Item .\phase7.py, .\prioritize.py, .\firstfail_api\main.py
-python -m pip install -r .\requirements-phase7.txt
+Get-Item .\tools\database.py, .\research\prioritize.py, .\firstfail_api\main.py
+python -m pip install -r .\requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-Expect 75 tests across all seven phases. The default tests use temporary SQLite files. If you extracted all previous phases into a new folder, run `python phase2.py` once before the full tests to create the Phase 2 feature table. To check just the 16 backend tests, run `python -m unittest discover -s tests -p test_phase7.py -v`.
+The default tests use temporary SQLite files. If you extracted all previous phases into a new folder, run `python research/phase2.py` once before the full tests to create the Phase 2 feature table. To check just the 16 backend tests, run `python -m unittest discover -s tests -p test_phase7.py -v`.
 
 ## 2. Choose a database
 
@@ -24,9 +24,9 @@ Expect 75 tests across all seven phases. The default tests use temporary SQLite 
 Use this path if a local PostgreSQL server is installed and running. The commands assume 127.0.0.1, port 5432 and the PostgreSQL user postgres. If your server uses other settings, append `--pg-user your_role --pg-port 5433` with your values to each command.
 
 ```powershell
-python .\phase7.py init-postgres
-python .\phase7.py demo --postgres
-python .\phase7.py serve --postgres
+python -m tools.database init-postgres
+python -m tools.database demo --postgres
+python -m tools.database serve --postgres
 ```
 
 The first command connects to the postgres maintenance database. It creates a database named firstfail only if missing. The role needs permission to create that database, or you can have it created separately and skip the first command. Use a dedicated development database. Starting the app creates the three FirstFail tables there if missing.
@@ -38,8 +38,8 @@ Each command asks for the PostgreSQL role's password. Enter it in the terminal. 
 No database service is required. With FIRSTFAIL_DATABASE_URL unset, run these two commands.
 
 ```powershell
-python .\phase7.py demo
-python .\phase7.py serve
+python -m tools.database demo
+python -m tools.database serve
 ```
 
 The first command runs the API inside the Python process. It creates a sample project, exercises the routes, prints the results and exits. The second starts the actual HTTP server. SQLite data persists in firstfail_api/.local/firstfail.db. The two databases have separate data. Use the same database choice for both commands.

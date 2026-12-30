@@ -4,8 +4,10 @@
 **/node_modules
 **/__pycache__
 firstfail_api/.local
-reports
-data
+research
+tools
+examples
+docs
 deploy
 tests
 *.zip

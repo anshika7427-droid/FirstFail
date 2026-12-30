@@ -7,7 +7,7 @@ from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from firstfail_api import toolchain, imports, limits
 from firstfail_api.main import create_app
-from phase8 import create_app as dashboard
+from tools.gateway import create_app as dashboard
 
 
 class HostedGuards(TestCase):
@@ -69,7 +69,7 @@ class HostedGuards(TestCase):
             self.assertEqual(fetch.call_count,1)
             self.assertNotIn(token,result.text)
         responses=[json.dumps(dict(private=True,full_name='team/demo',visibility='private')).encode(),
-                   json.dumps(dict(sha='b'*40)).encode(),Path('example-project.zip').read_bytes()]
+                   json.dumps(dict(sha='b'*40)).encode(),(Path(__file__).resolve().parents[1]/'examples'/'example-project.zip').read_bytes()]
         with patch('firstfail_api.imports.github',side_effect=responses) as fetch:
             result=self.client.post('/github/verify',json=data)
             self.assertEqual(result.json(),dict(private=True,repo='team/demo',revision='b'*40))

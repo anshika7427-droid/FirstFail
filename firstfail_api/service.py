@@ -70,7 +70,7 @@ def build_queue(db, slug, request):
                                   -(t['priority'] or 0), t['estimated_ms'] or 0, t['name']))
         return [dict(item,position=i) for i,item in enumerate(queue,1)]
     import pandas as pd
-    import prioritize
+    from research import prioritize
     history = pd.DataFrame(rows, columns=['Cycle', 'Name', 'Duration', 'Verdict'])
     names = pd.DataFrame({'Name': request.tests})
     inputs = prioritize.make_inputs(history, names, request.cycle)

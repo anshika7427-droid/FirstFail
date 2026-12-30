@@ -1,4 +1,20 @@
-# Deploying FirstFail with a separate execution host
+# FirstFail deployment
+
+## Vercel production
+
+Vercel builds the React app from frontend and routes /api requests through api/server.py. The production database is PostgreSQL. Keep the existing database connection and credential encryption key stable across releases. The local tools and frozen research assets are excluded from Vercel builds.
+
+After a deployment, verify /api/health, /api/auth/providers and /api/github/status. Check sign-in with an existing account and test recovery with a dedicated verified address. Never log tokens or email links.
+
+### Google sign-in and recovery emails
+
+Create a Google OAuth web client with the exact production JavaScript origin. Set FIRSTFAIL_GOOGLE_CLIENT_ID in production. Google Identity Services supplies a signed ID token. The API verifies the Google subject and reuses the existing PostgreSQL account key. Matching addresses never merge workspaces.
+
+For transactional email configure FIRSTFAIL_BREVO_KEY as a server-only secret and FIRSTFAIL_MAIL_FROM as a verified Brevo sender. Restrict the key to transactional email only. Record its expiry and rotate before it expires or after 90 days of inactivity. Disable link tracking for recovery messages. Redeploy after changing settings. Google and email operate independently.
+
+Existing password hashes, verified addresses, sessions and backup codes stay in PostgreSQL. Request a fresh link after migration. Each new link expires after 30 minutes and works once. To verify delivery, enable recovery using a test account and its current password, sign out, then reset by email. Check that the previous password, prior sessions and used link stop working.
+
+## Optional Linux deployment with a separate execution host
 
 The Windows launcher remains local. The hosted application expects a Linux web server with PostgreSQL and Nginx plus a separate x86-64 or ARM64 Linux execution host running Bubblewrap 0.11+, cgroup v2 and a systemd user manager. It refuses local execution when FIRSTFAIL_ORIGIN is set. Run the app as a dedicated unprivileged account without sudo or container socket access. Use a clean VM with no unrelated data in /usr. Keep ports 8000, 5173 and PostgreSQL private. Expose only the HTTPS proxy and the HTTP redirect. Use a controlled pilot before onboarding users.
 
@@ -23,8 +39,8 @@ Set FIRSTFAIL_RUNNER_HOST in service.env to the runner's private hostname or IP.
 
 ```sh
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements-phase7.txt
-.venv/bin/python install_wasi.py
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m tools.install_wasi
 (cd frontend && npm ci && npm run build)
 .venv/bin/python -m unittest discover -s tests
 install -d -m 700 ~/.config/firstfail ~/.config/systemd/user
@@ -33,7 +49,7 @@ install -m 600 deploy/firstfail.service ~/.config/systemd/user/
 
 3. In ~/.config/firstfail/service.env (mode 600), provide FIRSTFAIL_ORIGIN=https://your-domain, FIRSTFAIL_DATABASE_URL=postgresql+psycopg://user:password@host/database and FIRSTFAIL_TOKEN_KEY. Generate the latter once with `.venv/bin/python -c "from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())"`. Store its backup separately from the database. Keep the same key on restarts. URL-encode database credentials. Never commit these values.
 4. Have the administrator enable lingering for the service user with loginctl enable-linger. From the user's login session run `systemctl --user daemon-reload` and `systemctl --user enable --now firstfail`. Check `journalctl --user -u firstfail`. Application startup creates missing tables. Do not launch multiple instances against the same database, as each runs a scheduler.
-5. Substitute the domain and certificate paths in nginx.conf, install in Nginx's http context, validate with nginx -t and reload Nginx. Check that /api/health returns postgresql, anonymous /api/projects returns 401 and /api/runner/tests returns 403. Verify signup and logout, upload multi-language-example.zip, check the three results, then verify a private repository using a scoped test token, commit and disconnect.
+5. Substitute the domain and certificate paths in nginx.conf, install in Nginx's http context, validate with nginx -t and reload Nginx. Check that /api/health returns postgresql, anonymous /api/projects returns 401 and /api/runner/tests returns 403. Verify signup and logout, upload examples/multi-language-example.zip, check the three results, then verify a private repository using a scoped test token, commit and disconnect.
 
 ## Operations and limits
 
@@ -41,13 +57,3 @@ install -m 600 deploy/firstfail.service ~/.config/systemd/user/
 - To roll back, stop the service, restore the previous release with its dependencies and frontend build, then restart. Restore the previous database backup into a new database if needed and point the service at it. Retain the matching token encryption key.
 - Hosted accounts support 10 projects. There is no application cap on runs per hour or runs per project. Each signed push is recorded before dispatch. A per-project lease prevents concurrent push runs. New deliveries and a daily Vercel wake-up retry overdue work. Free provider capacity, webhook delivery, repository permissions and valid tests are still required. Disconnecting a source removes its queued deliveries and preserves test history. Save the single-use recovery code separately. Addresses used for login are not automatically trusted for recovery.
 - This configuration uses Linux namespaces on a shared kernel. Before accepting untrusted public tenants, put runners in separate disposable VMs, add a durable job queue, byte-level storage accounting and abuse monitoring, and conduct a security review and load test. The templates alone do not provision a domain, TLS, monitoring or backups.
-
-
-
-### Optional Google sign-in and recovery emails
-
-Create a Google OAuth web client with the exact production JavaScript origin. Set FIRSTFAIL_GOOGLE_CLIENT_ID in production. Google Identity Services supplies a signed ID token. The API verifies the Google subject and reuses the existing PostgreSQL account key. Matching addresses never merge workspaces.
-
-For transactional email configure FIRSTFAIL_BREVO_KEY as a server-only secret and FIRSTFAIL_MAIL_FROM as a verified Brevo sender. Restrict the key to transactional email only. Record its expiry and rotate before it expires or after 90 days of inactivity. Disable link tracking for recovery messages. Redeploy after changing settings. Google and email operate independently.
-
-Existing password hashes, verified addresses, sessions and backup codes stay in PostgreSQL. Request a fresh link after migration. Each new link expires after 30 minutes and works once. To verify delivery, enable recovery using a test account and its current password, sign out, then reset by email. Check that the previous password, prior sessions and used link stop working.

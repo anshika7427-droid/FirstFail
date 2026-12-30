@@ -1,8 +1,8 @@
 import {GoogleButton} from './google'
-import { browserMode } from './browser'
+import { browserMode } from '../services/browser'
 import {useEffect, useState, type ReactNode} from 'react'
 import {Store, UserRound, ShoppingCart, CreditCard, Timer, ListOrdered, FolderUp, Github, ArrowRight, CheckCircle2, CircleX, ChartNoAxesCombined, ArrowLeft, Eye, EyeOff} from 'lucide-react'
-import {api} from './api'
+import {api} from '../services/api'
 import {readLink} from './mail'
 import './welcome.css'
 

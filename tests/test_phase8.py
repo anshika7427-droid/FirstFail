@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import URL
 
 from firstfail_api.main import create_app as backend
-from phase8 import create_app as dashboard
+from tools.gateway import create_app as dashboard
 
 
 class DashboardTests(unittest.TestCase):

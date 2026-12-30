@@ -14,7 +14,7 @@ import uvicorn
 
 from firstfail_api.main import create_app
 
-SAMPLE = Path(__file__).resolve().parent / 'phase5_example'
+SAMPLE = Path(__file__).resolve().parents[1] / 'research' / 'phase5_example'
 
 
 def pg_url(user, port):

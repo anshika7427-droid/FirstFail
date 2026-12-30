@@ -11,7 +11,7 @@ from firstfail_api.main import create_app
 from firstfail_api import imports
 from firstfail_api.credentials import Credential
 from firstfail_api.database import transaction
-from phase8 import create_app as gateway
+from tools.gateway import create_app as gateway
 
 
 class Production(unittest.TestCase):
@@ -22,7 +22,7 @@ class Production(unittest.TestCase):
                 engine = monitor.call_args.args[0]
                 c.post('/auth/signup',json=dict(username='tester',password='private-test-only')).raise_for_status()
                 self.assertNotIn(token,c.post('/imports',json=dict(token=token)).text)
-                with patch.object(imports,'latest',return_value='a'*40) as head, patch.object(imports,'github',return_value=Path('example-project.zip').read_bytes()) as get, patch.object(imports,'guest',side_effect=[['test'],[dict(name='test',duration_ms=1,verdict=0)]]):
+                with patch.object(imports,'latest',return_value='a'*40) as head, patch.object(imports,'github',return_value=(Path(__file__).resolve().parents[1]/'examples'/'example-project.zip').read_bytes()) as get, patch.object(imports,'guest',side_effect=[['test'],[dict(name='test',duration_ms=1,verdict=0)]]):
                     response=c.post('/imports',json=dict(repo='owner/private',slug='test',token=token,auto=True))
                     self.assertEqual(response.status_code,200,response.text)
                     self.assertEqual(get.call_args.args[1],token)

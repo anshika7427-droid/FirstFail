@@ -1,4 +1,8 @@
 @echo off
 cd /d "%~dp0"
-".venv\Scripts\python.exe" launch.py
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" -m tools.launch
+) else (
+    python -m tools.launch
+)
 if errorlevel 1 pause

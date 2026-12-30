@@ -36,7 +36,7 @@ class CloudTests(TestCase):
         rev = 'a'*40
         repo = 'owner/repo'
         self.enterContext(patch.object(imports,'latest',return_value='b'*40))
-        get = self.enterContext(patch.object(imports,'github',return_value=Path('example-project.zip').read_bytes()))
+        get = self.enterContext(patch.object(imports,'github',return_value=(Path(__file__).resolve().parents[1]/'examples'/'example-project.zip').read_bytes()))
         self.enterContext(patch.object(imports,'guest',side_effect=[['test'],[dict(name='test',duration_ms=1,verdict=0)]]*2))
         self.c.post('/imports',json=dict(slug='demo',repo=repo)).raise_for_status()
         path = '/projects/demo/source'
@@ -81,7 +81,7 @@ class CloudTests(TestCase):
         from fastapi import HTTPException
         repo='owner/repo'
         self.enterContext(patch.object(imports,'latest',return_value='b'*40))
-        self.enterContext(patch.object(imports,'github',return_value=Path('example-project.zip').read_bytes()))
+        self.enterContext(patch.object(imports,'github',return_value=(Path(__file__).resolve().parents[1]/'examples'/'example-project.zip').read_bytes()))
         self.enterContext(patch.object(imports,'guest',side_effect=[['test'],[dict(name='test',duration_ms=1,verdict=0)]]*17))
         self.c.post('/imports',json=dict(slug='demo',repo=repo)).raise_for_status()
         key=self.c.post('/projects/demo/source/webhook').json()['secret'].encode()

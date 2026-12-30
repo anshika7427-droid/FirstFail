@@ -23,11 +23,14 @@ def flatten(suite):
 
 def worker(names):
     sys.path.insert(0, str(ROOT))
-    loader = unittest.TestLoader()
-    cases = {case.id(): case for case in flatten(
-        loader.discover(str(ROOT / 'tests'), pattern='test_phase[1-8].py'))}
-    if loader.errors:
-        raise RuntimeError('Discovery failed')
+    sys.path.insert(0, str(ROOT / 'research'))
+    cases = {}
+    for directory in (ROOT / 'research' / 'tests', ROOT / 'tests'):
+        loader = unittest.TestLoader()
+        suite = loader.discover(str(directory), pattern='test_phase[1-8].py')
+        if loader.errors:
+            raise RuntimeError('Discovery failed')
+        cases.update((case.id(), case) for case in flatten(suite))
     if names is None:
         return list(cases)
     if not set(names).issubset(cases):

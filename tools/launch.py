@@ -12,9 +12,9 @@ import psycopg
 import uvicorn
 from sqlalchemy import URL
 from firstfail_api.main import create_app
-import phase8
+from tools import gateway
 
-home = Path(__file__).resolve().parent / 'firstfail_api' / '.local'
+home = Path(__file__).resolve().parents[1] / 'firstfail_api' / '.local'
 data = home / 'pgdata'
 key = home / 'pg.secret'
 port = 55432
@@ -81,7 +81,7 @@ if __name__ == '__main__':
             if not worker.is_alive():
                 sys.exit('API failed to start. Check port 8000 and PostgreSQL.')
             time.sleep(.1)
-        uvicorn.run(phase8.create_app(), host='127.0.0.1', port=5173)
+        uvicorn.run(gateway.create_app(), host='127.0.0.1', port=5173)
     finally:
         server.should_exit = True
         worker.join(timeout=5)

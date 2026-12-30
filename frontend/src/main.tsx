@@ -1,4 +1,4 @@
-import { browserMode } from './browser'
+import { browserMode } from './services/browser'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -36,13 +36,13 @@ import {
   type Summary,
   type Detail,
   type Health,
-} from './api'
-import { Modal, Form, type Action, type Reload } from './forms'
-import { Overview } from './overview'
+} from './services/api'
+import { Modal, Form, type Action, type Reload } from './workspace/forms'
+import { Overview } from './workspace/overview'
 import './style.css'
-import { ImportPanel } from './imports'
-import { EnableMail } from './mail'
-import { Welcome, Backup } from './welcome'
+import { ImportPanel } from './workspace/imports'
+import { EnableMail } from './auth/mail'
+import { Welcome, Backup } from './auth/welcome'
 import { Play, LogOut, CircleHelp, House, KeyRound } from 'lucide-react'
 
 const statusIcon = { completed: CheckCircle2, planned: CircleDashed, cancelled: Ban }

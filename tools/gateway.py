@@ -18,7 +18,7 @@ mimetypes.add_type('text/javascript', '.js')
 mimetypes.add_type('text/css', '.css')
 mimetypes.add_type('font/woff2', '.woff2')
 
-DIST = Path(__file__).resolve().parent / 'frontend' / 'dist'
+DIST = Path(__file__).resolve().parents[1] / 'frontend' / 'dist'
 PROJECT = r'projects/[a-z0-9][a-z0-9_-]{0,63}'
 CYCLE = PROJECT + r'/cycles/[1-9][0-9]{0,9}'
 ROUTES = {

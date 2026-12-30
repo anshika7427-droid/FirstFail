@@ -14,7 +14,7 @@ from sqlalchemy import URL
 
 from firstfail_api.database import database_url
 from firstfail_api.main import create_app
-import phase7
+from tools import database
 
 
 def item(name, verdict=0, duration=10):
@@ -67,7 +67,7 @@ class BackendTests(unittest.TestCase):
 
     def test_demo_queues_and_replayed_times(self):
         with redirect_stdout(io.StringIO()):
-            slug = phase7.demo(self.api)
+            slug = database.demo(self.api)
         cycle = self.api.get('/projects/' + slug + '/cycles/6').json()
         self.assertEqual(cycle['status'], 'completed')
         self.assertEqual([x['name'] for x in cycle['plans']['any']],

@@ -4,20 +4,20 @@ The dashboard uses your existing Phase 7 API and its database. It runs on your l
 
 ## 1. Open the dashboard on Windows
 
-Extract the **contents** of this ZIP into D:\FirstFail. Put phase8.py and the frontend folder next to phase7.py. Merge the tests folder. Keep frontend/dist intact.
+Run these commands from the repository root with the frontend built.
 
 **Terminal 1** runs the API. If [health](http://127.0.0.1:8000/health) already shows ok, postgresql and recent5, leave that terminal running. Otherwise, use the following commands and enter your PostgreSQL password at the hidden prompt.
 
 ```powershell
 Set-Location D:\FirstFail
-.\.venv\Scripts\python.exe .\phase7.py serve --postgres
+.\.venv\Scripts\python.exe -m tools.database serve --postgres
 ```
 
 **Terminal 2** runs the dashboard. In VS Code, click the plus button in the terminal panel to open a new PowerShell terminal. The explicit Python path uses the same virtual environment without activating it again.
 
 ```powershell
 Set-Location D:\FirstFail
-.\.venv\Scripts\python.exe .\phase8.py
+.\.venv\Scripts\python.exe -m tools.gateway
 ```
 
 Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Keep both terminals open. Stop each with Ctrl+C when finished. Your saved projects remain in the Phase 7 database.
@@ -59,11 +59,11 @@ The browser calls /api on the dashboard port. The Python launcher forwards only 
 
 | File | Role |
 | --- | --- |
-| phase8.py | Serves the compiled dashboard and forwards requests to the local API |
-| frontend/src/api.ts | Typed requests, pagination and the optional example project |
+| tools/gateway.py | Serves the compiled dashboard and forwards requests to the local API |
+| frontend/src/services/api.ts | Typed requests, pagination and the optional example project |
 | frontend/src/main.tsx | Project selection, cycle history, status and refresh |
-| frontend/src/forms.tsx | Planning, adding a second queue, results and confirmation |
-| frontend/src/overview.tsx | Replay, test outcomes, filtering, ranking details and export |
+| frontend/src/workspace/forms.tsx | Planning, adding a second queue, results and confirmation |
+| frontend/src/workspace/overview.tsx | Replay, test outcomes, filtering, ranking details and export |
 | frontend/src/style.css | Responsive layout and locally packaged fonts |
 | tests/test_phase8.py | Asset serving, database-backed lifecycle and error handling |
 
@@ -94,10 +94,9 @@ npm run build
 
 ## Troubleshooting
 
-- **Missing file** — Use `Get-ChildItem D:\FirstFail -Recurse -Filter phase8.py` to check for a nested ZIP folder. The launcher and frontend folder must be in the project root.
-- **Missing package** — Use `.\.venv\Scripts\python.exe -m pip install -r requirements-phase7.txt` from the project root.
+- **Missing package** — Use `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` from the project root.
 - **Connection interrupted** — Check [API health](http://127.0.0.1:8000/health) and the Phase 7 terminal. Restore the server, click Retry and check saved history before resubmitting.
-- **Port conflict** — For an API on 8001 and dashboard on 5174, run `.\.venv\Scripts\python.exe .\phase8.py --api-port 8001 --port 5174` and visit [http://127.0.0.1:5174](http://127.0.0.1:5174).
+- **Port conflict** — For an API on 8001 and dashboard on 5174, run `.\.venv\Scripts\python.exe -m tools.gateway --api-port 8001 --port 5174` and visit [http://127.0.0.1:5174](http://127.0.0.1:5174).
 - **Open the URL** — Opening frontend/dist/index.html directly from File Explorer will not connect to the API.
 
 This build is for local development. It binds to 127.0.0.1 and has no account authentication. Keep the servers private. The sample project uses multiple API requests, so a loss of connection during sample creation may leave a partial sample. A retry creates a new sample project.

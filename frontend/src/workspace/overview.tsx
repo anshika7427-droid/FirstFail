@@ -12,7 +12,7 @@ import {
   Info,
   ChartNoAxesColumn,
 } from 'lucide-react'
-import { type Detail, type Goal, type Test, type Outcome } from './api'
+import { type Detail, type Goal, type Test, type Outcome } from '../services/api'
 import { Modal } from './forms'
 
 const fmt = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 })

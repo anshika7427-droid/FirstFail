@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, FlaskConical, ClipboardList, Github, FolderUp, Play, LoaderCircle, Archive, Plus } from 'lucide-react'
-import { api, url, type Project } from './api'
+import { api, url, type Project } from '../services/api'
 import { Modal, type Reload } from './forms'
 
 type Repo = {repo:string;id:string;installation:string;page:number;private:boolean}

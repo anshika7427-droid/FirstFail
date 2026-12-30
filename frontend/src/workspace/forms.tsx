@@ -11,7 +11,7 @@ import {
   loadSample,
   type Goal,
   type Detail,
-} from './api'
+} from '../services/api'
 
 export type Action = 'project' | 'plan' | 'complete' | 'cancel' | 'sample' | 'alternate'
 export type Reload = (s?: string, c?: number, g?: Goal) => Promise<void>

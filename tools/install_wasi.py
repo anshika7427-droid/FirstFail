@@ -3,7 +3,7 @@ import hashlib
 import urllib.request
 import zipfile
 
-ROOT = Path(__file__).resolve().parent / 'firstfail_api' / '.local'
+ROOT = Path(__file__).resolve().parents[1] / 'firstfail_api' / '.local'
 URL = 'https://github.com/brettcannon/cpython-wasi-build/releases/download/v3.15.3/python-3.15.3-wasi_sdk-33.zip'
 DIGEST = '5c16423350e8ea3fc91d197ba17a3bff79e3ff17e4378c8e47f8f69be277ae09'
 
