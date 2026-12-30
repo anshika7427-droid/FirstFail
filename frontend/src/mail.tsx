@@ -15,7 +15,7 @@ export function EnableMail(){
   }}>
     <div className="formBody helpText">
       <h3>Recover by email</h3>
-      {sent?<p role="status">Open the email within 30 minutes and confirm your current password on FirstFail to finish setup.</p>:<>
+      {sent?<p role="status">Open the FirstFail sign-in link within 30 minutes and confirm your current password on FirstFail to finish setup.</p>:<>
         <p>Verify your address now so you can reset your password if you forget it. If you registered by email, use that address.</p>
         <label>Email address<input type="email" name="email" autoComplete="email" required maxLength={254}/></label>
         <button disabled={busy}>{busy?'Sending…':'Send verification email'}</button>
@@ -26,13 +26,17 @@ export function EnableMail(){
 }
 
 export function readLink(){
-  const q=new URLSearchParams(location.search)
-  if(q.get('mode')!=='resetPassword')return null
-  const code=q.get('oobCode')
+  const outer=new URLSearchParams(location.search)
+  if(outer.get('mode')!=='signIn'&&!outer.has('mail'))return null
   try{
-    const next=new URL(q.get('continueUrl')||'')
-    if(next.origin===location.origin&&next.pathname==='/'&&code&&next.searchParams.get('ticket')){
-      return {code,ticket:next.searchParams.get('ticket'),setup:next.searchParams.get('mail')==='enable'}
+    const inner=new URL(outer.get('link')||location.href)
+    const q=inner.searchParams
+    const next=new URL(q.get('continueUrl')||location.href)
+    const code=q.get('oobCode')
+    const ticket=next.searchParams.get('ticket')||outer.get('ticket')
+    const mode=next.searchParams.get('mail')||outer.get('mail')
+    if(next.origin===location.origin&&next.pathname==='/'&&code&&ticket&&q.get('mode')==='signIn'&&(mode==='enable'||mode==='reset')){
+      return {code,ticket,setup:mode==='enable'}
     }
   }catch{/* Ignore malformed continuation URLs. */}
   return {code:'',ticket:'',setup:false}

@@ -40,7 +40,7 @@ class Address(BaseModel):
     email: str = Field(min_length=5, max_length=254)
 
 
-class Confirm(accounts.Password):
+class Confirm(accounts.Password, Address):
     ticket: str = Field(min_length=30, max_length=80)
     code: str = Field(min_length=10, max_length=1024)
 
@@ -84,9 +84,7 @@ def firebase(action, **body):
             params={'key':settings()['apiKey']},json=body,timeout=10,follow_redirects=False)
         if response.status_code == 200:
             return response.json()
-        if action=='signUp' and response.json().get('error',{}).get('message')=='EMAIL_EXISTS':
-            return {}
-        if action=='resetPassword' and response.status_code==400:
+        if action=='signInWithEmailLink' and response.status_code==400:
             raise HTTPException(400,'The email link is invalid or expired. Request another one.')
     except (httpx2.HTTPError,ValueError):
         pass
@@ -94,10 +92,8 @@ def firebase(action, **body):
 
 
 def send(email,ticket,setup):
-    # The provider holds a random, unused password, never the FirstFail password.
-    firebase('signUp',email=email,password=secrets.token_urlsafe(40),returnSecureToken=False)
     purpose='enable' if setup else 'reset'
-    firebase('sendOobCode',requestType='PASSWORD_RESET',email=email,
+    firebase('sendOobCode',requestType='EMAIL_SIGNIN',email=email,canHandleCodeInApp=True,
              continueUrl=os.environ['FIRSTFAIL_ORIGIN']+'/?mail='+purpose+'&ticket='+ticket)
 
 
@@ -177,13 +173,16 @@ def install(app,engine,current):
             item=db.get(Challenge,digest)
             if not item or item.expires<=time.time():
                 raise invalid
+            email=body.email.strip().lower()
+            if accounts.identifier(email)!=item.login:
+                raise invalid
             account=db.get(accounts.Account,item.username)
             before=account.digest
             if item.setup and not secrets.compare_digest(before,accounts.derive(body.password,account.salt)):
                 raise HTTPException(400,'Enter the current password for this workspace.')
         # Only Google's response can establish which address received this one-use code.
-        result=firebase('resetPassword',oobCode=body.code,newPassword=secrets.token_urlsafe(40))
-        if result.get('requestType','PASSWORD_RESET')!='PASSWORD_RESET' or accounts.identifier(result.get('email',''))!=item.login:
+        result=firebase('signInWithEmailLink',oobCode=body.code,email=email)
+        if not result.get('idToken') or accounts.identifier(result.get('email',''))!=item.login:
             raise invalid
         with transaction(engine,write=True) as db:
             account=db.get(accounts.Account,item.username,with_for_update=True)

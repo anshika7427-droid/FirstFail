@@ -180,7 +180,7 @@ export function Welcome({children}:{children:(user:string,logout:()=>void,home:(
         try{
           if(forgot){
             await api('/auth/forgot',{email:data.username})
-            inform('If you verified that address for recovery, a link is on its way. Check your spam folder too. The link expires in 30 minutes.')
+            inform('If you verified that address for recovery, look for a FirstFail sign-in link. Open it to reset your password. Check spam too. The link expires in 30 minutes.')
             return
           }
           if(confirm&&!link?.code)throw Error('This link is incomplete. Request another email.')
@@ -207,10 +207,11 @@ export function Welcome({children}:{children:(user:string,logout:()=>void,home:(
           <button type="button" aria-pressed={email} onClick={()=>byEmail(true)}>Email</button>
           <button type="button" aria-pressed={!email} onClick={()=>byEmail(false)}>Username</button>
         </div>}
+        {confirm&&<label>Confirm your recovery email<input type="email" name="email" maxLength={254} required autoComplete="email"/></label>}
         {!confirm&&<label>{forgot?'Recovery email':signup?email?'Email address':'Username':'Email or username'}
           <input key={String(email)} type={forgot||signup&&email?'email':'text'} name="username" required maxLength={signup&&!email?40:254} autoCapitalize="none" autoComplete="username"/>
         </label>}
-        {signup&&<small>{email?'Save your recovery code on the next screen.':'Choose 3–40 letters, numbers, hyphens or underscores.'}</small>}
+        {signup&&<small>{email?'Save your recovery code on the next screen. You can also verify your email under Account recovery once signed in.':'Choose 3–40 letters, numbers, hyphens or underscores.'}</small>}
         {reset&&<><label>Recovery code<input name="code" required autoComplete="off" maxLength={128}/></label>
           <small>No code? Use GitHub if you linked it. If you’re still signed in and know your password, open Recovery code in the sidebar.</small></>}
         {!forgot&&<label>{setup?'Current password':reset||confirm?'New password':'Password'}<div className="passField"><input name="password" required type={show?'text':'password'} minLength={12} maxLength={256} autoComplete={signup||reset||confirm&&!setup?'new-password':'current-password'}/>

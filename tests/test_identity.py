@@ -28,22 +28,24 @@ class IdentityTests(TestCase):
         self.user=self.post('signup',self.login).raise_for_status().json()['username']
         self.send=self.enterContext(patch.object(identity,'send'))
         self.provider=self.enterContext(patch.object(identity,'firebase',
-            return_value=dict(requestType='PASSWORD_RESET',email=self.email)))
+            return_value=dict(idToken='mock-firebase-token',email=self.email)))
 
     def post(self,route,data):
         return self.c.post('/auth/'+route,json=data)
 
     def request(self,route):
         self.post(route,dict(email=self.email)).raise_for_status()
-        return dict(ticket=self.send.call_args.args[1],code='one-time-example',password=self.login['password'])
+        return dict(email=self.email,ticket=self.send.call_args.args[1],code='one-time-example',password=self.login['password'])
 
     def test_setup_and_reset(self):
         self.post('forgot',dict(email=self.email)).raise_for_status()
         self.send.assert_not_called()
         proof=self.request('enable-mail')
         self.assertEqual(self.post('mail-confirm',dict(proof,password='wrong-password')).status_code,400)
+        self.assertEqual(self.post('mail-confirm',dict(proof,email='other@example.org')).status_code,400)
         self.provider.assert_not_called()
         self.assertTrue(self.post('mail-confirm',proof).raise_for_status().json()['enabled'])
+        self.provider.assert_called_once_with('signInWithEmailLink',oobCode=proof['code'],email=self.email)
         previous=self.c.cookies.get('ff_session')
         reset=self.request('forgot')
         reset['password']='updated-password'
