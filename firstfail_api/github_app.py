@@ -1,4 +1,4 @@
-﻿"""GitHub App user authorization, repository grants and signed push routing."""
+"""GitHub App user authorization, repository grants and signed push routing."""
 import base64
 import hashlib
 import hmac
@@ -207,7 +207,7 @@ def events(engine,source,raw,signature,event):
             if uid:
                 jobs.append(uid)
         except HTTPException as exc:
-            if exc.status_code not in (404,429):
+            if exc.status_code != 404:
                 raise
     return jobs
 

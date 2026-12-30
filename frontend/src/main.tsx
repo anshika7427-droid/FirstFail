@@ -41,14 +41,19 @@ import { Modal, Form, type Action, type Reload } from './forms'
 import { Overview } from './overview'
 import './style.css'
 import { ImportPanel } from './imports'
-import { Welcome } from './welcome'
-import { Play, LogOut, CircleHelp } from 'lucide-react'
+import { Welcome, Backup } from './welcome'
+import { Play, LogOut, CircleHelp, House, KeyRound } from 'lucide-react'
 
 const statusIcon = { completed: CheckCircle2, planned: CircleDashed, cancelled: Ban }
 
 type Trend = { cycle: number; tests: number; failed: number; runtime: number }
 
-function App({user,logout}:{user:string;logout:()=>void}) {
+function App({user,logout,home}:{user:string;logout:()=>void;home:()=>void}) {
+  const [recover,setRecover]=useState(false)
+  const [code,save]=useState('')
+  const [problem,warn]=useState('')
+  const [saving,setSaving]=useState(false)
+  function dismiss(){setRecover(false);save('');warn('')}
   const [help, setHelp] = useState(false)
   const [running, setRunning] = useState(false)
   const [runError, setRunError] = useState('')
@@ -231,7 +236,11 @@ function App({user,logout}:{user:string;logout:()=>void}) {
           {!cycles.length && <small>{busy ? 'Loading…' : 'No runs yet'}</small>}
         </nav>
         <div className="railEnd">
-          <button className="signout" onClick={logout}><LogOut size={16}/> {browserMode?'Back to home':<span>Log out<small title={user}>{user}</small></span>}</button>
+          {!browserMode&&<>
+            <button className="signout" onClick={home}><House size={16}/>Home</button>
+            <button className="signout" onClick={()=>{toggle(false);setRecover(true)}}><KeyRound size={16}/>Recovery code</button>
+          </>}
+          <button className="signout" onClick={logout}><LogOut size={16}/> {browserMode?'Back to home':<span>Log out<small>{user.startsWith('e.')?'Email account':user}</small></span>}</button>
           {docs && <a target="_blank" rel="noreferrer" href={docs}>
             <BookOpen />
             API docs
@@ -420,6 +429,23 @@ function App({user,logout}:{user:string;logout:()=>void}) {
           )}
         </div>
       </main>
+      {recover&&<Modal title="Account recovery" close={dismiss} busy={saving}>
+        {code?<div className="formBody"><Backup code={code} done={dismiss}/></div>:<form onSubmit={async e=>{
+          e.preventDefault()
+          const data=Object.fromEntries(new FormData(e.currentTarget))
+          setSaving(true);warn('')
+          try{save((await api<{recovery:string}>('/auth/recovery',data)).recovery)}
+          catch(e){warn((e as Error).message)}
+          finally{setSaving(false)}
+        }}>
+          <div className="formBody helpText">
+            <p>Create a single-use code for Forgot password. This replaces your previous code. If you only use GitHub, recover your account through GitHub.</p>
+            <label>Current password<input name="password" type="password" autoComplete="current-password" required minLength={12} maxLength={256}/></label>
+            {problem&&<p role="alert">{problem}</p>}
+          </div>
+          <footer><button className="primary" disabled={saving}>Create recovery code</button></footer>
+        </form>}
+      </Modal>}
       {help&&<Modal title="How to use FirstFail" close={()=>setHelp(false)}>
         <div className="formBody helpText">
           <h3>1. Choose a project</h3>
@@ -448,4 +474,4 @@ function App({user,logout}:{user:string;logout:()=>void}) {
     </>
   )
 }
-createRoot(document.getElementById('root')!).render(<Welcome>{(user,logout)=><App user={user} logout={logout}/>}</Welcome>)
+createRoot(document.getElementById('root')!).render(<Welcome>{(user,logout,home)=><App user={user} logout={logout} home={home}/>}</Welcome>)

@@ -3,7 +3,6 @@ from fastapi import HTTPException
 import os
 from sqlalchemy import select, func
 
-from .limits import cycle_slot
 from .database import Project, Cycle, Result
 
 STRATEGY = 'recent5'
@@ -36,7 +35,6 @@ def open_cycle(db, slug, number):
         raise HTTPException(409, 'Cannot insert an earlier cycle into recorded history.')
     if latest and latest.status == 'planned':
         raise HTTPException(409, f'Complete or cancel cycle {latest.number} first.')
-    cycle_slot(db,slug)
     row = Cycle(project=slug, number=number, status='planned', plans={})
     db.add(row)
     db.flush()

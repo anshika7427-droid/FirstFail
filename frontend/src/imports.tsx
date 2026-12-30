@@ -7,7 +7,7 @@ type Repo = {repo:string;id:string;installation:string;page:number;private:boole
 type GithubAccess = {linked:boolean;login:string;install:string;installations:{id:string;name:string}[]}
 type Source = {
   managed?:boolean
-  webhook?:{confirmed:boolean;state:string;revision:string;cycle:number}|null
+  webhook?:{waiting:number;confirmed:boolean;state:string;revision:string;cycle:number}|null
   authenticated:boolean; repo:string; revision:string; cycle:number; auto:boolean; failures:Record<string,string>; error:string
 }
 
@@ -162,6 +162,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle,sample,manualPro
         onChange={e=>{const auto=e.target.checked;void run(async()=>{
           await api(path+'/watch',{auto});setSecret('');setSource({...source,auto})
         })}}/>{source.webhook?'Run on GitHub pushes':'Check for new commits every 5 minutes while open'}</label>}
+      {!!source?.webhook?.waiting&&<p role="status">{source.webhook.waiting} push {source.webhook.waiting===1?'is':'events are'} waiting or running. Saved pushes stay in the queue if a worker stops.</p>}
       {source?.managed&&<div className="pushSetup">
         <strong>{source.auto?'GitHub push tests enabled':'GitHub push tests paused'}</strong>
         <p>{source.webhook?.state?'Latest push '+source.webhook.revision.slice(0,8)+' / '+source.webhook.state:'GitHub App connected. No manual webhook required.'}</p>

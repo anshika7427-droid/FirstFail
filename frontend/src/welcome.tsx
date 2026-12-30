@@ -70,15 +70,28 @@ function Learn(){
   </>
 }
 
-type User = {username:string}
-export function Welcome({children}:{children:(user:string,logout:()=>void)=>ReactNode}) {
+type User = {username:string; recovery?:string}
+
+export function Backup({code,done}:{code:string;done:()=>void}){
+  return <div className="backup">
+    <h2>Save your recovery code</h2>
+    <p>If you forget your password, use this code to set a new one. Save it in a password manager. You’ll only see it once.</p>
+    <code>{code}</code>
+    <button type="button" className="primary" onClick={done}>I’ve saved it <ArrowRight/></button>
+  </div>
+}
+export function Welcome({children}:{children:(user:string,logout:()=>void,home:()=>void)=>ReactNode}) {
   const [smart,sort]=useState(true)
   const [github,setGithub]=useState(false)
   const [user,setUser] = useState('')
-  const [page,setPage] = useState<'home'|'login'|'signup'>('home')
+  const [landing,showHome]=useState(false)
+  const [code,save]=useState('')
+  const [email,byEmail]=useState(true)
+  const [page,setPage] = useState<'home'|'login'|'signup'|'reset'>('home')
   const [busy,setBusy] = useState(true)
   const [error,setError] = useState('')
   const [show,reveal] = useState(false)
+  const reset=page==='reset'
   const signup = page==='signup'
   function navigate(next:typeof page){
     setError(''); reveal(false); setPage(next); window.scrollTo(0,0)
@@ -100,15 +113,22 @@ export function Welcome({children}:{children:(user:string,logout:()=>void)=>Reac
   function session(name:string){
     window.scrollTo(0,0)
     sessionStorage.removeItem('ff-project')
-    setUser(name); navigate('home')
+    showHome(false);setUser(name); navigate('home')
     localStorage.setItem('ff-session-change',crypto.randomUUID())
   }
-  if(user) return children(user,async()=>{
+  function workspace(){
+    window.scrollTo(0,0)
+    showHome(false)
+    if(browserMode)setUser('browser')
+    else if(!user)navigate('signup')
+  }
+  if(code&&user)return <div className="welcome saveScreen"><section className="account"><Backup code={code} done={()=>save('')}/></section></div>
+  if(user&&!landing) return children(user,async()=>{
     if(browserMode){setUser('');return}
     try{await api('/auth/logout',{});session('')}
     catch{alert('Logout failed. Check the connection and retry.')}
-  })
-  const githubButton=github&&<button type="button" className="dark" disabled={busy}
+  },()=>{navigate("home");showHome(true)})
+  const githubButton=github&&!user&&<button type="button" className="dark" disabled={busy}
     onClick={()=>location.assign('/api/github/login')}><Github size={18}/>Continue with GitHub</button>
   return <div className="welcome" id="top">
     <div className="siteNav">
@@ -120,7 +140,7 @@ export function Welcome({children}:{children:(user:string,logout:()=>void)=>Reac
         </svg>FirstFail
       </button>
       {page==='home'&&<div className="navLearn"><a href="#guide">How it works</a><a href="#questions">FAQ</a></div>}
-      {browserMode?<button className="dark" onClick={()=>setUser('browser')}>Open workspace</button>:page==='home'?<><button className="plain" onClick={()=>navigate('login')}>Log in</button>
+      {browserMode||user?<button className="dark" onClick={workspace}>Open workspace</button>:page==='home'?<><button className="plain" onClick={()=>navigate('login')}>Log in</button>
         <button className="dark" onClick={()=>navigate('signup')}>Get started</button></>:
         <button className="plain" onClick={()=>navigate('home')}><ArrowLeft/> Home</button>}
     </div>
@@ -130,7 +150,7 @@ export function Welcome({children}:{children:(user:string,logout:()=>void)=>Reac
         <h1>Find out what<br/> broke <em>sooner.<svg viewBox="0 0 250 16" aria-hidden="true"><path d="M4 12Q117 -2 245 8" stroke="currentColor" strokeWidth="6" strokeLinecap="round" fill="none"/></svg></em></h1>
         <p>{browserMode?'Give FirstFail your past test results. It suggests which tests to run first so you can spot a problem sooner.':'Tests check whether your code works as expected. FirstFail runs them for you and uses past results to check likely trouble spots first.'}</p>
         <div className="heroActions">
-          <button className="primary" onClick={()=>browserMode?setUser('browser'):navigate('signup')}>{browserMode?'Open workspace':'Get started free'} <ArrowRight/></button>
+          <button className="primary" onClick={workspace}>{browserMode||user?'Open workspace':'Get started free'} <ArrowRight/></button>
           {githubButton}
         </div>
         <button className="tryGuide" onClick={()=>{sort(!smart);document.getElementById('example')?.scrollIntoView({block:'nearest'})}}>{smart?'See the original order':'See the FirstFail order'} <ArrowRight/></button>
@@ -139,22 +159,33 @@ export function Welcome({children}:{children:(user:string,logout:()=>void)=>Reac
         e.preventDefault()
         const data = Object.fromEntries(new FormData(e.currentTarget))
         setBusy(true);setError('')
-        try{session((await api<User>('/auth/'+page,data)).username)}
+        try{
+          const result=await api<User>('/auth/'+page,data)
+          save(result.recovery||'')
+          session(result.username)
+        }
         catch(e){setError((e as Error).message)}
         finally{setBusy(false)}
       }}>
-        <h1>{signup?'Create your account':'Welcome back'}</h1>
-        <p>{signup?'Keep your projects and test history in a private workspace.':'Log in to your test workspace.'}</p>
+        <h1>{reset?'Reset password':signup?'Create your account':'Welcome back'}</h1>
+        <p>{reset?'Enter your saved recovery code and choose a new password.':signup?'Keep your projects and test history in a private workspace.':'Log in to your test workspace.'}</p>
         {githubButton}
-        {github&&<small>Or use a username and password</small>}
-        <label>Username<input name="username" required autoComplete="username" pattern="[A-Za-z0-9_\-]{3,40}" title="3 to 40 letters, digits, underscores or hyphens"/></label>
-        {signup&&<small>Choose 3–40 letters, numbers, hyphens or underscores.</small>}
-        <label>Password<div className="passField"><input name="password" required type={show?'text':'password'} minLength={12} maxLength={256} autoComplete={signup?'new-password':'current-password'}/>
+        {signup&&<div className="loginChoices">
+          <button type="button" aria-pressed={email} onClick={()=>byEmail(true)}>Email</button>
+          <button type="button" aria-pressed={!email} onClick={()=>byEmail(false)}>Username</button>
+        </div>}
+        <label>{signup?email?'Email address':'Username':'Email or username'}
+          <input key={String(email)} type={signup&&email?'email':'text'} name="username" required maxLength={signup&&!email?40:254} autoCapitalize="none" autoComplete="username"/>
+        </label>
+        {signup&&<small>{email?'Your email is your login. Save the recovery code on the next screen. We don’t send reset emails.':'Choose 3–40 letters, numbers, hyphens or underscores.'}</small>}
+        {reset&&<><label>Recovery code<input name="code" required autoComplete="off" maxLength={128}/></label>
+          <small>No code? Use GitHub if you linked it. If you’re still signed in and know your password, open Recovery code in the sidebar.</small></>}
+        <label>{reset?'New password':'Password'}<div className="passField"><input name="password" required type={show?'text':'password'} minLength={12} maxLength={256} autoComplete={signup||reset?'new-password':'current-password'}/>
           <button type="button" aria-label={show?'Hide password':'Show password'} onClick={()=>reveal(!show)}>{show?<EyeOff/>:<Eye/>}</button></div></label>
-        {signup&&<small>Use at least 12 characters.</small>}
+        {signup||reset?<small>Use at least 12 characters.</small>:<button type="button" className="forgot" onClick={()=>navigate('reset')}>Forgot password?</button>}
         {error&&<p role="alert">{error}</p>}
-        <button className="primary" disabled={busy}>{busy?'Connecting…':signup?'Create account':'Log in'} <ArrowRight/></button>
-        <button type="button" className="plain" onClick={()=>navigate(signup?'login':'signup')}>{signup?'Already registered? Log in':'New here? Create an account'}</button>
+        <button className="primary" disabled={busy}>{busy?'Connecting…':reset?'Reset password':signup?'Create account':'Log in'} <ArrowRight/></button>
+        <button type="button" className="plain" onClick={()=>navigate(signup||reset?'login':'signup')}>{reset?'Back to log in':signup?'Already registered? Log in':'New here? Create an account'}</button>
       </form>}
       <Preview smart={smart} sort={sort}/>
     </div>

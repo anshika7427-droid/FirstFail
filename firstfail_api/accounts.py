@@ -1,5 +1,6 @@
 """Local accounts. Only digests of browser session tokens are stored."""
 import hashlib
+import re
 import os
 import secrets
 import time
@@ -55,9 +56,42 @@ def throttle(engine, scope, key, cap):
         raise HTTPException(429,'Too many requests. Try again in a minute.')
 
 
-class Credentials(BaseModel):
-    username: str = Field(pattern=r'^[a-zA-Z0-9_-]{3,40}$')
+class Recovery(Base):
+    __tablename__ = 'ff_recovery'
+    username: Mapped[str] = mapped_column(ForeignKey('ff_accounts.username'), primary_key=True)
+    digest: Mapped[str]
+
+
+class Password(BaseModel):
     password: str = Field(min_length=12, max_length=256)
+
+
+class Credentials(Password):
+    username: str = Field(min_length=3, max_length=254)
+
+
+class Reset(Credentials):
+    code: str = Field(min_length=1, max_length=128)
+
+
+def identifier(value):
+    value = value.strip().lower()
+    if re.fullmatch(r'[a-z0-9_-]{3,40}',value):
+        return value
+    # An email is a login name only. Never infer ownership or link accounts by it.
+    if not re.fullmatch(r"[a-z0-9_+.'%~-]{1,64}@[a-z0-9-]+(?:[.][a-z0-9-]+)+",value):
+        raise HTTPException(422, 'Enter an email address or a username of 3–40 letters, digits, hyphens or underscores.')
+    return 'e.' + hashlib.sha256(value.encode()).hexdigest()[:38]
+
+
+def code_digest(code):
+    return hashlib.sha256(code.strip().encode()).hexdigest()
+
+
+def issue_code(db,user):
+    code = secrets.token_urlsafe(24)
+    db.merge(Recovery(username=user,digest=code_digest(code)))
+    return code
 
 
 def token_id(request):
@@ -100,7 +134,7 @@ def install(app, engine):
     @app.post('/auth/login')
     @app.post('/auth/signup')
     def authenticate(body: Credentials, request: Request, response: Response):
-        user = body.username.lower()
+        user = identifier(body.username)
         now = int(time.time())
         ip = request.headers.get('x-vercel-forwarded-for') or request.headers.get('x-forwarded-for','')
         throttle(engine,'auth-ip',ip.split(',')[0].strip(),30)
@@ -111,7 +145,7 @@ def install(app, engine):
                 raise HTTPException(429, 'Too many attempts. Try again in a minute.')
             attempts.append((user,now))
         with transaction(engine, write=True) as db:
-            account = db.get(Account, user)
+            account = db.get(Account, user, with_for_update=True)
             salt = account.salt if account else secrets.token_hex(16)
             if not capacity.acquire(blocking=False):
                 raise HTTPException(429, 'Login service busy. Retry shortly.')
@@ -119,15 +153,45 @@ def install(app, engine):
                 digest = derive(body.password, salt)
             finally:
                 capacity.release()
+            result = {'username':user}
             if request.url.path.endswith('/signup'):
                 if account:
-                    raise HTTPException(409, 'Username already taken.')
+                    raise HTTPException(409, 'This login is already registered. Try logging in.')
                 db.add(Account(username=user, salt=salt, digest=digest))
                 db.flush()
+                result["recovery"] = issue_code(db,user)
             elif not account or not secrets.compare_digest(account.digest, digest):
-                raise HTTPException(401, 'Invalid username or password.')
+                raise HTTPException(401, 'Check your email or username and password.')
             start_session(db,user,request,response)
-        return {'username': user}
+        return result
+
+    @app.post('/auth/recovery')
+    def replace_code(body: Password, request: Request):
+        user = current(request)
+        throttle(engine,'recovery',user,5)
+        with transaction(engine,write=True) as db:
+            account = db.get(Account,user,with_for_update=True)
+            if not secrets.compare_digest(account.digest, derive(body.password,account.salt)):
+                raise HTTPException(403,'Check your current password. GitHub-only accounts can sign in through GitHub.')
+            return {'recovery':issue_code(db,user)}
+
+    @app.post('/auth/reset')
+    def reset(body: Reset, request: Request, response: Response):
+        user = identifier(body.username)
+        ip = request.headers.get('x-vercel-forwarded-for') or request.headers.get('x-forwarded-for','')
+        throttle(engine,'reset-ip',ip.split(',')[0].strip(),15)
+        throttle(engine,'reset-user',user,5)
+        with transaction(engine,write=True) as db:
+            account = db.get(Account,user,with_for_update=True)
+            record = db.get(Recovery,user,with_for_update=True)
+            if not secrets.compare_digest(record.digest if record else 'x'*64,code_digest(body.code)):
+                raise HTTPException(400,'Check the login and recovery code. Each code can only be used once.')
+            account.salt = secrets.token_hex(16)
+            account.digest = derive(body.password,account.salt)
+            db.execute(delete(Login).where(Login.username==user))
+            code = issue_code(db,user)
+            start_session(db,user,request,response)
+            return {'username':user,'recovery':code}
 
     return current
 

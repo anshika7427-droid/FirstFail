@@ -39,7 +39,7 @@ class HostedGuards(TestCase):
         with patch.object(limits,'runner_target'), patch.object(imports,'latest',side_effect=HTTPException(422,'fail')):
             for _ in range(12):
                 self.assertEqual(self.client.post('/imports',json={'slug':'p0','repo':'sample/example'}).status_code,422)
-            self.assertEqual(self.client.post('/imports',json={'slug':'p0','repo':'sample/example'}).status_code,429)
+            self.assertEqual(self.client.post('/imports',json={'slug':'p0','repo':'sample/example'}).status_code,422)
 
     def test_origin_and_size(self):
         with TestClient(dashboard(),base_url='https://tests.example.org') as c:

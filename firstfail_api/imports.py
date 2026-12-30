@@ -1,4 +1,4 @@
-﻿"""Import Python projects and score isolated runs in the existing cycle model."""
+"""Import Python projects and score isolated runs in the existing cycle model."""
 import base64
 import binascii
 from io import BytesIO
@@ -90,6 +90,8 @@ def github(url, token=''):
                     reject('Unexpected GitHub download location.')
                 return github(location)
             if response.status_code != 200:
+                if response.status_code in (403, 408, 429) or response.status_code >= 500:
+                    raise HTTPException(503,'GitHub is unavailable or rate limited. Retrying later.')
                 reject(f'GitHub returned {response.status_code}. Check repository permissions, token expiry and rate limits.')
             raw = bytearray()
             for chunk in response.iter_raw():
@@ -98,7 +100,7 @@ def github(url, token=''):
                     reject('Repository archive exceeds 15 MB.')
             return bytes(raw)
     except httpx2.HTTPError:
-        reject('Cannot reach GitHub. Check your connection or upload a ZIP.')
+        raise HTTPException(503,'Cannot reach GitHub. Try again later.')
 
 
 def latest(repo,token=""):
@@ -208,16 +210,13 @@ def run(engine, slug, body=None, scheduled=False, creator=None, delivery=None, s
             auto = True
         elif not body and binding:
             token = github_app.token_for(engine,binding,repo)
-        if not scheduled:
-            limits.reserve(engine,slug,creator)
+        limits.check_runner()
         revision = job.revision if delivery else latest(repo,token) if token else latest(repo) if repo else ''
         if scheduled and not delivery and previous == revision:
             if source.error:
                 with transaction(engine, write=True) as db:
                     db.get(Source,slug).error = ''
             return
-        if scheduled:
-            limits.reserve(engine,slug,creator)
         if repo:
             raw = (github(f'https://api.github.com/repos/{repo}/zipball/{revision}',token) if token
                    else github(f'https://codeload.github.com/{repo}/zip/{revision}'))
@@ -264,7 +263,7 @@ def run(engine, slug, body=None, scheduled=False, creator=None, delivery=None, s
             if not body and not db.get(Source,slug):
                 raise HTTPException(409,'Source disconnected.')
             if db.get(Cycle,(slug,number)):
-                reject('Cycle changed during execution. Retry.')
+                raise HTTPException(409,'Cycle changed during execution. Retry.')
             service.plan(db,slug,plan)
             service.complete(db,slug,number,batch)
             source = db.get(Source,slug)
@@ -303,6 +302,7 @@ def monitor(engine):
     def poll():
         while not stop.wait(300):
             try:
+                hooks.drain(engine)
                 with transaction(engine) as db:
                     slugs = db.scalars(select(Source.slug).where(Source.auto.is_(True))).all()
             except Exception:

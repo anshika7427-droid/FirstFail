@@ -7,7 +7,7 @@ import secrets
 import time
 
 from fastapi import BackgroundTasks, Depends, HTTPException, Request
-from sqlalchemy import ForeignKey, select, delete
+from sqlalchemy import ForeignKey, select, delete, func, or_, BigInteger
 from sqlalchemy.orm import Mapped, mapped_column
 from starlette.concurrency import run_in_threadpool
 
@@ -35,6 +35,15 @@ class Delivery(Base):
     cycle: Mapped[int] = mapped_column(default=0)
 
 
+class Lease(Base):
+    # Separate table so deployed databases need no alteration to existing deliveries.
+    __tablename__ = 'ff_delivery_leases'
+    uid: Mapped[str] = mapped_column(ForeignKey('ff_deliveries.uid', ondelete='CASCADE'), primary_key=True)
+    until: Mapped[int]
+    attempts: Mapped[int]
+    received: Mapped[int] = mapped_column(BigInteger, default=time.time_ns)
+
+
 def invalidate(db, slug):
     db.execute(delete(Hook).where(Hook.slug == slug))
     db.execute(delete(Delivery).where(Delivery.slug == slug))
@@ -44,8 +53,11 @@ def status(db, slug):
     hook = db.get(Hook, slug)
     if not hook:
         return None
-    last = db.scalar(select(Delivery).where(Delivery.slug == slug).order_by(Delivery.created.desc()))
-    return dict(confirmed=hook.confirmed, state=last.state if last else '',
+    last = db.scalar(select(Delivery).outerjoin(Lease).where(Delivery.slug == slug).order_by(
+        Delivery.created.desc(), Lease.received.desc().nulls_last()).limit(1))
+    waiting = db.scalar(select(func.count()).select_from(Delivery).where(
+        Delivery.slug == slug, Delivery.cycle == 0, Delivery.state != 'failed'))
+    return dict(waiting=waiting, confirmed=hook.confirmed, state=last.state if last else '',
                 revision=last.revision if last else '', cycle=last.cycle if last else 0)
 
 
@@ -82,21 +94,18 @@ def receive(engine, source, slug, raw, signature, event, app_binding=None):
         # Hash the signed payload, since the delivery header itself is unsigned.
         uid = hashlib.sha256(hook.generation.encode()+raw).hexdigest()
         old = db.get(Delivery, uid)
-        if not old:
-            from sqlalchemy import func
-            recent = db.scalar(select(func.count()).select_from(Delivery).where(
-                Delivery.slug == slug, Delivery.created > int(time.time())-3600))
-            if recent >= 12:
-                raise HTTPException(429, 'Push quota reached. Redeliver next hour.')
         if old:
             # Permit explicit redelivery of a failed or abandoned run.
-            if old.state == 'failed' or (not old.cycle and time.time()-old.created > 300):
-                old.state, old.created = 'pending', int(time.time())
+            if old.state == 'failed':
+                old.state = 'pending'
+                db.execute(delete(Lease).where(Lease.uid == uid))
             else:
                 return None
         if not old:
             db.add(Delivery(uid=uid, slug=slug, generation=hook.generation, revision=revision,
                             state='pending', created=int(time.time())))
+        db.flush()
+        db.add(Lease(uid=uid, until=0, attempts=0))
         return uid
 
 
@@ -128,29 +137,85 @@ def install(app, engine, current, source):
             dispatch(engine,uid,background)
         return {'accepted': True}
 
+    @app.get('/hooks/recover')
+    def recover(background: BackgroundTasks):
+        # A wake-up can only claim due, previously authenticated deliveries.
+        background.add_task(drain, engine)
+        return {'ok': True}
 
-def process(engine, uid):
-    from .imports import run, Source
+
+def claim(engine, slug=None):
+    from .imports import Source
+    now = int(time.time())
     with transaction(engine, write=True) as db:
-        job = db.get(Delivery, uid, with_for_update=True)
-        if not job or job.state in ('completed','failed'):
-            return
+        # Lock the project hook before examining the queue. Other instances
+        # skip that lock and can work on unrelated projects.
+        due = select(Delivery.slug).outerjoin(Lease).where(
+            Delivery.cycle == 0, Delivery.state != 'failed',
+            or_(Lease.until.is_(None), Lease.until <= now))
+        busy = select(Delivery.slug).join(Lease).where(
+            Delivery.state == 'running', Lease.until > now)
+        query = select(Hook).join(Source, Source.slug == Hook.slug).where(
+            Source.auto.is_(True), Hook.slug.in_(due), Hook.slug.not_in(busy))
+        if slug:
+            query = query.where(Hook.slug == slug)
+        hook = db.scalar(query.order_by(Hook.slug).limit(1).with_for_update(of=Hook, skip_locked=True))
+        if not hook or db.scalar(busy.where(Delivery.slug == hook.slug).limit(1)):
+            return None
+        job = db.scalar(select(Delivery).outerjoin(Lease).where(
+            Delivery.slug == hook.slug, Delivery.generation == hook.generation,
+            Delivery.cycle == 0, Delivery.state != 'failed',
+            or_(Lease.until.is_(None), Lease.until <= now)
+        ).order_by(Delivery.created, Lease.received.asc().nulls_first(), Delivery.uid).limit(1).with_for_update(of=Delivery))
+        if not job:
+            return None
+        lease = db.get(Lease, job.uid)
+        if not lease:
+            lease = Lease(uid=job.uid, attempts=0)
+            db.add(lease)
+        lease.until = now + 300
+        lease.attempts += 1
         job.state = 'running'
-    try:
-        run(engine, job.slug, scheduled=True, delivery=uid)
-    except Exception as exc:
-        detail = exc.detail if isinstance(exc,HTTPException) else 'Run interrupted. Redeliver from GitHub.'
+        return job.uid, job.slug, lease.attempts
+
+
+def drain(engine, slug=None):
+    from .imports import run, Source
+    deadline = time.monotonic() + 155
+    while time.monotonic() < deadline:
+        item = claim(engine, slug)
+        if not item:
+            return
+        uid, project, attempt = item
+        try:
+            run(engine, project, scheduled=True, delivery=uid)
+            detail = 'Project paused or changed.'
+            permanent = False
+        except Exception as exc:
+            detail = exc.detail if isinstance(exc, HTTPException) else 'Runner interrupted.'
+            permanent = isinstance(exc, HTTPException) and exc.status_code in (400, 413, 422) and 'open cycle' not in str(detail)
         with transaction(engine, write=True) as db:
             row = db.get(Delivery, uid, with_for_update=True)
-            src = db.get(Source, job.slug)
-            if row and src and not row.cycle:
-                row.state = 'failed'
-                src.error = 'Push '+job.revision[:8]+': '+str(detail)[:240]
+            lease = db.get(Lease, uid)
+            if not row or not lease or lease.attempts != attempt:
+                continue
+            if row.cycle:
+                lease.until = 0
+                continue
+            row.state = 'failed' if permanent else 'retrying'
+            lease.until = int(time.time()) + min(3600, 15 * 2**min(attempt, 8))
+            src = db.get(Source, project)
+            if src:
+                src.error = 'Push '+row.revision[:8]+': '+str(detail)[:240]
 
 
-def dispatch(engine,uid,background):
-    with transaction(engine, write=True) as db:
-        row = db.get(Delivery, uid, with_for_update=True)
-        if row and row.state == 'pending':
-            row.state = 'queued'
-            background.add_task(process, engine, uid)
+def process(engine, uid):
+    with transaction(engine) as db:
+        job = db.get(Delivery, uid)
+        if not job:
+            return
+    drain(engine, job.slug)
+
+
+def dispatch(engine, uid, background):
+    background.add_task(process, engine, uid)

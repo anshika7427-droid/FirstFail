@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "crons": [{"path": "/api/hooks/recover", "schedule": "17 4 * * *"}],
   "installCommand": "npm ci --prefix frontend",
   "buildCommand": "npm --prefix frontend run build -- --mode vercel --outDir vercel-dist",
   "outputDirectory": "frontend/vercel-dist",

@@ -2,19 +2,9 @@
 import os
 from pathlib import Path
 import re
-import time
 from fastapi import HTTPException
-from sqlalchemy import ForeignKey, func, select
-from sqlalchemy.orm import Mapped, mapped_column
-from .database import Base, Cycle, transaction
+from sqlalchemy import func, select
 from .accounts import Account, Owner
-
-
-class Usage(Base):
-    __tablename__ = 'ff_run_usage'
-    username: Mapped[str] = mapped_column(ForeignKey('ff_accounts.username'), primary_key=True)
-    hour: Mapped[int]
-    attempts: Mapped[int]
 
 
 def hosted():
@@ -39,28 +29,6 @@ def project_slot(db, user):
             raise HTTPException(429,'Hosted account limit reached (10 projects).')
 
 
-def cycle_slot(db, slug):
-    if hosted():
-        count = db.scalar(select(func.count()).select_from(Cycle).where(Cycle.project==slug))
-        if count>=200:
-            raise HTTPException(429,'Hosted project limit reached (200 cycles).')
-
-
-def reserve(engine, slug, creator):
-    if not hosted():
-        return
-    if not os.getenv('FIRSTFAIL_VERCEL'):
+def check_runner():
+    if hosted() and not os.getenv('FIRSTFAIL_VERCEL'):
         runner_target()
-    with transaction(engine,write=True) as db:
-        user=creator or db.get(Owner,slug).username
-        db.execute(select(Account).where(Account.username==user).with_for_update())
-        hour=int(time.time()//3600)
-        usage=db.get(Usage,user)
-        if usage is None:
-            usage=Usage(username=user,hour=hour,attempts=0)
-            db.add(usage)
-        if usage.hour!=hour:
-            usage.hour,usage.attempts=hour,0
-        if usage.attempts>=12:
-            raise HTTPException(429,'Hourly test run limit reached. Try again next hour.')
-        usage.attempts+=1
