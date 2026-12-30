@@ -30,7 +30,7 @@ export function GoogleButton({clientId,nonce,onToken}:{clientId:string,nonce:str
     load().then(id=>{
       if(!active)return
       id.initialize({client_id:clientId,nonce,callback:data=>{if(active)callback.current(data.credential)}})
-      id.renderButton(el,{theme:'outline',size:'large',text:'continue_with',width:280})
+      id.renderButton(el,{theme:'outline',size:'large',text:'continue_with',width:Math.min(320,el.clientWidth)})
     }).catch(()=>{if(active)setFailed(true)})
     return ()=>{active=false;el.replaceChildren()}
   },[clientId,nonce])

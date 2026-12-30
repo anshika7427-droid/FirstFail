@@ -1,3 +1,4 @@
+import {cloud} from './services/environment'
 import { browserMode } from './services/browser'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -107,7 +108,7 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
     }
   }
   useEffect(() => {
-    if(!browserMode && import.meta.env.MODE!=='vercel') fetch('/config')
+    if(!browserMode && !cloud) fetch('/config')
       .then((r) => r.json())
       .then((c) => link(c.docs))
       .catch(() => {})
@@ -344,7 +345,7 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
                       : detail.status === 'cancelled'
                         ? 'This run was cancelled before results were recorded.'
                         : detail.modes.length
-                          ? detail.modes.length>1?'Switch between orders to compare the same test results.':'See which checks passed and what needs attention.'
+                          ? detail.modes.length>1?'Compare two ways to order the same tests.':'Here’s what happened when your tests ran.'
                           : 'Historical test results'}
                   </p>
                 </div>

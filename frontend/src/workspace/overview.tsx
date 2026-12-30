@@ -16,7 +16,7 @@ import { type Detail, type Goal, type Test, type Outcome } from '../services/api
 import { Modal } from './forms'
 
 const fmt = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 })
-const ms = (n?: number | null) => (n == null ? '—' : fmt(n) + ' ms')
+const ms = (n?: number | null) => n == null ? '—' : n>=1000 ? fmt(n/1000)+' s' : fmt(n)+' ms'
 const share = (n: number) => fmt(n) + '%'
 const pc = (s: string) => (s === 'pass' ? 'passed' : s === 'fail' ? 'failed' : 'unknown')
 function Verdict({ value }: { value: string }) {
@@ -66,21 +66,20 @@ function Summary({ data, mode, rows }: { data: Detail; mode: Goal; rows: Row[] }
             {!wait
               ? 'Total test time'
               : mode === 'any'
-                ? 'Time to first failure'
-                : 'Time to first new failure'}
+                ? 'First failure after'
+                : 'First new failure after'}
           </h3>
-          {wait && <span className="replay">In this order</span>}
+          {wait && <span className="replay">Based on this test order</span>}
         </div>
         <div className="statLine">
           {wait && at == null ? (
             <strong className="noMatch">
-              {mode === 'any' ? 'All tests passed' : 'No matching failure'}
+              {mode === 'any' ? 'All tests passed' : 'No new failures'}
             </strong>
           ) : (
             <>
               <strong>
-                {fmt(wait?.elapsed_ms ?? total)}
-                <span> ms</span>
+                {ms(wait?.elapsed_ms ?? total)}
               </strong>
               {wait && <small>of {ms(total)}</small>}
             </>
@@ -178,14 +177,14 @@ function RowInfo({ row, mode, close }: { row: Row; mode: Goal; close: () => void
         {t && (
           <>
             <p>
-              Position <b>#{t.position}</b> in this order.{' '}
+              This test comes <b>#{t.position}</b> in the list.{' '}
               {mode === 'any' ? 'Previous failures' : 'Previous passes'} come first. Within each
               group, higher scores go first.
             </p>
             {t.runs > 0 ? (
               <>
                 <p>This test failed {t.failures} out of the last {t.runs} times. It took {ms(t.estimated_ms)} last time.</p>
-                <details><summary>How is the score calculated?</summary>
+                <details><summary>Why did this test run here?</summary>
                 <div className="formula">
                   ({t.failures} + 1) ÷ ({t.runs} + 2) ÷ {t.estimated_ms} ms
                 </div>
@@ -235,8 +234,8 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
       {data.status==='completed'&&<section className={'plainSummary '+(failures.length?'attention':'clearRun')} aria-live="polite">
         {failures.length?<XCircle/>:<CheckCircle2/>}
         <div><h2>{failures.length?failures.length+' of '+rows.length+' tests failed':rows.length===1?'The test passed':'All '+rows.length+' tests passed'}</h2>
-          <p>{failures.length?<>Start with <b>{focus.name}</b>. Select the test to review its history, check the cause and test again after making a fix.</>:'Every check in this run finished successfully. Run the tests again after your next change.'}</p>
-          {queue&&<p>{mode==='change'?'This view looks for a test that passed last time and now fails.':'This view looks for the first failure, even if that test failed before.'} Times below add up the tests in the order shown. 1,000 ms equals one second.</p>}
+          <p>{failures.length?<>Start with <button type="button" className="inspectFailure" onClick={()=>pick(focus)}>{focus.name}</button>. Open the test to see its result and history.</>:'Every check in this run finished successfully. Run the tests again after your next change.'}</p>
+          {queue&&<p>{mode==='change'?'This view looks for a test that passed last time and now fails.':'This view looks for the first failure, even if that test failed before.'} The times below follow the selected order.</p>}
         </div>
       </section>}
       <Summary {...{ data, mode, rows }} />

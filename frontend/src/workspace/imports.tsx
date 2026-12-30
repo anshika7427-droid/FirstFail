@@ -1,3 +1,5 @@
+import {cloud} from '../services/environment'
+import { Inspector } from '../auth/Inspector'
 import { useEffect, useState } from 'react'
 import { ArrowRight, FlaskConical, ClipboardList, Github, FolderUp, Play, LoaderCircle, Archive, Plus } from 'lucide-react'
 import { api, url, type Project } from '../services/api'
@@ -19,7 +21,6 @@ async function encode(file:Blob) {
   return btoa(raw)
 }
 
-const cloud=import.meta.env.MODE==='vercel'
 async function upload(file:File){
   if(!file.size || file.size>15000000)throw Error('Choose a ZIP up to 15 MB.')
   if(file.size<=3000000)return {archive:await encode(file)}
@@ -118,19 +119,23 @@ export function ImportPanel({slug,projects,reload,pending,cycle,sample,manualPro
   </div>
   return <>
     {!slug?<section className="startHere">
-      <div className="eyebrow">Getting started</div>
-      <h1>What would you like to test?</h1>
-      <p>FirstFail runs checks already written in your project. It shows what passed, what failed and where to look first.</p>
+      <div className="welcomeProject">
+        <div><div className="eyebrow">Your workspace</div>
+          <h1>Start your first test run</h1>
+          <p>FirstFail runs tests already in your project. If you’re just exploring, open the sample to see how to read the results.</p>
+        </div>
+        <Inspector/>
+      </div>
       <div className="startPaths">
         <button onClick={sample}><FlaskConical/><strong>Try a sample</strong>
-          <span>Explore a shop with six example runs. No files or coding needed.</span>
-          <b>See example results <ArrowRight/></b></button>
+          <span>Explore six test runs from an online shop. No files needed.</span>
+          <b>View sample <ArrowRight/></b></button>
         <button onClick={()=>start(false)}><FolderUp/><strong>Upload a ZIP</strong>
-          <span>Choose a compressed project folder from your computer. We’ll find its tests and run them.</span>
-          <b>Choose files <ArrowRight/></b></button>
+          <span>Choose a project with Python, JavaScript or TypeScript tests. We’ll run them right away.</span>
+          <b>Choose a ZIP <ArrowRight/></b></button>
         <button onClick={()=>start(true)}><Github/><strong>Connect GitHub</strong>
-          <span>{cloud?'Pick a project stored on GitHub. Each time you push a change, FirstFail checks it again.':'Enter a GitHub project address to run its tests here.'}</span>
-          <b>Choose a repository <ArrowRight/></b></button>
+          <span>{cloud?'Choose a repository to test automatically whenever you push new code.':'Enter the address of a GitHub project to run its tests on this computer.'}</span>
+          <b>{cloud?'Choose repository':'Add repository'} <ArrowRight/></b></button>
       </div>
       <div className="manualStart"><ClipboardList/><div><strong>Already running tests yourself?</strong>
         <p>Type in test names and results to work out which checks to run first next time.</p></div>
