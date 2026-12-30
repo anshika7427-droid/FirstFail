@@ -186,14 +186,21 @@ def install(app, engine):
             record = db.get(Recovery,user,with_for_update=True)
             if not secrets.compare_digest(record.digest if record else 'x'*64,code_digest(body.code)):
                 raise HTTPException(400,'Check the login and recovery code. Each code can only be used once.')
-            account.salt = secrets.token_hex(16)
-            account.digest = derive(body.password,account.salt)
-            db.execute(delete(Login).where(Login.username==user))
-            code = issue_code(db,user)
-            start_session(db,user,request,response)
-            return {'username':user,'recovery':code}
+            return change_password(db,account,body.password,request,response)
 
     return current
+
+
+def change_password(db,account,password,request,response):
+    from .identity import Challenge
+    user=account.username
+    account.salt = secrets.token_hex(16)
+    account.digest = derive(password,account.salt)
+    db.execute(delete(Challenge).where(Challenge.username==user))
+    db.execute(delete(Login).where(Login.username==user))
+    code = issue_code(db,user)
+    start_session(db,user,request,response)
+    return {'username':user,'recovery':code}
 
 
 def start_session(db,user,request,response):

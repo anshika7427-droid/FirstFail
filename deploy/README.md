@@ -39,6 +39,17 @@ install -m 600 deploy/firstfail.service ~/.config/systemd/user/
 
 - Schedule daily encrypted pg_dump -Fc backups and test pg_restore into a separate database. Monitor /api/health, Nginx errors, disk, service restarts, timeout rates and GitHub poll failures. Provision storage quotas. Keep registry, interpreter, browser and OS packages updated.
 - To roll back, stop the service, restore the previous release with its dependencies and frontend build, then restart. Restore the previous database backup into a new database if needed and point the service at it. Retain the matching token encryption key.
-- Hosted accounts support 10 projects. There is no application cap on runs per hour or runs per project. Each signed push is recorded before dispatch. A per-project lease prevents concurrent push runs. New deliveries and a daily Vercel wake-up retry overdue work. Free provider capacity, webhook delivery, repository permissions and valid tests are still required. Disconnecting a source removes its queued deliveries and preserves test history. Email addresses are password login identifiers only. Save the single-use recovery code separately. No email is sent.
+- Hosted accounts support 10 projects. There is no application cap on runs per hour or runs per project. Each signed push is recorded before dispatch. A per-project lease prevents concurrent push runs. New deliveries and a daily Vercel wake-up retry overdue work. Free provider capacity, webhook delivery, repository permissions and valid tests are still required. Disconnecting a source removes its queued deliveries and preserves test history. Save the single-use recovery code separately. Addresses used for login are not automatically trusted for recovery.
 - This configuration uses Linux namespaces on a shared kernel. Before accepting untrusted public tenants, put runners in separate disposable VMs, add a durable job queue, byte-level storage accounting and abuse monitoring, and conduct a security review and load test. The templates alone do not provision a domain, TLS, monitoring or backups.
 
+
+
+### Optional Google sign-in and recovery emails
+
+Use a dedicated Firebase Spark project with no billing account. Enable Google and Email/Password in Authentication, add firstfail.vercel.app to Authorized domains and register a web app. Set the password reset template’s custom action URL to https://firstfail.vercel.app/ so the app receives the action code and continuation URL. Use a neutral subject such as “Confirm your FirstFail recovery request” for both setup and resets.
+
+Set FIRSTFAIL_FIREBASE_PROJECT to the project ID and FIRSTFAIL_FIREBASE_WEB_KEY to the public web app API key in production. Redeploy. These values are returned to the browser. Never put an admin credential or service account key into those fields. With either value missing, both options remain disabled. Use an API key restricted to the Firebase APIs required for authentication, with support for both browser and server requests.
+
+Google opens a separate workspace keyed by the verified Google subject. No account is linked based on a matching address. Password users enable email recovery under Account recovery by opening the emailed link and confirming their current password. Firebase receives an unused random password and processes its own one-use reset action. FirstFail keeps the actual password hash in its own database. Recovery links expire after 30 minutes. The recovery code still works without Firebase.
+
+After setup test Google sign-in and repeat login. Verify an address on a test password account, then request a reset while signed out. Confirm the old password and session no longer work and a used link cannot be used again. Check spam and Firebase Spark quotas if mail does not arrive.

@@ -2,6 +2,7 @@ import { browserMode } from './browser'
 import {useEffect, useState, type ReactNode} from 'react'
 import {Store, UserRound, ShoppingCart, CreditCard, Timer, ListOrdered, FolderUp, Github, ArrowRight, CheckCircle2, CircleX, ChartNoAxesCombined, ArrowLeft, Eye, EyeOff} from 'lucide-react'
 import {api} from './api'
+import {readLink} from './mail'
 import './welcome.css'
 
 const examples = [
@@ -80,24 +81,41 @@ export function Backup({code,done}:{code:string;done:()=>void}){
     <button type="button" className="primary" onClick={done}>I’ve saved it <ArrowRight/></button>
   </div>
 }
-export function Welcome({children}:{children:(user:string,logout:()=>void,home:()=>void)=>ReactNode}) {
+export function Welcome({children}:{children:(user:string,logout:()=>void,home:()=>void,mail:boolean)=>ReactNode}) {
+  const [provider,configure]=useState<{projectId:string;authDomain:string;apiKey:string}>()
+  const [link,setLink]=useState(readLink)
+  const [notice,inform]=useState('')
   const [smart,sort]=useState(true)
   const [github,setGithub]=useState(false)
   const [user,setUser] = useState('')
   const [landing,showHome]=useState(false)
   const [code,save]=useState('')
   const [email,byEmail]=useState(true)
-  const [page,setPage] = useState<'home'|'login'|'signup'|'reset'>('home')
+  const [page,setPage] = useState<'home'|'login'|'signup'|'reset'|'forgot'|'confirm'>(link?'confirm':'home')
   const [busy,setBusy] = useState(true)
   const [error,setError] = useState('')
   const [show,reveal] = useState(false)
   const reset=page==='reset'
+  const forgot=page==='forgot'
+  const confirm=page==='confirm'
+  const setup=confirm&&link?.setup
+  async function google(){
+    if(!provider)return
+    setBusy(true);setError('')
+    try{
+      const token=await (await import('./google')).signIn(provider)
+      session((await api<User>('/auth/google',{token})).username)
+    }catch(e){setError((e as Error).message)}
+    finally{setBusy(false)}
+  }
   const signup = page==='signup'
   function navigate(next:typeof page){
-    setError(''); reveal(false); setPage(next); window.scrollTo(0,0)
+    setError('');inform('');setLink(null); reveal(false); setPage(next); window.scrollTo(0,0)
   }
   useEffect(()=>{
     if(browserMode){setBusy(false);return}
+    if(link)window.history.replaceState(null,'',location.pathname)
+    api<NonNullable<typeof provider>>('/auth/providers').then(p=>{if(p.projectId) configure(p)}).catch(()=>{})
     if(import.meta.env.MODE==='vercel')api<{ready:boolean}>('/github/status').then(r=>setGithub(r.ready)).catch(()=>{})
     api<User>('/auth/me').then(u=>setUser(u.username)).catch(()=>{}).finally(()=>setBusy(false))
     if(new URLSearchParams(location.search).get('github')==='cancelled'){
@@ -123,12 +141,12 @@ export function Welcome({children}:{children:(user:string,logout:()=>void,home:(
     else if(!user)navigate('signup')
   }
   if(code&&user)return <div className="welcome saveScreen"><section className="account"><Backup code={code} done={()=>save('')}/></section></div>
-  if(user&&!landing) return children(user,async()=>{
+  if(user&&!landing&&!confirm) return children(user,async()=>{
     if(browserMode){setUser('');return}
     try{await api('/auth/logout',{});session('')}
     catch{alert('Logout failed. Check the connection and retry.')}
-  },()=>{navigate("home");showHome(true)})
-  const githubButton=github&&!user&&<button type="button" className="dark" disabled={busy}
+  },()=>{navigate("home");showHome(true)},!!provider)
+  const githubButton=github&&!user&&!confirm&&<button type="button" className="dark" disabled={busy}
     onClick={()=>location.assign('/api/github/login')}><Github size={18}/>Continue with GitHub</button>
   return <div className="welcome" id="top">
     <div className="siteNav">
@@ -160,32 +178,51 @@ export function Welcome({children}:{children:(user:string,logout:()=>void,home:(
         const data = Object.fromEntries(new FormData(e.currentTarget))
         setBusy(true);setError('')
         try{
-          const result=await api<User>('/auth/'+page,data)
+          if(forgot){
+            await api('/auth/forgot',{email:data.username})
+            inform('If you verified that address for recovery, a link is on its way. Check your spam folder too. The link expires in 30 minutes.')
+            return
+          }
+          if(confirm&&!link?.code)throw Error('This link is incomplete. Request another email.')
+          const result=confirm?await api<User&{enabled?:boolean}>('/auth/mail-confirm',{...data,code:link?.code,ticket:link?.ticket}):await api<User>('/auth/'+page,data)
+          if('enabled' in result&&result.enabled){
+            setLink(null);inform('Email recovery is ready. You can now reset your password by email.');return
+          }
           save(result.recovery||'')
           session(result.username)
         }
         catch(e){setError((e as Error).message)}
         finally{setBusy(false)}
       }}>
-        <h1>{reset?'Reset password':signup?'Create your account':'Welcome back'}</h1>
-        <p>{reset?'Enter your saved recovery code and choose a new password.':signup?'Keep your projects and test history in a private workspace.':'Log in to your test workspace.'}</p>
-        {githubButton}
+        <h1>{confirm?setup||notice?'Verify recovery email':'Choose a new password':forgot?'Forgot password?':reset?'Use a recovery code':signup?'Create your account':'Welcome back'}</h1>
+        {notice&&<p role="status">{notice}</p>}
+        {!notice&&<>
+        <p>{confirm?setup?'Enter your current FirstFail password to enable email recovery.':'This will sign you out on other devices.':forgot?'Enter the address you verified under Account recovery.':reset?'Enter your saved recovery code and choose a new password.':signup?'Keep your projects and test history in a private workspace.':'Log in to your test workspace.'}</p>
+        {!confirm&&!forgot&&!reset&&<>
+          {provider&&<button type="button" disabled={busy} onClick={google}>Continue with Google</button>}
+          {githubButton}
+          {provider&&<small>Google opens a separate workspace. Use your original sign-in method for existing projects.</small>}
+        </>}
         {signup&&<div className="loginChoices">
           <button type="button" aria-pressed={email} onClick={()=>byEmail(true)}>Email</button>
           <button type="button" aria-pressed={!email} onClick={()=>byEmail(false)}>Username</button>
         </div>}
-        <label>{signup?email?'Email address':'Username':'Email or username'}
-          <input key={String(email)} type={signup&&email?'email':'text'} name="username" required maxLength={signup&&!email?40:254} autoCapitalize="none" autoComplete="username"/>
-        </label>
-        {signup&&<small>{email?'Your email is your login. Save the recovery code on the next screen. We don’t send reset emails.':'Choose 3–40 letters, numbers, hyphens or underscores.'}</small>}
+        {!confirm&&<label>{forgot?'Recovery email':signup?email?'Email address':'Username':'Email or username'}
+          <input key={String(email)} type={forgot||signup&&email?'email':'text'} name="username" required maxLength={signup&&!email?40:254} autoCapitalize="none" autoComplete="username"/>
+        </label>}
+        {signup&&<small>{email?'Save your recovery code on the next screen.':'Choose 3–40 letters, numbers, hyphens or underscores.'}</small>}
         {reset&&<><label>Recovery code<input name="code" required autoComplete="off" maxLength={128}/></label>
           <small>No code? Use GitHub if you linked it. If you’re still signed in and know your password, open Recovery code in the sidebar.</small></>}
-        <label>{reset?'New password':'Password'}<div className="passField"><input name="password" required type={show?'text':'password'} minLength={12} maxLength={256} autoComplete={signup||reset?'new-password':'current-password'}/>
-          <button type="button" aria-label={show?'Hide password':'Show password'} onClick={()=>reveal(!show)}>{show?<EyeOff/>:<Eye/>}</button></div></label>
-        {signup||reset?<small>Use at least 12 characters.</small>:<button type="button" className="forgot" onClick={()=>navigate('reset')}>Forgot password?</button>}
+        {!forgot&&<label>{setup?'Current password':reset||confirm?'New password':'Password'}<div className="passField"><input name="password" required type={show?'text':'password'} minLength={12} maxLength={256} autoComplete={signup||reset||confirm&&!setup?'new-password':'current-password'}/>
+          <button type="button" aria-label={show?'Hide password':'Show password'} onClick={()=>reveal(!show)}>{show?<EyeOff/>:<Eye/>}</button></div></label>}
+        {signup||reset||confirm&&!setup?<small>Use at least 12 characters.</small>:page==='login'&&<button type="button" className="forgot" onClick={()=>navigate(provider?'forgot':'reset')}>Forgot password?</button>}
         {error&&<p role="alert">{error}</p>}
-        <button className="primary" disabled={busy}>{busy?'Connecting…':reset?'Reset password':signup?'Create account':'Log in'} <ArrowRight/></button>
-        <button type="button" className="plain" onClick={()=>navigate(signup||reset?'login':'signup')}>{reset?'Back to log in':signup?'Already registered? Log in':'New here? Create an account'}</button>
+        <button className="primary" disabled={busy}>{busy?'Connecting…':forgot?'Send reset link':setup?'Verify email':confirm||reset?'Reset password':signup?'Create account':'Log in'} <ArrowRight/></button>
+        </>}
+        {forgot&&<button type="button" className="plain" onClick={()=>navigate('reset')}>Use a recovery code instead</button>}
+        {reset&&provider&&<button type="button" className="plain" onClick={()=>navigate('forgot')}>Reset by email</button>}
+        {confirm&&user?<button type="button" className="plain" onClick={()=>navigate('home')}>Open workspace</button>:
+        <button type="button" className="plain" onClick={()=>navigate(signup||reset||forgot||confirm?'login':'signup')}>{reset||forgot||confirm?'Back to log in':signup?'Already registered? Log in':'New here? Create an account'}</button>}
       </form>}
       <Preview smart={smart} sort={sort}/>
     </div>

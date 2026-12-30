@@ -41,6 +41,7 @@ import { Modal, Form, type Action, type Reload } from './forms'
 import { Overview } from './overview'
 import './style.css'
 import { ImportPanel } from './imports'
+import { EnableMail } from './mail'
 import { Welcome, Backup } from './welcome'
 import { Play, LogOut, CircleHelp, House, KeyRound } from 'lucide-react'
 
@@ -48,7 +49,7 @@ const statusIcon = { completed: CheckCircle2, planned: CircleDashed, cancelled: 
 
 type Trend = { cycle: number; tests: number; failed: number; runtime: number }
 
-function App({user,logout,home}:{user:string;logout:()=>void;home:()=>void}) {
+function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;home:()=>void}) {
   const [recover,setRecover]=useState(false)
   const [code,save]=useState('')
   const [problem,warn]=useState('')
@@ -238,9 +239,9 @@ function App({user,logout,home}:{user:string;logout:()=>void;home:()=>void}) {
         <div className="railEnd">
           {!browserMode&&<>
             <button className="signout" onClick={home}><House size={16}/>Home</button>
-            <button className="signout" onClick={()=>{toggle(false);setRecover(true)}}><KeyRound size={16}/>Recovery code</button>
+            {!user.startsWith('g.')&&<button className="signout" onClick={()=>{toggle(false);setRecover(true)}}><KeyRound size={16}/>{mail?'Account recovery':'Recovery code'}</button>}
           </>}
-          <button className="signout" onClick={logout}><LogOut size={16}/> {browserMode?'Back to home':<span>Log out<small>{user.startsWith('e.')?'Email account':user}</small></span>}</button>
+          <button className="signout" onClick={logout}><LogOut size={16}/> {browserMode?'Back to home':<span>Log out<small>{user.startsWith('e.')?'Email account':user.startsWith('g.')?'Google account':user}</small></span>}</button>
           {docs && <a target="_blank" rel="noreferrer" href={docs}>
             <BookOpen />
             API docs
@@ -430,6 +431,7 @@ function App({user,logout,home}:{user:string;logout:()=>void;home:()=>void}) {
         </div>
       </main>
       {recover&&<Modal title="Account recovery" close={dismiss} busy={saving}>
+        {mail&&!code&&<EnableMail/>}
         {code?<div className="formBody"><Backup code={code} done={dismiss}/></div>:<form onSubmit={async e=>{
           e.preventDefault()
           const data=Object.fromEntries(new FormData(e.currentTarget))
@@ -474,4 +476,4 @@ function App({user,logout,home}:{user:string;logout:()=>void;home:()=>void}) {
     </>
   )
 }
-createRoot(document.getElementById('root')!).render(<Welcome>{(user,logout,home)=><App user={user} logout={logout} home={home}/>}</Welcome>)
+createRoot(document.getElementById('root')!).render(<Welcome>{(user,logout,home,mail)=><App mail={mail} user={user} logout={logout} home={home}/>}</Welcome>)

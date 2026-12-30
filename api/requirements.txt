@@ -7,3 +7,4 @@ httpx2==2.18.4
 starlette==1.6.0
 cryptography==51.0.1
 vercel-sandbox==1.5.1
+PyJWT[crypto]==2.12.1

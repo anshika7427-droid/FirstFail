@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy import select, text, func
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
-from . import service as svc, runner, accounts, imports, limits
+from . import service as svc, runner, accounts, imports, limits, identity
 from typing import Literal
 from .database import Base, Cycle, Project, Result, engine_for, transaction
 from .schemas import ProjectIn, PlanIn, ResultsIn, Summary, Detail, PlanOut
@@ -86,7 +86,7 @@ def create_app(database_url=None):
                                 or request.url.path.rstrip('/').endswith('/run') and '/cycles/' in request.url.path):
             return JSONResponse({'detail':'Development endpoints disabled.'},status_code=403)
         origin = request.headers.get('origin')
-        if origin and origin != (os.environ['FIRSTFAIL_ORIGIN'] if cloud else 'http://' + request.headers['host']):
+        if origin and origin != (os.environ['FIRSTFAIL_ORIGIN'] if limits.hosted() else 'http://' + request.headers['host']):
             return JSONResponse({'detail': 'Invalid origin.'}, status_code=403)
         if cloud and request.method not in ('GET','HEAD'):
             if request.headers.get('content-type','').partition(';')[0].strip().lower() != 'application/json':
@@ -103,6 +103,7 @@ def create_app(database_url=None):
 
     app.state.engine = engine
     current = accounts.install(app, engine)
+    identity.install(app, engine, current)
     imports.install(app, engine, current)
 
     @app.get('/runner/tests')

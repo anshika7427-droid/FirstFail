@@ -22,8 +22,8 @@ DIST = Path(__file__).resolve().parent / 'frontend' / 'dist'
 PROJECT = r'projects/[a-z0-9][a-z0-9_-]{0,63}'
 CYCLE = PROJECT + r'/cycles/[1-9][0-9]{0,9}'
 ROUTES = {
-    'GET': (PROJECT + '/source', 'auth/me', 'runner/tests', 'health', 'projects', PROJECT + '/cycles', PROJECT + '/trends', CYCLE),
-    'POST': ('github/verify', 'uploads', 'imports', PROJECT + '/source/disconnect', PROJECT + '/source/run', PROJECT + '/source/watch', 'auth/reset', 'auth/recovery', 'auth/signup', 'auth/login', 'auth/logout', CYCLE + '/run', 'projects', PROJECT + '/plans', CYCLE + '/cancel'),
+    'GET': (PROJECT + '/source', 'auth/me', 'auth/providers', 'runner/tests', 'health', 'projects', PROJECT + '/cycles', PROJECT + '/trends', CYCLE),
+    'POST': ('github/verify', 'uploads', 'imports', PROJECT + '/source/disconnect', PROJECT + '/source/run', PROJECT + '/source/watch', 'auth/enable-mail', 'auth/forgot', 'auth/mail-confirm', 'auth/google', 'auth/reset', 'auth/recovery', 'auth/signup', 'auth/login', 'auth/logout', CYCLE + '/run', 'projects', PROJECT + '/plans', CYCLE + '/cancel'),
     'PUT': (CYCLE + '/results',),
 }
 
