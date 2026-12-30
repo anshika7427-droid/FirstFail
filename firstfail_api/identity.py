@@ -41,18 +41,12 @@ class Address(BaseModel):
 
 
 class Confirm(accounts.Password, Address):
-    code: str = Field(default='',max_length=1024)
     ticket: str = Field(min_length=30, max_length=80)
-
-
-# Temporary cutover support for previously issued links and existing recovery access.
-def legacy_key():
-    return os.getenv('FIRSTFAIL_FIREBASE_WEB_KEY','')
 
 
 def settings():
     client = os.getenv('FIRSTFAIL_GOOGLE_CLIENT_ID', '')
-    return dict(clientId=client, mail=bool(legacy_key() or brevo_enabled()))
+    return dict(clientId=client, mail=bool(brevo_enabled()))
 
 
 @lru_cache(maxsize=1)
@@ -88,28 +82,7 @@ def brevo_enabled():
     return os.getenv('FIRSTFAIL_BREVO_KEY') and os.getenv('FIRSTFAIL_MAIL_FROM')
 
 
-def firebase(action, **body):
-    try:
-        response = httpx2.post('https://identitytoolkit.googleapis.com/v1/accounts:'+action,
-            params={'key':legacy_key()},json=body,timeout=10,follow_redirects=False)
-        if response.status_code == 200:
-            return response.json()
-        if action=='signInWithEmailLink' and response.status_code==400:
-            raise HTTPException(400,'The email link is invalid or expired. Request another one.')
-    except (httpx2.HTTPError,ValueError):
-        pass
-    raise HTTPException(503,'Email service unavailable. Please try again later or use a recovery code.')
-
-
-def old_send(email,ticket,setup):
-    purpose='enable' if setup else 'reset'
-    firebase('sendOobCode',requestType='EMAIL_SIGNIN',email=email,canHandleCodeInApp=True,
-             continueUrl=os.environ['FIRSTFAIL_ORIGIN']+'/?mail='+purpose+'&ticket='+ticket)
-
-
 def send(email,ticket,setup):
-    if not brevo_enabled():
-        return old_send(email,ticket,setup)
     purpose = 'enable' if setup else 'reset'
     action = 'Verify your FirstFail recovery email' if setup else 'Reset your FirstFail password'
     link = os.environ['FIRSTFAIL_ORIGIN']+'/#mail='+purpose+'&ticket='+ticket
@@ -192,7 +165,7 @@ def install(app,engine,current):
             elif not verified:
                 return None
             ticket=secrets.token_urlsafe(32)
-            db.add(Challenge(digest=mail_digest(ticket) if brevo_enabled() else accounts.code_digest(ticket),login=login,
+            db.add(Challenge(digest=mail_digest(ticket),login=login,
                 username=owner or verified.username,setup=bool(owner),expires=now+1800))
         return email,ticket,bool(owner)
 
@@ -211,7 +184,7 @@ def install(app,engine,current):
 
     @app.post('/auth/mail-confirm',dependencies=[Depends(guard)])
     def confirm(body:Confirm,request:Request,response:Response):
-        digest=accounts.code_digest(body.ticket) if body.code else mail_digest(body.ticket)
+        digest=mail_digest(body.ticket)
         invalid=HTTPException(400,'Invalid or expired link. Request a new email.')
         with transaction(engine) as db:
             item=db.get(Challenge,digest)
@@ -224,12 +197,6 @@ def install(app,engine,current):
             before=account.digest
             if item.setup and not secrets.compare_digest(before,accounts.derive(body.password,account.salt)):
                 raise HTTPException(400,'Enter the current password for this workspace.')
-        if body.code:
-            if not legacy_key():
-                raise invalid
-            result=firebase('signInWithEmailLink',oobCode=body.code,email=email)
-            if not result.get('idToken') or accounts.identifier(result.get('email',''))!=item.login:
-                raise invalid
         with transaction(engine,write=True) as db:
             account=db.get(accounts.Account,item.username,with_for_update=True)
             item=db.get(Challenge,digest,with_for_update=True)

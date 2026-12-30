@@ -187,7 +187,7 @@ export function Welcome({children}:{children:(user:string,logout:()=>void,home:(
             return
           }
           if(confirm&&!link?.ticket)throw Error('This link is incomplete. Request another email.')
-          const result=confirm?await api<User&{enabled?:boolean}>('/auth/mail-confirm',{...data,code:link?.code,ticket:link?.ticket}):await api<User>('/auth/'+page,data)
+          const result=confirm?await api<User&{enabled?:boolean}>('/auth/mail-confirm',{...data,ticket:link?.ticket}):await api<User>('/auth/'+page,data)
           if('enabled' in result&&result.enabled){
             setLink(null);inform('Email recovery is ready. You can now reset your password by email.');return
           }

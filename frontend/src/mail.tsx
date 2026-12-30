@@ -28,27 +28,10 @@ export function EnableMail(){
 export function readLink(){
   const params=new URLSearchParams(location.hash.slice(1))
   const mode=params.get('mail')
-  if(!mode)return previousLink()
+  if(!mode && !new URLSearchParams(location.search).has('oobCode'))return null
   const ticket=params.get('ticket')||''
   if((mode==='enable'||mode==='reset')&&/^[\w-]{43}$/.test(ticket)){
-    return {code:"",ticket,setup:mode==='enable'}
+    return {ticket,setup:mode==='enable'}
   }
-  return {code:'',ticket:'',setup:false}
-}
-
-function previousLink(){
-  const outer=new URLSearchParams(location.search)
-  if(outer.get('mode')!=='signIn'&&!outer.has('mail'))return null
-  try{
-    const inner=new URL(outer.get('link')||location.href)
-    const q=inner.searchParams
-    const next=new URL(q.get('continueUrl')||location.href)
-    const code=q.get('oobCode')
-    const ticket=next.searchParams.get('ticket')||outer.get('ticket')
-    const mode=next.searchParams.get('mail')||outer.get('mail')
-    if(next.origin===location.origin&&next.pathname==='/'&&code&&ticket&&q.get('mode')==='signIn'&&(mode==='enable'||mode==='reset')){
-      return {code,ticket,setup:mode==='enable'}
-    }
-  }catch{/* Ignore malformed continuation URLs. */}
-  return {code:'',ticket:'',setup:false}
+  return {ticket:'',setup:false}
 }

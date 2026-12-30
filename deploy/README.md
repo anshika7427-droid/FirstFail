@@ -48,6 +48,6 @@ install -m 600 deploy/firstfail.service ~/.config/systemd/user/
 
 Create a Google OAuth web client with the exact production JavaScript origin. Set FIRSTFAIL_GOOGLE_CLIENT_ID in production. Google Identity Services supplies a signed ID token. The API verifies the Google subject and reuses the existing PostgreSQL account key. Matching addresses never merge workspaces.
 
-For transactional email configure FIRSTFAIL_BREVO_KEY as a server-only secret and FIRSTFAIL_MAIL_FROM as a verified Brevo sender. Disable link tracking for recovery messages. Redeploy after changing settings. Google and email operate independently.
+For transactional email configure FIRSTFAIL_BREVO_KEY as a server-only secret and FIRSTFAIL_MAIL_FROM as a verified Brevo sender. Restrict the key to transactional email only. Record its expiry and rotate before it expires or after 90 days of inactivity. Disable link tracking for recovery messages. Redeploy after changing settings. Google and email operate independently.
 
 Existing password hashes, verified addresses, sessions and backup codes stay in PostgreSQL. Request a fresh link after migration. Each new link expires after 30 minutes and works once. To verify delivery, enable recovery using a test account and its current password, sign out, then reset by email. Check that the previous password, prior sessions and used link stop working.
