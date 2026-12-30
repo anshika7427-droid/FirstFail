@@ -346,6 +346,8 @@ export function Form({
               {queue.map((t, i) => (
                 <div key={t.name} className="entry">
                   <code>{t.name}</code>
+                  <span className="entryLabel" aria-hidden="true">Result</span>
+                  <span className="entryLabel" aria-hidden="true">Time (ms)</span>
                   <select
                     required
                     aria-label={'Result for ' + t.name}

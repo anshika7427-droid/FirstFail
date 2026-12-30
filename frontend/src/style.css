@@ -1324,22 +1324,8 @@ input[type='checkbox'] {
   .meter {
     display: none;
   }
-  .tableWrap:has(.pos) tr > *:nth-child(3),
-  .tableWrap:has(.pos) tr > *:nth-child(5):not(:nth-last-child(2)) {
-    display: none;
-  }
-  .tableWrap:has(.pos) tr > *:nth-child(4) {
-    white-space: normal;
-    max-width: 60px;
-  }
-  .tableWrap:has(.pos) tr > *:nth-child(7) {
-    padding-right: 10px;
-  }
 }
 @media (max-width: 460px) {
-  .tableWrap:has(.pos) tr > *:nth-child(4):nth-last-child(5) {
-    display: none;
-  }
   .statLine b {
     font-size: 11px;
   }
@@ -1426,7 +1412,6 @@ input[type='checkbox'] {
 .startPaths strong{font-size:18px;letter-spacing:-.5px}
 .startPaths span,.manualStart p,.plainSummary p{font-weight:420;font-size:14px;line-height:1.6;color:#4b626b}
 .startPaths b{grid-row:1/3;grid-column:3;display:flex;align-items:center;gap:7px;color:var(--green);font-weight:650;font-size:14px}
-button.inspectFailure{display:inline;padding:0;background:none;color:#943a24;font-size:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;border:0}
 .card.time{background:#10323e;color:white;border-color:#10323e}
 .card.time :is(small,.ticklabels,.replay,.caption,.caption code,.historyNote){color:#d4e6e8}
 .card.time :is(h3 svg,.caption svg,.statLine strong){color:#89eacb}
@@ -1472,4 +1457,103 @@ button.inspectFailure{display:inline;padding:0;background:none;color:#943a24;fon
   .tools button{flex:auto}
   .compact .switch{flex-wrap:wrap}
   .title .compact{flex-wrap:wrap}
+}
+
+/* Workspace navigation and project controls */
+body:has(aside.visible),body:has(dialog[open]){overflow:hidden}
+aside{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+aside nav{min-height:92px}
+aside .brand button.icon:is(:hover,:focus-visible){background:#244957;color:white}
+.crumbs b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumbs :is(button,svg,span),.railEnd,.brand,.projectSelect{flex-shrink:0}
+.dropdown button[aria-current=true]{background:#def6ee;color:#005943}
+.sourcePanel .connectionSettings>summary{color:#006852;font-weight:600;font-size:14px;padding:5px 0}
+.connectionSettings>div{display:grid;gap:14px;padding:16px 0 0;border-top:1px solid var(--border);margin-top:8px}
+.connectionSettings .disconnect{color:#a23421;justify-self:start;order:1}
+.sourceTitle>div,.title>div,.metrics>section,.bars,.manualStart>div,.welcomeProject>div{min-width:0}
+.title,.headline,.tools,.tableHead,.tableEnd{flex-wrap:wrap}
+.title p,.sourceTitle b,.runNotice,.testName,.formError{overflow-wrap:anywhere}
+.startPaths button{box-shadow:0 2px 5px #123f3406}
+.startPaths button:is(:focus-visible,:hover){box-shadow:0 4px 14px #123f3410}
+.startPaths button:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #11977d;outline-offset:2px}
+
+/* Test results */
+.entryLabel,.compact:empty{display:none}
+.caption code{min-width:0}
+.caption>span{white-space:nowrap}
+.tableHead>div:first-child{flex:1 1 235px}
+.tableHead .tools{gap:8px}
+.tableHead .tools button{min-height:38px}
+.tableHead .tools .search{min-width:130px}
+.tableWrap .detailLink code{white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.plainSummary .reviewTest{align-self:center;margin-left:auto;flex:none;border-color:#eabab0;color:#902f19;background:#fff}
+.plainSummary .reviewTest:hover{background:#ffe7dc}
+.orderHint{font-size:13px;line-height:1.55;margin:5px 0 0;max-width:54ch}
+.tools .search input{margin:0}
+.trends{background:white;border:1px solid var(--border);border-radius:16px;color:var(--ink)}
+.trends h3,.bars button{color:var(--ink)}
+.trends small,.bars b{color:#4b626b}
+.bars span{background:#e7eff0}
+.bars i{background:#dc654d}
+.bars button:hover,.bars button[aria-current=true]{background:#e5faf2;border-color:#219779}
+.bars button:focus-visible,.detailLink:focus-visible{outline-offset:-2px}
+.detailLink{text-align:left}
+dialog footer{display:flex;gap:10px;flex-wrap:wrap}
+dialog header h2{font-size:19px;letter-spacing:-.03em}
+dialog .formBody{overscroll-behavior:auto;min-width:0}
+.formBody>*{min-width:0}
+.formBody input[type=file]{padding:7px;max-width:100%;height:auto;background:#f7fbfa}
+.zipChoice input::file-selector-button{font:inherit;font-weight:600;color:#005943;background:#d7f4ea;border:0;border-radius:6px;padding:9px 12px;margin-right:10px;cursor:pointer}
+@media(max-width:1150px){
+  .resultsTable :is(.frequencyCell,.estimateCell){display:none}
+}
+@media(max-width:740px){
+  .metrics{grid-template-columns:minmax(0,1fr)}
+  .tableWrap table,.tableWrap tbody{display:block;width:100%;min-width:0}
+  .tableWrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tableWrap tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:14px 16px;border-top:1px solid var(--border);height:auto}
+  .tableWrap tr:has(.pos){grid-template-columns:22px minmax(0,1fr) auto}
+  .tableWrap tbody tr td{padding:0;border:0;max-width:none;width:auto;min-width:0;white-space:normal;text-align:left;height:auto}
+  .tableWrap .detailLink,.tableWrap .detailLink code{white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.55}
+  .tableWrap .arrow,.tableWrap .frequencyCell,.resultsTable .previousCell{display:none}
+  .tableWrap .durationCell,.tableWrap .estimateCell{grid-row:2;grid-column:1/-1;color:#4b626b;font:13px Inter,sans-serif}
+  .tableWrap :has(.pos)>.durationCell,.tableWrap :has(.pos)>.estimateCell{grid-column:2/-1}
+  .durationCell::before{content:"Duration · "}
+  .estimateCell::before{content:"Estimate · "}
+  .plannedTable .previousCell::before{content:"Last run";display:block;font:12px Inter,sans-serif;color:#4b626b;margin-bottom:4px}
+  .plainSummary{display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .plainSummary .reviewTest{grid-column:2;justify-self:start;margin:0}
+  .tools{width:100%}
+  .tools .search{flex:auto}
+  .top button.icon,.top .helpBtn{width:42px;height:42px}
+  .sourceBar button{min-height:42px}
+  dialog footer{padding:14px 16px}
+  dialog header{padding:12px 16px}
+  dialog input:not([type=checkbox]),dialog select,.tools .search input{font-size:16px}
+  .manualStart{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .manualStart button{grid-column:2;justify-self:start}
+}
+@media(max-width:540px){
+  .top:has(.actions .primary){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;height:auto;padding-block:8px 12px}
+  .top:has(.primary) .actions{display:contents}
+  .top .actions .primary{grid-column:1/-1;grid-row:2;min-height:42px;font-size:14px}
+  .sourceBar button{flex:auto}
+  .startPaths strong{font-size:17px}
+  .startPaths button{grid-template-columns:auto minmax(0,1fr)}
+  .formBody .switch{flex-wrap:wrap}
+  .formBody .switch button{min-height:42px}
+  .entry:has(b){display:none}
+  .entry:has(code){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;border-top:1px solid var(--border);padding-top:12px}
+  .entry code{grid-column:1/-1;overflow-wrap:anywhere;white-space:normal}
+  .entry .entryLabel{display:block;font-size:12px;font-weight:600;color:#4b626b}
+  .entry select,.entry input{width:100%;margin:0;min-width:0}
+  .resultsTable tr .testCell{grid-column:1/-1}
+  .resultsTable tr:has(.pos) .testCell{grid-column:2/-1}
+  .resultsTable tbody tr .durationCell{grid-column:1/-2;overflow-wrap:anywhere}
+  .resultsTable tbody tr:has(.pos) .durationCell{grid-column:2/-2}
+  .resultsTable .statusCell{grid-column:-2/-1;grid-row:2}
+  .crumbs b{max-width:none}
+}
+@media(max-height:530px){
+  dialog .formBody{max-height:none;overflow:visible}
 }

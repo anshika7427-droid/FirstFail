@@ -144,8 +144,8 @@ export function ImportPanel({slug,projects,reload,pending,cycle,sample,manualPro
       <div className="sourceBar">
         <div className="sourceTitle">
           {source?.repo?<Github/>:source?<Archive/>:<FolderUp/>}
-          <div><b>{source?.repo || (source?'Uploaded project':'Want FirstFail to run your tests?')}</b>
-            <p>{source? ('Last run · #'+source.cycle+(source.repo?' · '+source.revision.slice(0,7):'')):'Connect code with Python, JavaScript or TypeScript tests.'}</p>
+          <div><b>{source?.repo || (source?'Uploaded project':'Add code for automatic tests')}</b>
+            <p>{source? ('Last run · #'+source.cycle+(source.repo?' · '+source.revision.slice(0,7)+(source.managed?(source.auto?' · Automatic tests on':' · Automatic tests paused'):''):'')):'Upload your project or select a repository.'}</p>
           </div>
         </div>
         {source && <button className="primary" disabled={busy||pending} onClick={()=>run(async()=>{
@@ -157,17 +157,12 @@ export function ImportPanel({slug,projects,reload,pending,cycle,sample,manualPro
           <button onClick={()=>start(true)}><Github/>Connect GitHub</button>
         </>}
       </div>
-      {source?.authenticated&&<small>Connected with an encrypted GitHub token</small>}
       {pending&&source&&<p>Finish or cancel the open run before starting another one.</p>}
-      {source&&<button className="link" disabled={busy} onClick={()=>{
-        if(window.confirm('Remove the saved source and any GitHub token? Past results will stay available.'))
-          void run(async()=>{await api(path+'/disconnect',{});setSecret('');setSource(null)})
-      }}>Disconnect source</button>}
-      {source?.repo&&<label className="agree"><input type="checkbox" checked={source.auto} disabled={busy}
-        onChange={e=>{const auto=e.target.checked;void run(async()=>{
-          await api(path+'/watch',{auto});setSecret('');setSource({...source,auto})
-        })}}/>{source.webhook?'Run on GitHub pushes':'Check for new commits every 5 minutes while open'}</label>}
       {!!source?.webhook?.waiting&&<p role="status">{source.webhook.waiting} push {source.webhook.waiting===1?'is':'events are'} waiting or running. Saved pushes stay in the queue if a worker stops.</p>}
+      {source&&<details className="connectionSettings">
+        <summary>{source.repo?'GitHub settings':'Upload settings'}</summary>
+        <div>
+      {source?.authenticated&&<small>Connected with an encrypted GitHub token</small>}
       {source?.managed&&<div className="pushSetup">
         <strong>{source.auto?'GitHub push tests enabled':'GitHub push tests paused'}</strong>
         <p>{source.webhook?.state?'Latest push '+source.webhook.revision.slice(0,8)+' / '+source.webhook.state:'GitHub App connected. No manual webhook required.'}</p>
@@ -190,6 +185,16 @@ export function ImportPanel({slug,projects,reload,pending,cycle,sample,manualPro
         </div>}
         {source.webhook?.state==='failed'&&<p>Open GitHub webhook settings and redeliver the failed push to retry.</p>}
         {source.webhook&&<small>Disabling runs or replacing the source invalidates this webhook. Remove it in GitHub too.</small>}
+      </details>}
+      {source&&<button className="link disconnect" disabled={busy} onClick={()=>{
+        if(window.confirm('Remove the saved source and any GitHub token? Past results will stay available.'))
+          void run(async()=>{await api(path+'/disconnect',{});setSecret('');setSource(null)})
+      }}>Disconnect source</button>}
+      {source?.repo&&<label className="agree"><input type="checkbox" checked={source.auto} disabled={busy}
+        onChange={e=>{const auto=e.target.checked;void run(async()=>{
+          await api(path+'/watch',{auto});setSecret('');setSource({...source,auto})
+        })}}/>{source.webhook?'Run on GitHub pushes':'Check for new commits every 5 minutes while open'}</label>}
+        </div>
       </details>}
       {source&&source.cycle!==cycle&&<button className="link" onClick={()=>reload(slug,source.cycle)}>View latest imported run</button>}
       {source&&cycle===source.cycle&&Object.keys(source.failures).length>0&&<p>Open a failed test below to read the error from your code or test setup.</p>}
@@ -217,7 +222,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle,sample,manualPro
       }}>
         <div className="formBody importBody">
           <p>{git?'A repository is a project stored on GitHub. Choose the one you want to test.':'Choose a ZIP containing your code and tests. FirstFail will look for test files, install supported packages and run the checks in isolation.'}</p>
-          <div className="switch">
+          <div className="switch" role="group" aria-label="Project source">
             <button type="button" disabled={busy} aria-pressed={!git} onClick={()=>{verify('');selectGit(false)}}><FolderUp/>ZIP file</button>
             <button type="button" disabled={busy} aria-pressed={git} onClick={()=>selectGit(true)}><Github/>GitHub</button>
           </div>
@@ -241,7 +246,7 @@ export function ImportPanel({slug,projects,reload,pending,cycle,sample,manualPro
             </>:!loading&&<button type="button" onClick={()=>location.assign('/api/github/link')}>Connect GitHub account</button>}
           </div>:git?<label>GitHub repository<input name="repo" placeholder="owner/repository" required disabled={busy}
             onBlur={e=>{if(!name)setName(e.target.value.trim().replace(/\/$/,'').split('/').pop()?.toLowerCase().replace(/\.git$/,'').replace(/[^a-z0-9_-]/g,'-').slice(0,64)||'')}}/></label>:
-            <label>Project ZIP · up to 15 MB<input type="file" name="file" accept=".zip" required disabled={busy} onChange={e=>{
+            <label className="zipChoice">Project ZIP · up to 15 MB<input type="file" name="file" accept=".zip" required disabled={busy} onChange={e=>{
               if(!name)setName((e.target.files?.[0]?.name||'').toLowerCase().replace(/\.zip$/,'').replace(/[^a-z0-9_-]/g,'-').slice(0,64))
             }}/></label>}
           {git&&manual&&<label>Access token for private repositories
@@ -263,11 +268,11 @@ export function ImportPanel({slug,projects,reload,pending,cycle,sample,manualPro
             <small role="status">{verified||'This check downloads the archive without saving your token or running code.'}</small>
           </>}
           <label>Project name<input value={name} required disabled={busy} placeholder="my-project" pattern="[a-z0-9][a-z0-9_\-]{0,63}" onChange={e=>setName(e.target.value)}/></label>
-          {exists&&<label className="agree"><input type="checkbox" required key={name}/>Replace this project's source and keep its cycle history</label>}
+          {exists&&<label className="agree"><input type="checkbox" required key={name}/>Replace this project’s files and keep its previous runs</label>}
           <small>Choose a short name with lowercase letters, numbers, hyphens or underscores. Start with a letter or number.</small>
-          <label>Check first<select name="mode" disabled={busy}><option value="any">Any failure</option><option value="change">New failures</option></select></label>
+          <label>What should we check first?<select name="mode" disabled={busy}><option value="any">Any failure</option><option value="change">New failures</option></select></label>
           {git&&manual&&<label className="agree"><input type="checkbox" name="auto" defaultChecked disabled={busy}/>Check the default branch while open. Set up push tests after import for background runs.</label>}
-          <small>Any failure checks previous failures first. Choose New failures to check tests that used to pass. The first run starts in name order.</small>
+          <small>Choose “Any failure” to recheck recent problems, or “New failures” to check what used to work. The first run goes in name order.</small>
           <details className="fileAdvice"><summary>Which files can FirstFail run?</summary><p>Include Python tests such as test_login.py or JavaScript and TypeScript tests such as cart.test.js and cart.test.ts. A project with no tests cannot run.</p><p>FirstFail installs supported packages from requirements.txt and package.json. Online results group checks by file. Tests run without internet access.</p></details>
           {!git&&<p>Remove secrets before uploading. FirstFail stores your ZIP for reruns.</p>}
           {busy&&!checking&&<div className="runNotice" role="status"><LoaderCircle className="spin"/>Checking your project and running tests. Keep this window open until the results appear.</div>}

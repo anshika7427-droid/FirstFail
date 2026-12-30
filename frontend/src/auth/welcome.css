@@ -138,3 +138,21 @@
   .welcome .githubFF{padding-inline:8px}
   .account{padding:16px}
 }
+
+.welcome .passField input{margin:0;padding-right:46px}
+.welcome .passField button{top:50%;transform:translateY(-50%);background:transparent}
+.welcome .account{min-width:0;overflow-wrap:anywhere}
+@media(max-width:920px){
+  .siteNav:has(.navLearn){height:auto;min-height:64px;flex-wrap:wrap;padding-top:10px;gap:5px}
+  .siteNav .navLearn{position:static;transform:none;display:flex;order:3;width:100%;justify-content:center;gap:clamp(15px,5vw,38px)}
+  .siteNav .navLearn a{font-size:13px;min-height:40px}
+}
+@media(max-width:640px){
+  .welcome .account input{font-size:16px}
+  .welcome .account button{min-height:42px}
+}
+@media(max-width:365px){
+  .welcome .siteNav .wordmark{font-size:18px;gap:5px}
+  .welcome .siteNav .wordmark svg{width:27px}
+  .welcome .siteNav button:not(.wordmark){padding-inline:6px;font-size:12px}
+}

@@ -66,10 +66,10 @@ function Summary({ data, mode, rows }: { data: Detail; mode: Goal; rows: Row[] }
             {!wait
               ? 'Total test time'
               : mode === 'any'
-                ? 'First failure after'
-                : 'First new failure after'}
+                ? 'First failure'
+                : 'First new failure'}
           </h3>
-          {wait && <span className="replay">Based on this test order</span>}
+          {wait && <span className="replay">Time to detection</span>}
         </div>
         <div className="statLine">
           {wait && at == null ? (
@@ -116,7 +116,7 @@ function Summary({ data, mode, rows }: { data: Detail; mode: Goal; rows: Row[] }
                 <>
                   <Flag />
                   <code>{wait.first_test}</code>
-                  <span>at position {wait.position}</span>
+                  <span>Test {wait.position} of {rows.length}</span>
                 </>
               ) : (
                 <>{mode==='any'?'No test failed in this run.':'No previously passing test failed in this run.'}</>
@@ -177,7 +177,7 @@ function RowInfo({ row, mode, close }: { row: Row; mode: Goal; close: () => void
         {t && (
           <>
             <p>
-              This test comes <b>#{t.position}</b> in the list.{' '}
+              This test is <b>number {t.position}</b> in the list.{' '}
               {mode === 'any' ? 'Previous failures' : 'Previous passes'} come first. Within each
               group, higher scores go first.
             </p>
@@ -233,17 +233,19 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
     <>
       {data.status==='completed'&&<section className={'plainSummary '+(failures.length?'attention':'clearRun')} aria-live="polite">
         {failures.length?<XCircle/>:<CheckCircle2/>}
-        <div><h2>{failures.length?failures.length+' of '+rows.length+' tests failed':rows.length===1?'The test passed':'All '+rows.length+' tests passed'}</h2>
-          <p>{failures.length?<>Start with <button type="button" className="inspectFailure" onClick={()=>pick(focus)}>{focus.name}</button>. Open the test to see its result and history.</>:'Every check in this run finished successfully. Run the tests again after your next change.'}</p>
-          {queue&&<p>{mode==='change'?'This view looks for a test that passed last time and now fails.':'This view looks for the first failure, even if that test failed before.'} The times below follow the selected order.</p>}
+        <div>
+          <h2>{failures.length?rows.length===1?'The test failed':failures.length+' of '+rows.length+' tests failed':rows.length===1?'The test passed':'All '+rows.length+' tests passed'}</h2>
+          <p>{focus?<>Start with <b>{focus.name}</b>. {focus.item?.previous==='pass'?'It passed last time.':focus.item?.previous==='fail'?'It also failed last time.':'It failed in this run.'}</>:'Every check passed. Run your tests again after the next change.'}</p>
         </div>
+        {focus&&<button className="reviewTest" onClick={()=>pick(focus)}>View test <ChevronRight/></button>}
       </section>}
       <Summary {...{ data, mode, rows }} />
       <section className="card order">
         <div className="row spread tableHead">
-          <h2>
-            {queue ? 'Test order' : 'Recorded results'} <span>{rows.length}</span>
-          </h2>
+          <div>
+            <h2>{queue ? 'Test order' : 'Recorded results'} <span>{rows.length}</span></h2>
+            {queue&&<p className="orderHint">{mode==='change'?'Tests that passed last time go first to catch new problems.':'Tests that failed last time go first.'} Tests with no history are sorted by name.</p>}
+          </div>
           <div className="row tools">
             {!!failures.length&&<button aria-pressed={onlyFailed} onClick={()=>{filterFailed(!onlyFailed);search('')}}>{onlyFailed?'Show all tests':'Show failures only'}</button>}
             <label className="search">
@@ -262,17 +264,17 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
             </button>
           </div>
         </div>
-        <div className="tableWrap">
+        <div className={'tableWrap '+(data.status==='completed'?'resultsTable':'plannedTable')}>
           <table>
             <thead>
               <tr>
-                {queue && <th className="pos">#</th>}
+                {queue && <th className="pos" aria-label="Order">#</th>}
                 <th>Test name</th>
                 {queue && (
                   <>
-                    <th>Last run</th>
-                    <th title="Number of failures among the last five appearances">Past failures</th>
-                    <th>Estimate</th>
+                    <th className="previousCell">Last run</th>
+                    <th className="frequencyCell" title="Number of failures among the last five appearances">Past failures</th>
+                    <th className="estimateCell">Estimate</th>
                   </>
                 )}
                 {data.status === 'completed' && (
@@ -290,7 +292,7 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
                 return (
                   <tr key={r.name} onClick={() => pick(r)}>
                     {t && <td className="pos">{String(t.position).padStart(2, '0')}</td>}
-                    <td>
+                    <td className="testCell">
                       <button className="detailLink" title={r.name}>
                         <code>{r.name}</code>
                         {r.name === match && (
@@ -300,10 +302,10 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
                     </td>
                     {t && (
                       <>
-                        <td>
+                        <td className="previousCell">
                           <Verdict value={t.previous} />
                         </td>
-                        <td>
+                        <td className="frequencyCell">
                           <div className="row freq" title="Failure count, not chronological order">
                             {t.runs ? (
                               <>
@@ -322,13 +324,13 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
                             )}
                           </div>
                         </td>
-                        <td>{ms(t.estimated_ms)}</td>
+                        <td className="estimateCell">{ms(t.estimated_ms)}</td>
                       </>
                     )}
                     {r.outcome && (
                       <>
-                        <td>{ms(r.outcome.duration_ms)}</td>
-                        <td>
+                        <td className="durationCell">{ms(r.outcome.duration_ms)}</td>
+                        <td className="statusCell">
                           <Verdict value={r.outcome.verdict ? 'fail' : 'pass'} />
                         </td>
                       </>
@@ -348,7 +350,7 @@ export function Overview({ data, mode }: { data: Detail; mode: Goal }) {
             {filtered.length} of {rows.length} tests
           </span>
           <span>
-            {queue ? 'Select a test to see why it appears here.' : 'Results listed by name.'}
+            {queue ? 'Select a test for its history and details.' : 'Select a test for its result.'}
           </span>
         </div>
       </section>

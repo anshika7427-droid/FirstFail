@@ -71,6 +71,19 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
   const [modal, edit] = useState<Action>(),
     [menu, toggle] = useState(false),
     [picker, drop] = useState(false)
+  const menuButton=useRef<HTMLButtonElement>(null)
+  const closeMenu=useRef<HTMLButtonElement>(null)
+  useEffect(()=>{
+    if(!menu)return
+    const narrow=matchMedia('(max-width: 960px)')
+    const dismissWide=()=>{if(!narrow.matches)toggle(false)}
+    narrow.addEventListener('change',dismissWide)
+    closeMenu.current?.focus()
+    return ()=>{
+      narrow.removeEventListener('change',dismissWide)
+      menuButton.current?.focus()
+    }
+  },[menu])
   const [docs, link] = useState('')
   const version = useRef(0)
   const refresh: Reload = async (project, cycle, goal) => {
@@ -114,7 +127,7 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
       .catch(() => {})
     void refresh()
     function esc(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
         toggle(false)
         drop(false)
       }
@@ -163,7 +176,7 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
         />
       )}
       {picker && <div className="catch" onClick={() => drop(false)} />}
-      <aside className={menu ? 'visible' : ''}>
+      <aside aria-label="Workspace navigation" id="workspaceMenu" className={menu ? 'visible' : ''}>
         <div className="brand">
           <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
             <g stroke="#7ee2c3" strokeWidth="4.4" strokeLinecap="round">
@@ -174,7 +187,7 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
           FirstFail
           <button
             className="mobile icon"
-            aria-label="Close menu"
+            ref={closeMenu} aria-label="Close menu"
             onClick={() => {
               toggle(false)
               drop(false)
@@ -199,7 +212,7 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
             <div className="dropdown">
               <div>
                 {projects.map((p) => (
-                  <button key={p.slug} onClick={() => refresh(p.slug)}>
+                  <button key={p.slug} aria-current={p.slug===slug?"true":undefined} onClick={() => refresh(p.slug)}>
                     {p.slug}
                     {p.slug === slug && <Check />}
                   </button>
@@ -235,7 +248,7 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
               </button>
             )
           })}
-          {!cycles.length && <small>{busy ? 'Loading…' : 'No runs yet'}</small>}
+          {!cycles.length && <small>{busy ? 'Loading…' : 'Your test runs will appear here.'}</small>}
         </nav>
         <div className="railEnd">
           {!browserMode&&<>
@@ -266,16 +279,16 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
           </div>
         </div>
       </aside>
-      <main>
+      <main inert={menu}>
         <header className="top row spread">
           <div className="row crumbs">
-            <button className="mobile icon" aria-label="Open menu" onClick={() => toggle(true)}>
+            <button className="mobile icon" ref={menuButton} aria-controls="workspaceMenu" aria-expanded={menu} aria-label="Open menu" onClick={() => toggle(true)}>
               <PanelLeft />
             </button>
             <Layers3 />
             <span>Workspace</span>
             <ChevronRight />
-            <b>{slug || 'Projects'}</b>
+            <b title={slug || undefined}>{slug || 'Projects'}</b>
           </div>
           <div className="row actions">
             <button
@@ -291,7 +304,7 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
             {health && (slug||browserMode) && <MainButton />}
           </div>
         </header>
-        <div className="page">
+        <div className="page" aria-busy={busy}>
           {browserMode && <div className="card runbox"><p>Your data stays in this browser. Run tests on your computer, then enter the results here. Download a copy before clearing browser data.</p></div>}
           {health && !browserMode && <ImportPanel sample={()=>edit('sample')} manualProject={()=>edit('project')} key={slug} slug={slug} projects={projects} reload={refresh} pending={pending} cycle={detail?.cycle}/> }
           {error ? (
@@ -336,21 +349,21 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
                     <h1>Run {detail.cycle}</h1>
                     <span className={'badge ' + detail.status}>
                       <Icon />
-                      {detail.status}
+                      {detail.status==='planned'?'Awaiting results':detail.status}
                     </span>
                   </div>
                   <p>
                     {detail.status === 'planned'
-                      ? 'This is a suggested order. Add results when you finish testing.'
+                      ? 'Your tests are ready to run.'
                       : detail.status === 'cancelled'
                         ? 'This run was cancelled before results were recorded.'
                         : detail.modes.length
-                          ? detail.modes.length>1?'Compare two ways to order the same tests.':'Here’s what happened when your tests ran.'
+                          ? detail.modes.length>1?'Compare how quickly each order reveals a problem.':detail.modes[0]==='change'?'Looking for tests that used to pass.':'Checking for any failure.'
                           : 'Historical test results'}
                   </p>
                 </div>
                 <div className="row compact">
-                  {detail.modes.length > 0 && (
+                  {detail.modes.length > 1 && (
                     <div className="switch" role="group" aria-label="Which failure to find first">
                       {goals
                         .filter((g) => detail.plans[g])
@@ -389,10 +402,10 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
                 mode={mode}
               />
               {trends.length > 1 && (
-                <section className="trends" aria-label="Recent completed cycles">
+                <section className="trends" aria-label="Recent test runs">
                   <div>
-                    <h3>How often tests failed</h3>
-                    <small>Choose a bar to open a run.</small><br/><small>Last {trends.length} completed {trends.length === 1 ? 'run' : 'runs'}</small>
+                    <h3>Failure rate by run</h3>
+                    <small>Select a bar to open that run.</small><br/><small>Last {trends.length} completed {trends.length === 1 ? 'run' : 'runs'}</small>
                   </div>
                   <div className="bars">
                     {trends.map(t => {
