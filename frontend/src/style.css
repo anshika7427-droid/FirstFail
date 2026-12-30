@@ -291,6 +291,7 @@ nav {
   scrollbar-color: #42616c transparent;
 }
 nav button,
+.railEnd button,
 aside a {
   color: #c6d8e0;
   background: none;
@@ -334,7 +335,48 @@ nav small {
   padding: 6px 10px;
 }
 .railEnd {
-  padding-top: 9px;
+  border-top: 1px solid #294956;
+  padding-top: 8px;
+}
+.railEnd button {
+  min-height: 44px;
+  padding: 10px 12px;
+  color: #edf6f9;
+  font-weight: 560;
+  text-align: left;
+}
+.railEnd button svg {
+  width: 18px;
+  height: 18px;
+  color: #8ce4ca;
+}
+.railEnd button:hover,
+.railEnd button:focus-visible {
+  background: #204652;
+  color: white;
+}
+.railEnd button:focus-visible {
+  outline: 2px solid #8ce4ca;
+  outline-offset: -2px;
+}
+.railEnd .signout svg {
+  color: #b3cbd3;
+}
+.railEnd .signout:is(:hover, :focus-visible) svg {
+  color: #ffab99;
+}
+.railEnd .signout span,
+.railEnd .signout small {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.railEnd .signout small {
+  margin-top: 2px;
+  color: #bbd2d8;
+  font-weight: 450;
 }
 .db {
   border-top: 1px solid #33505d;
@@ -1431,7 +1473,3 @@ button.inspectFailure{display:inline;padding:0;background:none;color:#943a24;fon
   .compact .switch{flex-wrap:wrap}
   .title .compact{flex-wrap:wrap}
 }
-
-.railEnd .signout span{min-width:0;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.railEnd .signout{justify-content:flex-start;text-align:left}
-.railEnd .signout small{display:block;overflow:hidden;text-overflow:ellipsis;color:#c8dcdc}

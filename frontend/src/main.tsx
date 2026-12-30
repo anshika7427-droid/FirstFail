@@ -239,8 +239,8 @@ function App({user,logout,home,mail}:{mail:boolean;user:string;logout:()=>void;h
         </nav>
         <div className="railEnd">
           {!browserMode&&<>
-            <button className="signout" onClick={home}><House size={16}/>Home</button>
-            {!user.startsWith('g.')&&<button className="signout" onClick={()=>{toggle(false);setRecover(true)}}><KeyRound size={16}/>{mail?'Account recovery':'Recovery code'}</button>}
+            <button onClick={home}><House/>Home</button>
+            {!user.startsWith('g.')&&<button onClick={()=>{toggle(false);setRecover(true)}}><KeyRound/>{mail?'Account recovery':'Recovery code'}</button>}
           </>}
           <button className="signout" onClick={logout}><LogOut size={16}/> {browserMode?'Back to home':<span>Log out<small>{user.startsWith('e.')?'Email account':user.startsWith('g.')?'Google account':user}</small></span>}</button>
           {docs && <a target="_blank" rel="noreferrer" href={docs}>
